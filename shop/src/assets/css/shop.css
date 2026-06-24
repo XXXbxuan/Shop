@@ -1102,6 +1102,21 @@
     cursor: pointer;
 }
 
+.shop-footer-brand-link {
+    min-height: 40px;
+    margin-top: 22px;
+    border: 1px solid rgba(255, 255, 255, .24);
+    border-radius: 999px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: transparent;
+    color: var(--shop-white);
+    font-size: 10px;
+    cursor: pointer;
+}
+
 .shop-footer-column {
     display: flex;
     flex-direction: column;
@@ -1379,5 +1394,753 @@
 
     .shop-footer-bottom {
         flex-direction: column;
+    }
+}
+
+/* =========================
+   Refined icon system
+========================= */
+
+.shop-quick-actions button > i {
+    min-height: 24px;
+    display: grid;
+    place-items: center;
+    color: var(--shop-ink);
+    font-size: 21px;
+}
+
+.shop-menu-heading > i,
+.shop-mini-promo > button i,
+.shop-section-heading a i,
+.shop-category-card > span i,
+.shop-store-card > button i,
+.shop-opportunity-section button i,
+.shop-newsletter-banner button i {
+    font-size: .85em;
+}
+
+.shop-hero-overlay button i {
+    margin-left: 20px;
+    font-size: 11px;
+}
+
+.shop-section-heading a i {
+    margin-left: 10px;
+    color: var(--shop-orange);
+}
+
+.shop-category-card > span i {
+    margin-left: 5px;
+}
+
+.shop-favourite {
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+}
+
+.shop-favourite i {
+    pointer-events: none;
+}
+
+.shop-price-row button {
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+}
+
+/* =========================
+   Editorial offer cards
+========================= */
+
+.shop-offer-card {
+    isolation: isolate;
+    min-height: 280px;
+    border: 0;
+}
+
+.shop-offer-dark {
+    background:
+        radial-gradient(circle at 78% 55%, rgba(255, 255, 255, .1), transparent 34%),
+        linear-gradient(135deg, #11110f, #272620);
+}
+
+.shop-offer-orange {
+    background:
+        radial-gradient(circle at 76% 50%, rgba(255, 255, 255, .22), transparent 34%),
+        linear-gradient(135deg, #df4815, #ff7a36);
+}
+
+.shop-offer-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    opacity: .14;
+    background: repeating-linear-gradient(-45deg, transparent 0 12px, rgba(255, 255, 255, .25) 12px 14px);
+}
+
+.shop-offer-copy {
+    position: relative;
+    z-index: 3;
+    width: 58%;
+    min-height: 280px;
+    padding: 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.shop-offer-card .shop-offer-copy p {
+    margin-bottom: 11px;
+}
+
+.shop-offer-copy h2 {
+    margin-bottom: 12px;
+    font-size: clamp(27px, 2.5vw, 36px);
+}
+
+.shop-offer-copy > span {
+    max-width: 340px;
+    margin-bottom: 22px;
+    color: rgba(255, 255, 255, .62);
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.shop-offer-copy button {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.shop-offer-number {
+    position: absolute;
+    z-index: 3;
+    right: 24px;
+    top: 20px;
+    color: rgba(255, 255, 255, .5);
+    font-size: 11px;
+    letter-spacing: .18em;
+}
+
+.shop-offer-decoration {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    top: 0;
+    width: 46%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.shop-offer-orbit,
+.shop-offer-sun {
+    position: absolute;
+    right: 18%;
+    top: 50%;
+    width: 178px;
+    height: 178px;
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.shop-offer-orbit {
+    border: 1px solid rgba(255, 255, 255, .22);
+    box-shadow:
+        0 0 0 24px rgba(255, 255, 255, .035),
+        0 0 0 48px rgba(255, 255, 255, .02);
+}
+
+.shop-offer-bottle {
+    position: absolute;
+    bottom: 28px;
+    width: 58px;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 18px 18px 13px 13px;
+    background: linear-gradient(150deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .08));
+    box-shadow: 0 20px 36px rgba(0, 0, 0, .25);
+}
+
+.shop-offer-bottle::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -18px;
+    width: 28px;
+    height: 22px;
+    border-radius: 8px 8px 2px 2px;
+    background: rgba(255, 255, 255, .45);
+    transform: translateX(-50%);
+}
+
+.shop-offer-bottle-one {
+    right: 95px;
+    height: 138px;
+    transform: rotate(6deg);
+}
+
+.shop-offer-bottle-two {
+    right: 158px;
+    height: 104px;
+    opacity: .65;
+    transform: rotate(-8deg);
+}
+
+.shop-offer-sun {
+    background: linear-gradient(145deg, #ffb07f, #ffddc8);
+    box-shadow:
+        0 0 0 18px rgba(255, 255, 255, .1),
+        0 24px 50px rgba(151, 44, 6, .25);
+}
+
+.shop-offer-compact {
+    position: absolute;
+    right: 90px;
+    bottom: 42px;
+    width: 118px;
+    height: 72px;
+    border: 1px solid rgba(255, 255, 255, .48);
+    border-radius: 50%;
+    background: linear-gradient(160deg, #3c2924, #b27662);
+    box-shadow: 0 18px 28px rgba(132, 36, 8, .3);
+    transform: rotate(-12deg);
+}
+
+.shop-offer-compact::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 50%;
+}
+
+.shop-offer-lipstick {
+    position: absolute;
+    right: 72px;
+    top: 54px;
+    width: 34px;
+    height: 104px;
+    border-radius: 16px 16px 5px 5px;
+    background: linear-gradient(90deg, #5d2925, #e17467);
+    box-shadow: 0 16px 28px rgba(132, 36, 8, .28);
+    transform: rotate(12deg);
+}
+
+.shop-offer-lipstick::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    right: 5px;
+    top: -27px;
+    height: 35px;
+    border-radius: 14px 14px 4px 4px;
+    background: #a92632;
+}
+
+/* =========================
+   Multi-store recommendation
+========================= */
+
+.shop-store-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.shop-store-card {
+    min-width: 0;
+    min-height: 190px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    border-radius: 12px;
+    background: #eeebe2;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.shop-store-card:hover {
+    border-color: #c9c4b7;
+    box-shadow: 0 16px 34px rgba(33, 31, 25, .08);
+    transform: translateY(-3px);
+}
+
+.shop-store-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.shop-store-logo {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 8px;
+    background: #dedbcf;
+    color: #264a38;
+    font-size: 15px;
+}
+
+.shop-store-heading h3 {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--shop-ink);
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.shop-store-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.shop-store-stats div {
+    min-width: 0;
+    min-height: 52px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, .45);
+}
+
+.shop-store-stats strong {
+    font-size: 12px;
+}
+
+.shop-store-stats span {
+    margin-top: 3px;
+    color: var(--shop-muted);
+    font-size: 8px;
+}
+
+.shop-store-card > button {
+    width: 100%;
+    min-height: 34px;
+    margin: auto 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-color: #315440;
+    border-radius: 6px;
+    color: #234431;
+    font-size: 10px;
+}
+
+/* =========================
+   Interactive opportunity panel
+========================= */
+
+.shop-opportunity-section {
+    margin-top: 72px;
+    display: grid;
+    grid-template-columns: minmax(280px, .72fr) minmax(0, 1.7fr);
+    gap: 16px;
+}
+
+.shop-opportunity-tabs,
+.shop-opportunity-detail {
+    border: 1px solid var(--shop-line);
+    border-radius: var(--shop-radius);
+    background: var(--shop-white);
+}
+
+.shop-opportunity-tabs {
+    padding: 28px;
+}
+
+.shop-opportunity-tabs > p,
+.shop-opportunity-copy > p:first-child,
+.shop-newsletter-banner p {
+    margin: 0 0 8px;
+    color: var(--shop-orange);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .16em;
+}
+
+.shop-opportunity-tabs > h2 {
+    margin: 0 0 25px;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -.035em;
+}
+
+.shop-opportunity-tabs > button {
+    width: 100%;
+    min-height: 82px;
+    margin-top: 8px;
+    padding: 13px;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--shop-line);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--shop-ink);
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.shop-opportunity-tabs > button:hover {
+    transform: translateX(3px);
+}
+
+.shop-opportunity-tabs > button.active {
+    border-color: var(--shop-ink);
+    background: var(--shop-ink);
+    color: var(--shop-white);
+}
+
+.shop-opportunity-tabs > button > span {
+    color: var(--shop-orange);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.shop-opportunity-tabs > button div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.shop-opportunity-tabs > button strong {
+    font-size: 12px;
+}
+
+.shop-opportunity-tabs > button small {
+    overflow: hidden;
+    color: var(--shop-muted);
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.shop-opportunity-tabs > button.active small {
+    color: rgba(255, 255, 255, .55);
+}
+
+.shop-opportunity-tabs > button i {
+    color: var(--shop-orange);
+}
+
+.shop-opportunity-detail {
+    min-height: 510px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: .92fr 1.08fr;
+}
+
+.shop-opportunity-image {
+    position: relative;
+    min-height: 510px;
+    overflow: hidden;
+    background: #26251f;
+}
+
+.shop-opportunity-image .shop-image-placeholder {
+    position: absolute;
+    inset: 0;
+}
+
+.shop-opportunity-image::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(15, 15, 13, .72));
+    pointer-events: none;
+}
+
+.shop-opportunity-image > span {
+    position: absolute;
+    z-index: 3;
+    left: 22px;
+    bottom: 20px;
+    padding: 7px 10px;
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 999px;
+    color: var(--shop-white);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.shop-opportunity-copy {
+    padding: 46px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.shop-opportunity-copy h2 {
+    margin: 0;
+    font-size: clamp(29px, 3vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -.04em;
+}
+
+.shop-opportunity-copy > p:nth-child(3) {
+    margin: 18px 0;
+    color: var(--shop-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.shop-opportunity-copy ul {
+    margin: 0 0 24px;
+    padding: 0;
+    display: grid;
+    gap: 9px;
+    list-style: none;
+}
+
+.shop-opportunity-copy li {
+    position: relative;
+    padding-left: 18px;
+    color: #44423b;
+    font-size: 11px;
+}
+
+.shop-opportunity-copy li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--shop-orange);
+}
+
+.shop-opportunity-copy > button {
+    min-height: 42px;
+    border: 0;
+    border-radius: 999px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--shop-orange);
+    color: var(--shop-white);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* =========================
+   Newsletter feature banner
+========================= */
+
+.shop-newsletter-banner {
+    position: relative;
+    min-height: 150px;
+    margin-top: 16px;
+    overflow: hidden;
+    padding: 30px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    border-radius: var(--shop-radius);
+    background: linear-gradient(120deg, #f05a1e, #ff8a3f);
+    color: var(--shop-white);
+}
+
+.shop-newsletter-banner > div,
+.shop-newsletter-banner > form {
+    position: relative;
+    z-index: 2;
+}
+
+.shop-newsletter-banner p {
+    color: rgba(255, 255, 255, .7);
+}
+
+.shop-newsletter-banner h2 {
+    max-width: 480px;
+    margin: 0;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+}
+
+.shop-newsletter-banner form {
+    width: min(480px, 48%);
+    min-height: 52px;
+    padding: 5px 5px 5px 20px;
+    display: flex;
+    align-items: center;
+    border-radius: 999px;
+    background: var(--shop-white);
+}
+
+.shop-newsletter-banner input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 11px;
+}
+
+.shop-newsletter-banner button {
+    min-height: 42px;
+    border: 0;
+    border-radius: 999px;
+    padding: 0 17px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--shop-ink);
+    color: var(--shop-white);
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.shop-newsletter-shape {
+    position: absolute;
+    z-index: 1;
+    left: 48%;
+    top: -120px;
+    width: 330px;
+    height: 330px;
+    border: 55px solid rgba(255, 255, 255, .08);
+    border-radius: 50%;
+}
+
+@media (max-width: 1080px) {
+    .shop-store-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .shop-opportunity-detail {
+        grid-template-columns: .8fr 1.2fr;
+    }
+
+    .shop-opportunity-copy {
+        padding: 34px;
+    }
+}
+
+@media (max-width: 760px) {
+    .shop-offer-copy {
+        width: 66%;
+        padding: 28px;
+    }
+
+    .shop-offer-decoration {
+        width: 44%;
+        opacity: .76;
+    }
+
+    .shop-opportunity-section {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-opportunity-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .shop-opportunity-tabs > p,
+    .shop-opportunity-tabs > h2 {
+        grid-column: 1 / -1;
+    }
+
+    .shop-opportunity-tabs > button {
+        margin: 0;
+        grid-template-columns: 1fr;
+        justify-items: start;
+    }
+
+    .shop-opportunity-tabs > button i {
+        display: none;
+    }
+
+    .shop-opportunity-detail {
+        min-height: 0;
+        grid-template-columns: 1fr;
+    }
+
+    .shop-opportunity-image {
+        min-height: 300px;
+    }
+
+    .shop-newsletter-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .shop-newsletter-banner form {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .shop-offer-card {
+        min-height: 320px;
+    }
+
+    .shop-offer-copy {
+        width: 78%;
+        min-height: 320px;
+        padding: 25px;
+    }
+
+    .shop-offer-decoration {
+        right: -38px;
+        width: 55%;
+        opacity: .58;
+    }
+
+    .shop-store-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-store-card {
+        min-height: 170px;
+    }
+
+    .shop-opportunity-tabs {
+        padding: 20px;
+        grid-template-columns: 1fr;
+    }
+
+    .shop-opportunity-tabs > button {
+        min-height: 66px;
+        grid-template-columns: 25px 1fr;
+    }
+
+    .shop-opportunity-copy {
+        padding: 28px 24px;
+    }
+
+    .shop-newsletter-banner {
+        padding: 27px 22px;
+    }
+
+    .shop-newsletter-banner form {
+        min-height: 48px;
+        padding-left: 14px;
+    }
+
+    .shop-newsletter-banner button {
+        padding-inline: 14px;
     }
 }

@@ -26,11 +26,11 @@
 
             <div class="shop-quick-actions">
                 <button type="button" aria-label="Troli">
-                    <span class="shop-action-icon shop-cart-icon" aria-hidden="true"></span>
+                    <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
                     <span>Troli</span>
                 </button>
                 <button type="button" aria-label="Akaun saya">
-                    <span class="shop-action-icon shop-user-icon" aria-hidden="true"></span>
+                    <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
                     <span>Saya</span>
                 </button>
             </div>

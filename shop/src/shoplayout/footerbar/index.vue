@@ -2,14 +2,13 @@
     <footer class="shop-footer">
         <div class="shop-container shop-footer-grid">
             <section class="shop-newsletter">
-                <p class="shop-footer-kicker">Ikuti perkembangan kami</p>
-                <h2>Jangan terlepas tawaran terbaik.</h2>
-                <p>Berita, koleksi baru dan diskaun dihantar terus ke peti masuk anda.</p>
-
-                <form class="shop-newsletter-form" @submit.prevent="subscribed = true">
-                    <input type="email" required placeholder="Masukkan e-mel anda">
-                    <button type="submit">{{ subscribed ? 'Berjaya!' : 'Langgan' }}</button>
-                </form>
+                <p class="shop-footer-kicker">SHOP DEMO</p>
+                <h2>Membeli-belah yang terasa lebih mudah.</h2>
+                <p>Temui produk, pembekal dan kedai pilihan dalam satu pengalaman yang ringkas dan jelas.</p>
+                <button class="shop-footer-brand-link" type="button">
+                    Kenali Shop Demo
+                    <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                </button>
             </section>
 
             <section v-for="column in footerColumns" :key="column.title" class="shop-footer-column">
@@ -31,7 +30,6 @@ export default {
 
     data() {
         return {
-            subscribed: false,
             footerColumns: [
                 {
                     title: 'Perkhidmatan pelanggan',

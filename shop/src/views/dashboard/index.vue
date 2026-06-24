@@ -4,7 +4,7 @@
             <aside class="shop-category-menu">
                 <div class="shop-menu-heading">
                     <span>Kategori pilihan</span>
-                    <span aria-hidden="true">↗</span>
+                    <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
                 </div>
                 <button v-for="item in sideCategories" :key="item" type="button">
                     <span>{{ item }}</span>
@@ -22,7 +22,10 @@
                     <p class="shop-eyebrow">SELAMAT DATANG KE SHOP DEMO</p>
                     <h1>Temui pilihan yang terasa tepat untuk anda.</h1>
                     <p>Barangan harian, penemuan baru dan tawaran istimewa dalam satu ruang.</p>
-                    <button type="button">Kedai sekarang <span>↗</span></button>
+                    <button type="button">
+                        Kedai sekarang
+                        <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                    </button>
                 </div>
                 <div class="shop-slider-dots" aria-hidden="true">
                     <span class="active"></span><span></span><span></span>
@@ -36,7 +39,9 @@
                         <p>{{ promo.category }}</p>
                         <h2>{{ promo.title }}</h2>
                     </div>
-                    <button type="button" aria-label="Buka promosi">↗</button>
+                    <button type="button" aria-label="Buka promosi">
+                        <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                    </button>
                 </article>
             </div>
         </section>
@@ -47,33 +52,48 @@
                 <article v-for="category in categories" :key="category.name" class="shop-category-card">
                     <ImagePlaceholder :label="category.placeholder" :src="category.image" />
                     <h3>{{ category.name }}</h3>
-                    <span>Teroka sekarang ↗</span>
+                    <span>
+                        Teroka sekarang
+                        <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                    </span>
                 </article>
             </div>
         </section>
 
         <section class="shop-container shop-offer-grid">
             <article class="shop-offer-card shop-offer-dark">
-                <ImagePlaceholder
-                    label="Gambar produk kebersihan"
-                    src="https://shopdemoai.xyz/assets/banner_7-CDYNaa-R.png"
-                />
-                <div>
+                <div class="shop-offer-decoration shop-offer-decoration-dark" aria-hidden="true">
+                    <span class="shop-offer-orbit"></span>
+                    <span class="shop-offer-bottle shop-offer-bottle-one"></span>
+                    <span class="shop-offer-bottle shop-offer-bottle-two"></span>
+                </div>
+                <div class="shop-offer-copy">
                     <p>PILIHAN HARIAN</p>
                     <h2>Keperluan peribadi,<br>lebih mudah.</h2>
-                    <button type="button">Kedai sekarang</button>
+                    <span>Penjagaan diri pilihan untuk rutin yang lebih ringkas.</span>
+                    <button type="button">
+                        Kedai sekarang
+                        <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                    </button>
                 </div>
+                <strong class="shop-offer-number">01</strong>
             </article>
             <article class="shop-offer-card shop-offer-orange">
-                <ImagePlaceholder
-                    label="Gambar kosmetik Korea"
-                    src="https://shopdemoai.xyz/assets/banner_8-C7R3S6Br.png"
-                />
-                <div>
+                <div class="shop-offer-decoration shop-offer-decoration-orange" aria-hidden="true">
+                    <span class="shop-offer-sun"></span>
+                    <span class="shop-offer-compact"></span>
+                    <span class="shop-offer-lipstick"></span>
+                </div>
+                <div class="shop-offer-copy">
                     <p>PILIHAN KECANTIKAN</p>
                     <h2>Kosmetik pilihan<br>dari Korea.</h2>
-                    <button type="button">Kedai sekarang</button>
+                    <span>Warna segar dan formula ringan untuk setiap hari.</span>
+                    <button type="button">
+                        Kedai sekarang
+                        <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                    </button>
                 </div>
+                <strong class="shop-offer-number">02</strong>
             </article>
         </section>
 
@@ -98,40 +118,90 @@
 
         <section class="shop-container shop-section">
             <SectionHeading title="Kedai yang disyorkan" link="Teroka kedai" />
-            <article class="shop-store-card">
-                <div class="shop-store-logo">
-                    <img
-                        src="https://gallery.shopdemoai.xyz/merchant/2026-02-07/dcKo4eXX4URAiJyjjyb4AjIeZmiJMjo0r8vT67dA.png"
-                        alt="Amazon"
-                    >
-                </div>
-                <div class="shop-store-copy">
-                    <p>KEDAI PILIHAN</p>
-                    <h2>Amazon</h2>
-                    <div>
-                        <span>560 produk</span>
-                        <span>100% ulasan baik</span>
-                        <span>Penghantaran tersedia</span>
+            <div class="shop-store-grid">
+                <article v-for="store in stores" :key="store.name" class="shop-store-card">
+                    <div class="shop-store-heading">
+                        <div class="shop-store-logo">
+                            <img v-if="store.logo" :src="store.logo" :alt="store.name">
+                            <i v-else class="fa-solid fa-store" aria-hidden="true"></i>
+                        </div>
+                        <h3>{{ store.name }}</h3>
                     </div>
-                </div>
-                <button type="button">Lawati kedai <span>↗</span></button>
-            </article>
-        </section>
-
-        <section class="shop-container shop-bottom-promo">
-            <ImagePlaceholder
-                label="Gambar banner kempen"
-                src="https://shopdemoai.xyz/assets/banner_10-CHYWyMAK.png"
-            />
-            <div>
-                <p>PELUANG UNTUK BERKEMBANG</p>
-                <h2>Jadi rakan kongsi kami dan kongsi ganjaran sehingga $100,000.</h2>
-                <span>Dapatkan komisen melalui cadangan penjual dan bina rangkaian anda bersama kami.</span>
-                <button type="button">Sertai sekarang <b>↗</b></button>
+                    <div class="shop-store-stats">
+                        <div><strong>{{ store.products }}</strong><span>Produk</span></div>
+                        <div><strong>{{ store.sales }}</strong><span>Jualan</span></div>
+                        <div><strong>{{ store.rating }}</strong><span>Ulasan baik</span></div>
+                    </div>
+                    <button type="button">
+                        Lawati kedai
+                        <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                    </button>
+                </article>
             </div>
         </section>
 
-        <button class="shop-scroll-top" type="button" aria-label="Kembali ke atas" @click="scrollTop">↑</button>
+        <section class="shop-container shop-opportunity-section">
+            <div class="shop-opportunity-tabs">
+                <p>PELUANG SHOP DEMO</p>
+                <h2>Pilih cara anda berkembang.</h2>
+                <button
+                    v-for="(opportunity, index) in opportunities"
+                    :key="opportunity.title"
+                    type="button"
+                    :class="{ active: activeOpportunity === index }"
+                    @click="activeOpportunity = index"
+                >
+                    <span>0{{ index + 1 }}</span>
+                    <div>
+                        <strong>{{ opportunity.shortTitle }}</strong>
+                        <small>{{ opportunity.caption }}</small>
+                    </div>
+                    <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <article class="shop-opportunity-detail">
+                <div class="shop-opportunity-image">
+                    <ImagePlaceholder
+                        :key="selectedOpportunity.image"
+                        :label="selectedOpportunity.imageLabel"
+                        :src="selectedOpportunity.image"
+                    />
+                    <span>{{ selectedOpportunity.tag }}</span>
+                </div>
+                <div class="shop-opportunity-copy">
+                    <p>{{ selectedOpportunity.eyebrow }}</p>
+                    <h2>{{ selectedOpportunity.title }}</h2>
+                    <p>{{ selectedOpportunity.description }}</p>
+                    <ul>
+                        <li v-for="point in selectedOpportunity.points" :key="point">{{ point }}</li>
+                    </ul>
+                    <button type="button">
+                        {{ selectedOpportunity.action }}
+                        <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </article>
+        </section>
+
+        <section class="shop-container shop-newsletter-banner">
+            <div>
+                <p>BERITA & TAWARAN</p>
+                <h2>Yang terbaik, terus ke peti masuk anda.</h2>
+            </div>
+            <form @submit.prevent>
+                <input type="email" placeholder="Masukkan e-mel anda">
+                <button type="submit">
+                    Langgan
+                    <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                </button>
+            </form>
+            <span class="shop-newsletter-shape" aria-hidden="true"></span>
+        </section>
+
+        <button class="shop-scroll-top" type="button" aria-label="Kembali ke atas" @click="scrollTop">
+            <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+        </button>
     </main>
 </template>
 
@@ -186,7 +256,10 @@ const SectionHeading = {
                 <p>PILIHAN SHOP DEMO</p>
                 <h2>{{ title }}</h2>
             </div>
-            <a href="#" @click.prevent>{{ link }} <span>↗</span></a>
+            <a href="#" @click.prevent>
+                {{ link }}
+                <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+            </a>
         </div>
     `,
 }
@@ -215,7 +288,9 @@ const ProductCard = {
                     :class="{ active: liked }"
                     :aria-label="liked ? 'Buang daripada kegemaran' : 'Tambah ke kegemaran'"
                     @click="liked = !liked"
-                >{{ liked ? '♥' : '♡' }}</button>
+                >
+                    <i :class="liked ? 'fa-solid fa-heart' : 'fa-regular fa-heart'" aria-hidden="true"></i>
+                </button>
                 <span v-if="product.badge" class="shop-product-badge">{{ product.badge }}</span>
             </div>
             <div class="shop-product-info">
@@ -223,7 +298,9 @@ const ProductCard = {
                 <h3>{{ product.name }}</h3>
                 <div class="shop-price-row">
                     <strong>\${{ product.price }}</strong>
-                    <button type="button" aria-label="Tambah ke troli">+</button>
+                    <button type="button" aria-label="Tambah ke troli">
+                        <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
+                    </button>
                 </div>
             </div>
         </article>
@@ -242,6 +319,7 @@ export default {
     data() {
         return {
             activeFilter: 'Semua',
+            activeOpportunity: 0,
             sideCategories: [
                 'Sukan & aktiviti',
                 'Pakaian',
@@ -308,6 +386,74 @@ export default {
                 },
             ],
             filters: ['Semua', 'Minuman', 'Peralatan rumah', 'Pakaian lelaki', 'Pakaian wanita'],
+            stores: [
+                {
+                    name: 'Amazon',
+                    products: 560,
+                    sales: 0,
+                    rating: '100%',
+                    logo: 'https://gallery.shopdemoai.xyz/merchant/2026-02-07/dcKo4eXX4URAiJyjjyb4AjIeZmiJMjo0r8vT67dA.png',
+                },
+                {
+                    name: 'Richland Wines',
+                    products: 84,
+                    sales: 12,
+                    rating: '98%',
+                    logo: '',
+                },
+                {
+                    name: "Jacob's Creek Official",
+                    products: 32,
+                    sales: 45,
+                    rating: '100%',
+                    logo: '',
+                },
+                {
+                    name: 'HI TOP TEA Store',
+                    products: 67,
+                    sales: 8,
+                    rating: '97%',
+                    logo: '',
+                },
+            ],
+            opportunities: [
+                {
+                    shortTitle: 'Pasaran borong',
+                    caption: 'Akses pilihan rentas sempadan',
+                    tag: 'UNTUK PEMBELI',
+                    eyebrow: 'PASARAN RENTAS SEMPADAN',
+                    title: 'Sumber borong yang lebih luas, dalam satu tempat.',
+                    description: 'Cari produk, pembekal dan tawaran borong untuk mengembangkan pilihan perniagaan anda.',
+                    points: ['Katalog pembekal antarabangsa', 'Harga borong lebih telus', 'Pilihan produk sentiasa dikemas kini'],
+                    action: 'Teroka pasaran',
+                    imageLabel: 'Gambar pasaran borong',
+                    image: 'https://shopdemoai.xyz/assets/banner_10-CHYWyMAK.png',
+                },
+                {
+                    shortTitle: 'Kongsi & jana',
+                    caption: 'Ganjaran rakan kongsi',
+                    tag: 'UNTUK RAKAN KONGSI',
+                    eyebrow: 'PROGRAM PERKONGSIAN',
+                    title: 'Kongsi peluang dan jana komisen sehingga $100,000.',
+                    description: 'Cadangkan penjual berkualiti kepada Shop Demo dan bina pendapatan melalui rangkaian anda.',
+                    points: ['Komisen berdasarkan prestasi', 'Papan pemuka kemajuan', 'Sokongan untuk rakan kongsi utama'],
+                    action: 'Sertai program',
+                    imageLabel: 'Gambar program perkongsian',
+                    image: 'https://gallery.shopdemoai.xyz/images/news/2026-02-07/x0RbJxAEX4lkyg9Gp5Q8TLAX9uV6KGZHFvfUVQhf.jpg',
+                },
+                {
+                    shortTitle: 'Langgan berita',
+                    caption: 'Tawaran terus kepada anda',
+                    tag: 'UNTUK SEMUA',
+                    eyebrow: 'BERITA & PROMOSI',
+                    title: 'Jangan terlepas koleksi baru dan tawaran istimewa.',
+                    description: 'Terima pilihan produk, kempen bermusim dan berita penting tanpa perlu mencarinya sendiri.',
+                    points: ['Diskaun terpilih', 'Pelancaran produk baru', 'Berita ringkas dan berguna'],
+                    action: 'Mula melanggan',
+                    imageLabel: 'Gambar berita dan promosi',
+                    image: 'https://gallery.shopdemoai.xyz/images/news/2026-02-07/TsWYMyshL0Ck9kYNPof7M7CUiiYemT2LvPWPBrLe.jpg',
+                },
+            ],
             products: [
                 {
                     id: 1,
@@ -383,6 +529,12 @@ export default {
                 },
             ],
         }
+    },
+
+    computed: {
+        selectedOpportunity() {
+            return this.opportunities[this.activeOpportunity]
+        },
     },
 
     methods: {
