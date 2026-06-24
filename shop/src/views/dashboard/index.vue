@@ -48,54 +48,98 @@
 
         <section id="categories" class="shop-container shop-section">
             <SectionHeading title="Kategori yang disyorkan" link="Semua kategori" />
-            <div class="shop-category-grid">
-                <article v-for="category in categories" :key="category.name" class="shop-category-card">
-                    <ImagePlaceholder :label="category.placeholder" :src="category.image" />
-                    <h3>{{ category.name }}</h3>
-                    <span>
-                        Teroka sekarang
-                        <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
-                    </span>
+            <div class="shop-category-showcase">
+                <div class="shop-category-grid">
+                    <button
+                        v-for="(category, index) in categories"
+                        :key="category.name"
+                        type="button"
+                        class="shop-category-card"
+                        :class="{ active: activeCategory === index }"
+                        @click="activeCategory = index"
+                    >
+                        <ImagePlaceholder :label="category.placeholder" :src="category.image" />
+                        <span class="shop-category-icon">
+                            <i :class="category.icon" aria-hidden="true"></i>
+                        </span>
+                        <strong>{{ category.name }}</strong>
+                    </button>
+                </div>
+
+                <article class="shop-category-detail">
+                    <ImagePlaceholder
+                        :key="selectedCategory.image"
+                        :label="selectedCategory.placeholder"
+                        :src="selectedCategory.image"
+                    />
+                    <div class="shop-category-detail-overlay"></div>
+                    <div class="shop-category-detail-copy">
+                        <span class="shop-category-detail-icon">
+                            <i :class="selectedCategory.icon" aria-hidden="true"></i>
+                        </span>
+                        <p>KATEGORI PILIHAN</p>
+                        <h2>{{ selectedCategory.name }}</h2>
+                        <span>{{ selectedCategory.description }}</span>
+                        <button type="button">
+                            Teroka kategori
+                            <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </article>
             </div>
         </section>
 
-        <section class="shop-container shop-offer-grid">
-            <article class="shop-offer-card shop-offer-dark">
-                <div class="shop-offer-decoration shop-offer-decoration-dark" aria-hidden="true">
-                    <span class="shop-offer-orbit"></span>
-                    <span class="shop-offer-bottle shop-offer-bottle-one"></span>
-                    <span class="shop-offer-bottle shop-offer-bottle-two"></span>
-                </div>
-                <div class="shop-offer-copy">
-                    <p>PILIHAN HARIAN</p>
-                    <h2>Keperluan peribadi,<br>lebih mudah.</h2>
-                    <span>Penjagaan diri pilihan untuk rutin yang lebih ringkas.</span>
-                    <button type="button">
-                        Kedai sekarang
-                        <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
-                    </button>
-                </div>
-                <strong class="shop-offer-number">01</strong>
-            </article>
-            <article class="shop-offer-card shop-offer-orange">
-                <div class="shop-offer-decoration shop-offer-decoration-orange" aria-hidden="true">
-                    <span class="shop-offer-sun"></span>
-                    <span class="shop-offer-compact"></span>
-                    <span class="shop-offer-lipstick"></span>
-                </div>
-                <div class="shop-offer-copy">
-                    <p>PILIHAN KECANTIKAN</p>
-                    <h2>Kosmetik pilihan<br>dari Korea.</h2>
-                    <span>Warna segar dan formula ringan untuk setiap hari.</span>
-                    <button type="button">
-                        Kedai sekarang
-                        <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
-                    </button>
-                </div>
-                <strong class="shop-offer-number">02</strong>
-            </article>
-        </section>
+        <section class="shop-archus-offer-section">
+    <div class="shop-archus-offer-inner">
+        <div class="shop-archus-black-area">
+            <div class="shop-archus-black-copy">
+                <p>PILIHAN HARIAN</p>
+                <h2>Keperluan peribadi,<br>lebih mudah.</h2>
+
+                <span>
+                    Penjagaan diri pilihan untuk rutin yang lebih ringkas.
+                </span>
+
+                <button type="button">
+                    Kedai sekarang
+                    <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="shop-archus-black-decoration" aria-hidden="true">
+                <span class="shop-archus-orbit"></span>
+                <span class="shop-archus-bottle shop-archus-bottle-one"></span>
+                <span class="shop-archus-bottle shop-archus-bottle-two"></span>
+            </div>
+
+            <strong class="shop-archus-number shop-archus-number-black">01</strong>
+        </div>
+
+        <div class="shop-archus-orange-area">
+            <div class="shop-archus-orange-copy">
+                <p>PILIHAN KECANTIKAN</p>
+                <h2>Kosmetik pilihan<br>dari Korea.</h2>
+
+                <span>
+                    Warna segar dan formula ringan untuk setiap hari.
+                </span>
+
+                <button type="button">
+                    Kedai sekarang
+                    <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="shop-archus-orange-decoration" aria-hidden="true">
+                <span class="shop-archus-sun"></span>
+                <span class="shop-archus-compact"></span>
+                <span class="shop-archus-lipstick"></span>
+            </div>
+
+            <strong class="shop-archus-number shop-archus-number-orange">02</strong>
+        </div>
+    </div>
+</section>
 
         <section class="shop-container shop-section">
             <SectionHeading title="Produk baru ada di rak setiap hari" link="Lihat lebih" />
@@ -320,6 +364,7 @@ export default {
         return {
             activeFilter: 'Semua',
             activeOpportunity: 0,
+            activeCategory: 0,
             sideCategories: [
                 'Sukan & aktiviti',
                 'Pakaian',
@@ -348,41 +393,57 @@ export default {
                     name: 'Minuman',
                     placeholder: 'Gambar kategori minuman',
                     image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/jkEDsoLNQUWeVndZK9rr6LVt2EFLGMORAHBjN2To.jpg',
+                    icon: 'fa-solid fa-mug-hot',
+                    description: 'Minuman pilihan untuk setiap waktu, daripada teh harian hingga koleksi istimewa.',
                 },
                 {
                     name: 'Peralatan rumah',
                     placeholder: 'Gambar peralatan rumah',
                     image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/bxrH0LfzHMmmXscfefHvw5HCg1epIWZuLu350Igb.jpg',
+                    icon: 'fa-solid fa-kitchen-set',
+                    description: 'Peralatan praktikal yang membantu menjadikan rutin rumah lebih cepat dan mudah.',
                 },
                 {
                     name: 'Pakaian lelaki',
                     placeholder: 'Gambar pakaian lelaki',
                     image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/m4jxFuOq2N1olcBupobm9c5yVhCOOoNlfxMIvabB.jpg',
+                    icon: 'fa-solid fa-shirt',
+                    description: 'Gaya lelaki moden untuk kerja, hujung minggu dan setiap acara di antaranya.',
                 },
                 {
                     name: 'Pakaian wanita',
                     placeholder: 'Gambar pakaian wanita',
                     image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/ikpgLk1e7pIUbVcQxaQxhOiU8Ep2bL6DBdsvT720.jpg',
+                    icon: 'fa-solid fa-person-dress',
+                    description: 'Pilihan pakaian wanita yang segar, selesa dan mudah dipadankan.',
                 },
                 {
                     name: 'Aksesori telefon',
                     placeholder: 'Gambar aksesori telefon',
                     image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/fQRleG5OGf7vuCEaeRF3hlXjxlwjRIifPHtVGAIw.webp',
+                    icon: 'fa-solid fa-mobile-screen-button',
+                    description: 'Lindungi dan lengkapkan telefon anda dengan aksesori yang berguna.',
                 },
                 {
                     name: 'Aksesori komputer',
                     placeholder: 'Gambar aksesori komputer',
                     image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/G21GOOPTxbesbhODmw4mK0PDou7xl26Wu0UIh27d.jpg',
+                    icon: 'fa-solid fa-computer-mouse',
+                    description: 'Naik taraf ruang kerja dan permainan dengan aksesori komputer pilihan.',
                 },
                 {
                     name: 'Perkakasan & alatan',
                     placeholder: 'Gambar perkakasan',
                     image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/BiBaLBYUBDWwgfdPzXMnmqGaofjoLkvlZNjyLU4Z.jpg',
+                    icon: 'fa-solid fa-screwdriver-wrench',
+                    description: 'Alatan yang boleh diharap untuk pembaikan, projek dan kegunaan profesional.',
                 },
                 {
                     name: 'Beg wanita',
                     placeholder: 'Gambar beg wanita',
                     image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/ySHAFn8sMQZ3O6Eu0fhTkVVu8ROH7Kklnrz0DXvZ.jpg',
+                    icon: 'fa-solid fa-bag-shopping',
+                    description: 'Beg bergaya dengan ruang yang praktikal untuk kegunaan harian.',
                 },
             ],
             filters: ['Semua', 'Minuman', 'Peralatan rumah', 'Pakaian lelaki', 'Pakaian wanita'],
@@ -532,6 +593,10 @@ export default {
     },
 
     computed: {
+        selectedCategory() {
+            return this.categories[this.activeCategory]
+        },
+
         selectedOpportunity() {
             return this.opportunities[this.activeOpportunity]
         },
