@@ -46,128 +46,95 @@
             </div>
         </section>
 
-        <section id="categories" class="shop-container shop-section">
-            <SectionHeading title="Kategori yang disyorkan" link="Semua kategori" />
-            <div class="shop-category-showcase">
-                <div class="shop-category-grid">
-                    <button
-                        v-for="(category, index) in categories"
-                        :key="category.name"
-                        type="button"
-                        class="shop-category-card"
-                        :class="{ active: activeCategory === index }"
-                        @click="activeCategory = index"
-                    >
-                        <ImagePlaceholder :label="category.placeholder" :src="category.image" />
+        <section id="categories" class="shop-section shop-category-fullbleed">
+            <div class="shop-container">
+                <SectionHeading title="Kategori yang disyorkan" link="Semua kategori" />
+            </div>
+
+            <div class="shop-category-row">
+                <article v-for="category in categories" :key="category.name" class="shop-category-strip-card">
+                    <ImagePlaceholder :label="category.placeholder" :src="category.image" />
+                    <div class="shop-category-strip-copy">
                         <span class="shop-category-icon">
                             <i :class="category.icon" aria-hidden="true"></i>
                         </span>
-                        <strong>{{ category.name }}</strong>
-                    </button>
-                </div>
-
-                <article class="shop-category-detail">
-                    <ImagePlaceholder
-                        :key="selectedCategory.image"
-                        :label="selectedCategory.placeholder"
-                        :src="selectedCategory.image"
-                    />
-                    <div class="shop-category-detail-overlay"></div>
-                    <div class="shop-category-detail-copy">
-                        <span class="shop-category-detail-icon">
-                            <i :class="selectedCategory.icon" aria-hidden="true"></i>
-                        </span>
-                        <p>KATEGORI PILIHAN</p>
-                        <h2>{{ selectedCategory.name }}</h2>
-                        <span>{{ selectedCategory.description }}</span>
-                        <button type="button">
-                            Teroka kategori
-                            <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
-                        </button>
+                        <h3>{{ category.name }}</h3>
                     </div>
                 </article>
             </div>
         </section>
 
-        <section class="shop-archus-offer-section">
-    <div class="shop-archus-offer-inner">
-        <div class="shop-archus-black-area">
-            <div class="shop-archus-black-copy">
-                <p>PILIHAN HARIAN</p>
-                <h2>Keperluan peribadi,<br>lebih mudah.</h2>
-
-                <span>
-                    Penjagaan diri pilihan untuk rutin yang lebih ringkas.
-                </span>
-
-                <button type="button">
-                    Kedai sekarang
-                    <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
-                </button>
-            </div>
-
-            <div class="shop-archus-black-decoration" aria-hidden="true">
-                <span class="shop-archus-orbit"></span>
-                <span class="shop-archus-bottle shop-archus-bottle-one"></span>
-                <span class="shop-archus-bottle shop-archus-bottle-two"></span>
-            </div>
-
-            <strong class="shop-archus-number shop-archus-number-black">01</strong>
-        </div>
-
-        <div class="shop-archus-orange-area">
-            <div class="shop-archus-orange-copy">
-                <p>PILIHAN KECANTIKAN</p>
-                <h2>Kosmetik pilihan<br>dari Korea.</h2>
-
-                <span>
-                    Warna segar dan formula ringan untuk setiap hari.
-                </span>
-
-                <button type="button">
-                    Kedai sekarang
-                    <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
-                </button>
-            </div>
-
-            <div class="shop-archus-orange-decoration" aria-hidden="true">
-                <span class="shop-archus-sun"></span>
-                <span class="shop-archus-compact"></span>
-                <span class="shop-archus-lipstick"></span>
-            </div>
-
-            <strong class="shop-archus-number shop-archus-number-orange">02</strong>
-        </div>
-    </div>
-</section>
-
         <section class="shop-container shop-section">
-            <SectionHeading title="Produk baru ada di rak setiap hari" link="Lihat lebih" />
-            <div class="shop-filter-row">
-                <button
-                    v-for="filter in filters"
-                    :key="filter"
-                    type="button"
-                    :class="{ active: activeFilter === filter }"
-                    @click="activeFilter = filter"
-                >
-                    {{ filter }}
-                </button>
-            </div>
-
+            <SectionHeading title="Produk baru ada di rak setiap hari" link="Lebih" />
             <div class="shop-product-grid">
-                <ProductCard v-for="product in products" :key="product.id" :product="product" />
+                <ProductCard v-for="product in products" :key="`new-${product.id}`" :product="product" />
+            </div>
+        </section>
+
+        <section class="shop-container shop-section shop-recommended-banner-heading">
+            <SectionHeading title="Produk yang disyorkan" link="" />
+        </section>
+
+        <section class="shop-archus-offer-section">
+            <div class="shop-archus-offer-inner">
+                <div class="shop-archus-black-area">
+                    <strong class="shop-archus-number shop-archus-number-black">01</strong>
+
+                    <div class="shop-archus-black-image">
+                        <img :src="archusOffers.black.image" :alt="archusOffers.black.alt">
+                    </div>
+
+                    <div class="shop-archus-black-copy">
+                        <h2>{{ archusOffers.black.title }}</h2>
+                        <p class="shop-archus-subtitle">{{ archusOffers.black.subtitle }}</p>
+                        <span>{{ archusOffers.black.description }}</span>
+
+                        <button type="button">
+                            Kedai sekarang
+                            <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="shop-archus-orange-area">
+                    <strong class="shop-archus-number shop-archus-number-orange">02</strong>
+
+                    <div class="shop-archus-orange-copy">
+                        <h2>{{ archusOffers.orange.title }}</h2>
+                        <p class="shop-archus-subtitle">{{ archusOffers.orange.subtitle }}</p>
+                        <span>{{ archusOffers.orange.description }}</span>
+
+                        <button type="button">
+                            Kedai sekarang
+                            <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div class="shop-archus-orange-image">
+                        <img :src="archusOffers.orange.image" :alt="archusOffers.orange.alt">
+                    </div>
+                </div>
             </div>
         </section>
 
         <section class="shop-container shop-section">
-            <SectionHeading title="Kedai yang disyorkan" link="Teroka kedai" />
+            <SectionHeading title="Produk yang disyorkan" link="" />
+            <div class="shop-product-grid">
+                <ProductCard
+                    v-for="product in recommendedProducts"
+                    :key="`recommended-${product.id}`"
+                    :product="product"
+                />
+            </div>
+        </section>
+
+        <section class="shop-container shop-section">
+            <SectionHeading title="Kedai yang disyorkan" link="" />
             <div class="shop-store-grid">
-                <article v-for="store in stores" :key="store.name" class="shop-store-card">
+                <article class="shop-store-card">
                     <div class="shop-store-heading">
                         <div class="shop-store-logo">
-                            <img v-if="store.logo" :src="store.logo" :alt="store.name">
-                            <i v-else class="fa-solid fa-store" aria-hidden="true"></i>
+                            <img :src="store.logo" :alt="store.name">
                         </div>
                         <h3>{{ store.name }}</h3>
                     </div>
@@ -184,10 +151,34 @@
             </div>
         </section>
 
-        <section class="shop-container shop-opportunity-section">
-            <div class="shop-opportunity-tabs">
-                <p>PELUANG SHOP DEMO</p>
-                <h2>Pilih cara anda berkembang.</h2>
+        <section class="shop-container shop-section">
+            <SectionHeading title="Cadangan panas" link="" />
+            <div class="shop-product-grid">
+                <ProductCard
+                    v-for="product in hotProducts"
+                    :key="`hot-${product.id}`"
+                    :product="product"
+                />
+            </div>
+        </section>
+
+        <section class="shop-opportunity-stage" :class="`is-${selectedOpportunity.mode}`">
+            <div v-if="selectedOpportunity.mode === 'market'" class="shop-opportunity-stage-image">
+                <img
+                    class="shop-opportunity-stage-bg"
+                    :src="selectedOpportunity.bgImage"
+                    :alt="selectedOpportunity.title"
+                >
+                <img
+                    class="shop-opportunity-stage-figure"
+                    :src="selectedOpportunity.figureImage"
+                    :alt="selectedOpportunity.title"
+                >
+            </div>
+
+            <div v-if="selectedOpportunity.mode === 'market'" class="shop-opportunity-stage-overlay"></div>
+
+            <div class="shop-opportunity-side">
                 <button
                     v-for="(opportunity, index) in opportunities"
                     :key="opportunity.title"
@@ -196,42 +187,26 @@
                     @click="activeOpportunity = index"
                 >
                     <span>0{{ index + 1 }}</span>
-                    <div>
-                        <strong>{{ opportunity.shortTitle }}</strong>
-                        <small>{{ opportunity.caption }}</small>
-                    </div>
-                    <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                    <i :class="opportunity.icon" aria-hidden="true"></i>
+                    <strong>{{ opportunity.nav }}</strong>
                 </button>
             </div>
 
-            <article class="shop-opportunity-detail">
-                <div class="shop-opportunity-image">
-                    <ImagePlaceholder
-                        :key="selectedOpportunity.image"
-                        :label="selectedOpportunity.imageLabel"
-                        :src="selectedOpportunity.image"
-                    />
-                    <span>{{ selectedOpportunity.tag }}</span>
-                </div>
-                <div class="shop-opportunity-copy">
-                    <p>{{ selectedOpportunity.eyebrow }}</p>
-                    <h2>{{ selectedOpportunity.title }}</h2>
-                    <p>{{ selectedOpportunity.description }}</p>
-                    <ul>
-                        <li v-for="point in selectedOpportunity.points" :key="point">{{ point }}</li>
-                    </ul>
-                    <button type="button">
-                        {{ selectedOpportunity.action }}
-                        <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
-                    </button>
-                </div>
-            </article>
+            <div class="shop-opportunity-stage-copy">
+                <h2>{{ selectedOpportunity.title }}</h2>
+                <p>{{ selectedOpportunity.description }}</p>
+                <button v-if="selectedOpportunity.action" type="button">
+                    {{ selectedOpportunity.action }}
+                    <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                </button>
+            </div>
         </section>
 
         <section class="shop-container shop-newsletter-banner">
             <div>
-                <p>BERITA & TAWARAN</p>
-                <h2>Yang terbaik, terus ke peti masuk anda.</h2>
+                <p>Melanggan berita</p>
+                <h2>Berhati-hati dengan semua diskaun dan bardain!</h2>
+                <span>Jangan ketinggalan menefit anda!</span>
             </div>
             <form @submit.prevent>
                 <input type="email" placeholder="Masukkan e-mel anda">
@@ -296,11 +271,8 @@ const SectionHeading = {
     },
     template: `
         <div class="shop-section-heading">
-            <div>
-                <p>PILIHAN SHOP DEMO</p>
-                <h2>{{ title }}</h2>
-            </div>
-            <a href="#" @click.prevent>
+            <h2>{{ title }}</h2>
+            <a v-if="link" href="#" @click.prevent>
                 {{ link }}
                 <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
             </a>
@@ -325,7 +297,7 @@ const ProductCard = {
     template: `
         <article class="shop-product-card">
             <div class="shop-product-visual">
-                <ImagePlaceholder :label="product.placeholder" :src="product.image" />
+                <ImagePlaceholder :label="product.name" :src="product.image" />
                 <button
                     type="button"
                     class="shop-favourite"
@@ -335,10 +307,8 @@ const ProductCard = {
                 >
                     <i :class="liked ? 'fa-solid fa-heart' : 'fa-regular fa-heart'" aria-hidden="true"></i>
                 </button>
-                <span v-if="product.badge" class="shop-product-badge">{{ product.badge }}</span>
             </div>
             <div class="shop-product-info">
-                <p>{{ product.category }}</p>
                 <h3>{{ product.name }}</h3>
                 <div class="shop-price-row">
                     <strong>\${{ product.price }}</strong>
@@ -351,6 +321,46 @@ const ProductCard = {
     `,
 }
 
+const newProducts = [
+    { id: 1, price: '35.07', name: 'Roceni Reserva Merlot Red Wine 梅洛红酒 500ml', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c076af98.jpg' },
+    { id: 2, price: '41.17', name: 'Red Wine Merlot 750ml (Clara Rosy/Baron/La Frange/Costelou)', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c0517d54.jpg' },
+    { id: 3, price: '9.20', name: '茉莉花茶 9601 Jasmine Tea 9601【1kg】Scented Tea / Jasmine Green Tea / Teh Cina', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860de63b00e.jpg' },
+    { id: 4, price: '45.88', name: 'Wine Of Spain Marcaux Merlot 2016 750ml', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c037d87c.jpg' },
+    { id: 5, price: '14.37', name: 'All Kind Of Chinese Tea Gift Box', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860de077bef.jpg' },
+    { id: 6, price: '11.38', name: '[SINGLE PACK] TAIWAN GABA TEA', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860df799737.jpg' },
+    { id: 7, price: '2.07', name: 'Chinese Tea Series: Tea King / Tie Guan Yin / Jasmine / Pu Er / Chrysanthemum', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860df1a8183.jpg' },
+    { id: 8, price: '4.02', name: 'HALAL Malaysia Glinter Sparkling Beverage Soft Drink 350ml', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860e9799104.jpg' },
+    { id: 9, price: '1.26', name: 'Sprite Soft Drink Soda 250ml Sprite Lemon Lime', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860e92afba0.jpg' },
+]
+
+const recommendedProducts = [
+    { id: 1, price: '14.37', name: 'All Kind Of Chinese Tea Gift Box', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860de077bef.jpg' },
+    { id: 2, price: '41.17', name: 'Red Wine Merlot 750ml (Clara Rosy/Baron/La Frange/Costelou)', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c0517d54.jpg' },
+    { id: 3, price: '9.20', name: '茉莉花茶 9601 Jasmine Tea 9601【1kg】Scented Tea / Jasmine Green Tea / Teh Cina', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860de63b00e.jpg' },
+    { id: 4, price: '45.88', name: 'Wine Of Spain Marcaux Merlot 2016 750ml', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c037d87c.jpg' },
+    { id: 5, price: '35.07', name: 'Roceni Reserva Merlot Red Wine 梅洛红酒 500ml', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c076af98.jpg' },
+    { id: 6, price: '2.07', name: 'Chinese Tea Series: Tea King / Tie Guan Yin / Jasmine / Pu Er / Chrysanthemum', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860df1a8183.jpg' },
+    { id: 7, price: '4.02', name: 'HALAL Malaysia Glinter Sparkling Beverage Soft Drink 350ml', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860e9799104.jpg' },
+    { id: 8, price: '11.38', name: '[SINGLE PACK] TAIWAN GABA TEA', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860df799737.jpg' },
+    { id: 9, price: '1.26', name: 'Sprite Soft Drink Soda 250ml Sprite Lemon Lime', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860e92afba0.jpg' },
+    { id: 10, price: '72.43', name: 'Signus Wine Series 750ml (Chile Wine)', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c1850ff9.jpg' },
+    { id: 11, price: '3.79', name: 'Jasmine Tea 6 packs x 8g / Scented Tea / Chinese Tea', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860de444698.jpg' },
+    { id: 12, price: '17.23', name: 'BOH TEA Cameron Highlands Teabag Black Tea 100S', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860de9118b6.jpg' },
+    { id: 13, price: '17.36', name: 'Teh Boh Cameron Highlands Tea Leaves 100g / 250g / 500g', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860dec79027.jpg' },
+    { id: 14, price: '22.88', name: 'Teh Ginseng Buah Kojic Tea Herba', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860dee2f4e6.jpg' },
+    { id: 15, price: '13.80', name: 'Spy Cocktail Wine 275ml', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c04ab046.jpg' },
+    { id: 16, price: '47.03', name: 'Chile Conquistador Merlot Red Wine 2019', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c06571ce.jpg' },
+    { id: 17, price: '13.74', name: 'Spy Wine Cooler Red Beverage 275ml', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c07b3641.jpg' },
+    { id: 18, price: '46.69', name: 'Calore Chianti Classico Merlot Red Wine 750ml', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c0a1b088.jpg' },
+    { id: 19, price: '38.98', name: 'ROCENI Reserva Merlot 375ml / 500ml Red Wine', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c0c480e4.jpg' },
+    { id: 20, price: '51.75', name: 'Tempranillo Red Wine 750ml (Slight Sweet)', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c0f1d400.jpg' },
+    { id: 21, price: '78.20', name: '19 CRIMES CABERNET SAUVIGNON CRIME', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c10a89ca.jpg' },
+    { id: 22, price: '51.75', name: 'Vendicarlo Merlot Red Wine 750ml', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c151a683.jpg' },
+    { id: 23, price: '43.58', name: 'Sandi Gold Merlot Red Wine 2018 750ml', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c16d9c9b.jpg' },
+    { id: 24, price: '87.97', name: 'Richland Wines Cabernet Sauvignon / Durif / Merlot 750ml', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c189a5ef.jpg' },
+    { id: 25, price: '1.72', name: 'Spring Snail Green Tea / Chinese Tea Loose Leaf Tea', image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860de1bc1ce.jpg' },
+]
+
 export default {
     name: 'DashboardPage',
 
@@ -362,9 +372,23 @@ export default {
 
     data() {
         return {
-            activeFilter: 'Semua',
             activeOpportunity: 0,
-            activeCategory: 0,
+            archusOffers: {
+                black: {
+                    title: 'Peribadi',
+                    subtitle: 'Barang-barang kebersihan',
+                    description: 'Dapatkan pilihan produk penjagaan diri dan kebersihan harian yang praktikal, selesa dan mudah dibeli.',
+                    image: 'https://shopdemoai.xyz/assets/banner_7-CDYNaa-R.png',
+                    alt: 'Personal care products',
+                },
+                orange: {
+                    title: 'Kosmetik',
+                    subtitle: 'Dari Korea',
+                    description: 'Terokai pilihan kosmetik dan kecantikan popular dengan gaya moden, warna menarik dan kegunaan harian.',
+                    image: 'https://shopdemoai.xyz/assets/banner_8-C7R3S6Br.png',
+                    alt: 'Korean cosmetic products',
+                },
+            },
             sideCategories: [
                 'Sukan & aktiviti',
                 'Pakaian',
@@ -446,159 +470,47 @@ export default {
                     description: 'Beg bergaya dengan ruang yang praktikal untuk kegunaan harian.',
                 },
             ],
-            filters: ['Semua', 'Minuman', 'Peralatan rumah', 'Pakaian lelaki', 'Pakaian wanita'],
-            stores: [
-                {
-                    name: 'Amazon',
-                    products: 560,
-                    sales: 0,
-                    rating: '100%',
-                    logo: 'https://gallery.shopdemoai.xyz/merchant/2026-02-07/dcKo4eXX4URAiJyjjyb4AjIeZmiJMjo0r8vT67dA.png',
-                },
-                {
-                    name: 'Richland Wines',
-                    products: 84,
-                    sales: 12,
-                    rating: '98%',
-                    logo: '',
-                },
-                {
-                    name: "Jacob's Creek Official",
-                    products: 32,
-                    sales: 45,
-                    rating: '100%',
-                    logo: '',
-                },
-                {
-                    name: 'HI TOP TEA Store',
-                    products: 67,
-                    sales: 8,
-                    rating: '97%',
-                    logo: '',
-                },
-            ],
+            store: {
+                name: 'Amazon',
+                products: 560,
+                sales: 0,
+                rating: '100%',
+                logo: 'https://gallery.shopdemoai.xyz/merchant/2026-02-07/dcKo4eXX4URAiJyjjyb4AjIeZmiJMjo0r8vT67dA.png',
+            },
             opportunities: [
                 {
-                    shortTitle: 'Pasaran borong',
-                    caption: 'Akses pilihan rentas sempadan',
-                    tag: 'UNTUK PEMBELI',
-                    eyebrow: 'PASARAN RENTAS SEMPADAN',
-                    title: 'Sumber borong yang lebih luas, dalam satu tempat.',
-                    description: 'Cari produk, pembekal dan tawaran borong untuk mengembangkan pilihan perniagaan anda.',
-                    points: ['Katalog pembekal antarabangsa', 'Harga borong lebih telus', 'Pilihan produk sentiasa dikemas kini'],
-                    action: 'Teroka pasaran',
-                    imageLabel: 'Gambar pasaran borong',
-                    image: 'https://shopdemoai.xyz/assets/banner_10-CHYWyMAK.png',
+                    nav: 'Pasaran borong',
+                    icon: 'fa-solid fa-store',
+                    title: 'Mall Borong E-Commerce Rentas Sempadan',
+                    description: 'Jualan jenama tidak berkesudahan',
+                    action: '',
+                    mode: 'market',
+                    bgImage: 'https://shopdemoai.xyz/assets/banner_9-BNjCvRiq.png',
+                    figureImage: 'https://shopdemoai.xyz/assets/banner_10-CHYWyMAK.png',
                 },
                 {
-                    shortTitle: 'Kongsi & jana',
-                    caption: 'Ganjaran rakan kongsi',
-                    tag: 'UNTUK RAKAN KONGSI',
-                    eyebrow: 'PROGRAM PERKONGSIAN',
-                    title: 'Kongsi peluang dan jana komisen sehingga $100,000.',
-                    description: 'Cadangkan penjual berkualiti kepada Shop Demo dan bina pendapatan melalui rangkaian anda.',
-                    points: ['Komisen berdasarkan prestasi', 'Papan pemuka kemajuan', 'Sokongan untuk rakan kongsi utama'],
-                    action: 'Sertai program',
-                    imageLabel: 'Gambar program perkongsian',
-                    image: 'https://gallery.shopdemoai.xyz/images/news/2026-02-07/x0RbJxAEX4lkyg9Gp5Q8TLAX9uV6KGZHFvfUVQhf.jpg',
-                },
-                {
-                    shortTitle: 'Langgan berita',
-                    caption: 'Tawaran terus kepada anda',
-                    tag: 'UNTUK SEMUA',
-                    eyebrow: 'BERITA & PROMOSI',
-                    title: 'Jangan terlepas koleksi baru dan tawaran istimewa.',
-                    description: 'Terima pilihan produk, kempen bermusim dan berita penting tanpa perlu mencarinya sendiri.',
-                    points: ['Diskaun terpilih', 'Pelancaran produk baru', 'Berita ringkas dan berguna'],
-                    action: 'Mula melanggan',
-                    imageLabel: 'Gambar berita dan promosi',
-                    image: 'https://gallery.shopdemoai.xyz/images/news/2026-02-07/TsWYMyshL0Ck9kYNPof7M7CUiiYemT2LvPWPBrLe.jpg',
+                    nav: 'Kongsi komisen',
+                    icon: 'fa-solid fa-handshake',
+                    title: 'Menjadi Perniagaan berkongsi komisen tertinggi $ 100,000',
+                    description: 'Dapatkan komisen dengan merujuk penjual - rakan kongsi teratas membuat sehingga $ 100,000',
+                    action: 'Sertailah sekarang',
+                    mode: 'commission',
+                    bgImage: '',
+                    figureImage: '',
                 },
             ],
-            products: [
-                {
-                    id: 1,
-                    category: 'MINUMAN',
-                    name: 'Roceni Reserva Merlot Red Wine 500ml',
-                    price: '35.07',
-                    badge: 'BARU',
-                    placeholder: 'Gambar Roceni Merlot',
-                    image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c076af98.jpg',
-                },
-                {
-                    id: 2,
-                    category: 'MINUMAN',
-                    name: 'Red Wine Merlot 750ml Clara Rosy',
-                    price: '41.17',
-                    badge: '',
-                    placeholder: 'Gambar Red Wine Merlot',
-                    image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c0517d54.jpg',
-                },
-                {
-                    id: 3,
-                    category: 'TEH',
-                    name: 'Jasmine Green Tea 9601 1kg',
-                    price: '9.20',
-                    badge: 'POPULAR',
-                    placeholder: 'Gambar Jasmine Tea',
-                    image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860de63b00e.jpg',
-                },
-                {
-                    id: 4,
-                    category: 'MINUMAN',
-                    name: 'Wine Of Spain Marcaux Merlot 2016',
-                    price: '45.88',
-                    badge: '',
-                    placeholder: 'Gambar Marcaux Merlot',
-                    image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860c037d87c.jpg',
-                },
-                {
-                    id: 5,
-                    category: 'TEH',
-                    name: 'All Kind Of Chinese Tea Gift Box',
-                    price: '14.37',
-                    badge: '',
-                    placeholder: 'Gambar kotak teh Cina',
-                    image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860de077bef.jpg',
-                },
-                {
-                    id: 6,
-                    category: 'TEH',
-                    name: 'Taiwan GABA Tea Single Pack',
-                    price: '11.38',
-                    badge: 'BARU',
-                    placeholder: 'Gambar Taiwan GABA Tea',
-                    image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860df799737.jpg',
-                },
-                {
-                    id: 7,
-                    category: 'TEH',
-                    name: 'Chinese Tea Series Selection',
-                    price: '2.07',
-                    badge: '',
-                    placeholder: 'Gambar Chinese Tea Series',
-                    image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860df1a8183.jpg',
-                },
-                {
-                    id: 8,
-                    category: 'MINUMAN',
-                    name: 'Glinter Sparkling Beverage 350ml',
-                    price: '4.02',
-                    badge: 'HALAL',
-                    placeholder: 'Gambar Glinter Sparkling',
-                    image: 'https://gallery.shopdemoai.xyz/images/models/2025-07-09/69860e9799104.jpg',
-                },
-            ],
+            products: newProducts,
+            recommendedProducts,
         }
     },
 
     computed: {
-        selectedCategory() {
-            return this.categories[this.activeCategory]
-        },
-
         selectedOpportunity() {
             return this.opportunities[this.activeOpportunity]
+        },
+
+        hotProducts() {
+            return this.recommendedProducts
         },
     },
 

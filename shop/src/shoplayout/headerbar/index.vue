@@ -1,19 +1,14 @@
 <template>
     <header class="shop-header">
-        <div class="shop-container shop-utility-bar">
-            <button class="shop-wordmark" type="button" @click="$router.push('/shop')">
-                <span class="shop-wordmark-mark">S</span>
-                <span>SHOP DEMO</span>
+        <div class="shop-container shop-header-row">
+            <button class="shop-wordmark shop-wordmark-logo-button" type="button" @click="$router.push('/shop')">
+                <img
+                    class="shop-wordmark-logo"
+                    src="https://shopdemoai.xyz/assets/logo-BtJFXMnz.png"
+                    alt="Shop Demo"
+                >
             </button>
 
-            <div class="shop-account-links">
-                <button type="button">Log masuk</button>
-                <span>atau</span>
-                <button type="button">Daftar</button>
-            </div>
-        </div>
-
-        <div class="shop-container shop-main-header">
             <label class="shop-search">
                 <span class="shop-search-symbol" aria-hidden="true"></span>
                 <input
@@ -24,15 +19,82 @@
                 <button type="button">Cari</button>
             </label>
 
-            <div class="shop-quick-actions">
-                <button type="button" aria-label="Troli">
+            <div class="shop-header-actions">
+                <button class="shop-header-icon-btn" type="button" aria-label="Troli">
                     <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
-                    <span>Troli</span>
                 </button>
-                <button type="button" aria-label="Akaun saya">
-                    <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
-                    <span>Saya</span>
-                </button>
+
+                <div class="shop-header-dropdown" :class="{ open: openMenu === 'help' }" @click.stop>
+                    <button
+                        class="shop-header-icon-btn"
+                        type="button"
+                        aria-label="Bantuan pelanggan"
+                        :aria-expanded="openMenu === 'help'"
+                        @click="toggleMenu('help')"
+                    >
+                        <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="shop-header-dropdown-menu">
+                        <button type="button" @click="closeMenus">
+                            <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                            Khidmat pelanggan
+                        </button>
+                        <button type="button" @click="closeMenus">
+                            <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                            FAQ / Mesej
+                        </button>
+                    </div>
+                </div>
+
+                <div class="shop-header-dropdown" :class="{ open: openMenu === 'language' }" @click.stop>
+                    <button
+                        class="shop-header-icon-btn shop-language-icon-btn"
+                        type="button"
+                        aria-label="Pilih bahasa"
+                        :aria-expanded="openMenu === 'language'"
+                        @click="toggleMenu('language')"
+                    >
+                        <span class="shop-language-flag">{{ selectedLanguage.flag }}</span>
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="shop-header-dropdown-menu shop-language-menu">
+                        <button
+                            v-for="language in languages"
+                            :key="language.code"
+                            type="button"
+                            :class="{ active: selectedLanguage.code === language.code }"
+                            @click="chooseLanguage(language)"
+                        >
+                            <span>{{ language.flag }}</span>
+                            {{ language.label }}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="shop-header-dropdown shop-user-dropdown" :class="{ open: openMenu === 'account' }" @click.stop>
+                    <button
+                        class="shop-header-icon-btn"
+                        type="button"
+                        aria-label="Akaun saya"
+                        :aria-expanded="openMenu === 'account'"
+                        @click="toggleMenu('account')"
+                    >
+                        <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="shop-header-dropdown-menu shop-account-menu">
+                        <button type="button" @click="closeMenus">
+                            <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
+                            Log masuk
+                        </button>
+                        <button type="button" @click="closeMenus">
+                            <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                            Daftar
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
@@ -45,7 +107,42 @@ export default {
     data() {
         return {
             search: '',
+            openMenu: null,
+            selectedLanguage: {
+                code: 'MY',
+                label: 'Malaysia',
+                flag: '🇲🇾',
+            },
+            languages: [
+                { code: 'MY', label: 'Malaysia', flag: '🇲🇾' },
+                { code: 'EN', label: 'English', flag: '🇬🇧' },
+                { code: 'CN', label: '中文', flag: '🇨🇳' },
+                { code: 'ID', label: 'Indonesia', flag: '🇮🇩' },
+            ],
         }
+    },
+
+    mounted() {
+        document.addEventListener('click', this.closeMenus)
+    },
+
+    beforeUnmount() {
+        document.removeEventListener('click', this.closeMenus)
+    },
+
+    methods: {
+        toggleMenu(menu) {
+            this.openMenu = this.openMenu === menu ? null : menu
+        },
+
+        closeMenus() {
+            this.openMenu = null
+        },
+
+        chooseLanguage(language) {
+            this.selectedLanguage = language
+            this.closeMenus()
+        },
     },
 }
 </script>
