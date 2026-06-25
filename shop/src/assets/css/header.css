@@ -1,0 +1,320 @@
+/* header: component-owned styles. */
+
+.shop-header {
+    position: relative;
+    z-index: 20;
+    background: var(--shop-white);
+    border-bottom: 1px solid var(--shop-line);
+}
+
+.shop-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: var(--shop-ink);
+    font-weight: 700;
+    letter-spacing: .08em;
+    cursor: pointer;
+}
+
+.shop-search {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--shop-line);
+    border-radius: 999px;
+    background: #f3f2ee;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.shop-search:focus-within {
+    border-color: var(--shop-orange);
+    box-shadow: 0 0 0 3px rgba(242, 106, 46, .12);
+}
+
+.shop-search-symbol {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    margin-left: 20px;
+    border: 1.8px solid var(--shop-ink);
+    border-radius: 50%;
+}
+
+.shop-search-symbol::after {
+    content: "";
+    position: absolute;
+    right: -5px;
+    bottom: -3px;
+    width: 7px;
+    height: 2px;
+    background: var(--shop-ink);
+    transform: rotate(45deg);
+    transform-origin: left center;
+}
+
+.shop-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    padding: 0 16px;
+    background: transparent;
+    color: var(--shop-ink);
+}
+
+.shop-search input::placeholder {
+    color: #94928a;
+}
+
+.shop-search button {
+    height: 38px;
+    min-width: 78px;
+    margin-right: 5px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--shop-ink);
+    color: var(--shop-white);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.shop-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid var(--shop-line);
+    box-shadow: 0 .2em .8em rgba(24, 24, 21, .03);
+}
+
+.shop-header-row {
+    min-height: 5.6em;
+    display: grid;
+    grid-template-columns: auto minmax(22em, 1fr) auto;
+    align-items: center;
+    gap: 2.25em;
+    background: transparent;
+}
+
+.shop-wordmark {
+    display: inline-flex;
+    align-items: center;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.shop-wordmark-logo-button {
+    height: 3.6em;
+}
+
+.shop-wordmark-logo {
+    height: 3em;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.shop-search {
+    width: 100%;
+    max-width: 42em;
+    height: 3em;
+    justify-self: start;
+    margin-left: 1.3em;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--shop-line);
+    border-radius: 999px;
+    background: #f3f2ee;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.shop-search:focus-within {
+    border-color: var(--shop-orange);
+    box-shadow: 0 0 0 .2em rgba(247, 153, 43, .14);
+}
+
+.shop-search-symbol {
+    position: relative;
+    width: 1.12em;
+    height: 1.12em;
+    margin-left: 1.25em;
+    border: .12em solid var(--shop-ink);
+    border-radius: 50%;
+}
+
+.shop-search-symbol::after {
+    content: "";
+    position: absolute;
+    right: -.32em;
+    bottom: -.2em;
+    width: .45em;
+    height: .12em;
+    background: var(--shop-ink);
+    transform: rotate(45deg);
+    transform-origin: left center;
+}
+
+.shop-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    padding: 0 1em;
+    background: transparent;
+    color: var(--shop-ink);
+}
+
+.shop-search input::placeholder {
+    color: #94928a;
+}
+
+.shop-search button {
+    height: 2.38em;
+    min-width: 4.9em;
+    margin-right: .32em;
+    border: 0;
+    border-radius: 999px;
+    background: var(--shop-ink);
+    color: var(--shop-white);
+    font-size: .82em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.shop-search button:hover {
+    background: #000000;
+    transform: translateY(-.08em);
+}
+
+.shop-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .8em;
+    margin-left: 1.2em;
+    white-space: nowrap;
+}
+
+.shop-header-dropdown {
+    position: relative;
+}
+
+.shop-header-icon-btn {
+    width: 3.3em;
+    height: 2.8em;
+    border: 1px solid var(--shop-line);
+    border-radius: .85em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: var(--shop-ink);
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.shop-header-icon-btn:hover,
+.shop-header-dropdown.open .shop-header-icon-btn {
+    border-color: #d9d6cd;
+    background: var(--shop-paper);
+    box-shadow: 0 .2em .6em rgba(24, 24, 21, .05);
+}
+
+.shop-header-icon-btn i {
+    color: var(--shop-ink);
+    font-size: 1.2em;
+}
+
+.shop-language-icon-btn {
+    width: auto;
+    min-width: 3.9em;
+    padding: 0 .75em;
+    gap: .45em;
+}
+
+.shop-language-flag {
+    font-size: 1.15em;
+    line-height: 1;
+}
+
+.shop-header-dropdown-menu {
+    position: absolute;
+    z-index: 130;
+    right: 0;
+    top: calc(100% + .6em);
+    min-width: 12.5em;
+    padding: .5em;
+    display: none;
+    border: 1px solid var(--shop-line);
+    border-radius: .9em;
+    background: var(--shop-white);
+    box-shadow: 0 1em 2.5em rgba(24, 24, 21, .14);
+}
+
+.shop-header-dropdown.open .shop-header-dropdown-menu {
+    display: grid;
+    gap: .25em;
+}
+
+.shop-header-dropdown-menu::before {
+    content: "";
+    position: absolute;
+    right: 1.2em;
+    top: -.4em;
+    width: .75em;
+    height: .75em;
+    border-left: 1px solid var(--shop-line);
+    border-top: 1px solid var(--shop-line);
+    background: var(--shop-white);
+    transform: rotate(45deg);
+}
+
+.shop-header-dropdown-menu button {
+    width: 100%;
+    min-height: 2.55em;
+    border: 0;
+    border-radius: .65em;
+    padding: 0 .75em;
+    display: flex;
+    align-items: center;
+    gap: .7em;
+    background: transparent;
+    color: var(--shop-ink);
+    font-size: .9em;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.shop-header-dropdown-menu button:hover,
+.shop-header-dropdown-menu button.active {
+    background: var(--shop-paper);
+    color: var(--shop-orange-dark);
+}
+
+.shop-header-dropdown-menu button i {
+    width: 1.2em;
+    color: var(--shop-orange);
+    text-align: center;
+}
+
+.shop-account-menu {
+    min-width: 10.5em;
+}
+
+.shop-language-menu {
+    min-width: 11em;
+}

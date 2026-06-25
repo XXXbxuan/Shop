@@ -10,8 +10,6 @@
 </template>
 
 <script>
-import '@/assets/css/shop.css'
-import '@/assets/fonts/font-awesome/style.css'
 import HeaderBar from './headerbar/index.vue'
 import SubHeaderBar from './subheaderbar/index.vue'
 import FooterBar from './footerbar/index.vue'

@@ -1,0 +1,40 @@
+:root {
+    /* Brand */
+    --shop-color-primary: #f7992b;
+    --shop-color-primary-dark: #d87900;
+
+    /* Text */
+    --shop-color-text: #181815;
+    --shop-color-text-muted: #6f6e67;
+    --shop-color-text-inverse: #ffffff;
+
+    /* Surfaces */
+    --shop-color-background: #f7f5ef;
+    --shop-color-surface: #ffffff;
+    --shop-color-surface-soft: #eee8db;
+    --shop-color-border: #deddd5;
+
+    /* Typography */
+    --shop-font-family: "Shop Gate", "Shop Noto", Arial, sans-serif;
+    --shop-font-size: 16px;
+
+    /* Layout */
+    --shop-radius: 18px;
+    --shop-page-width: 1880px;
+    --shop-wide-width: 1720px;
+    --shop-content-width: 1280px;
+    --shop-page-gutter: 48px;
+
+    /* Compatibility aliases used by the existing dashboard styles. */
+    --shop-ink: var(--shop-color-text);
+    --shop-muted: var(--shop-color-text-muted);
+    --shop-line: var(--shop-color-border);
+    --shop-paper: var(--shop-color-background);
+    --shop-white: var(--shop-color-surface);
+    --shop-orange: var(--shop-color-primary);
+    --shop-orange-dark: var(--shop-color-primary-dark);
+    --shop-cream: var(--shop-color-surface-soft);
+    --shop-fixed-page: var(--shop-page-width);
+    --shop-fixed-wide: var(--shop-wide-width);
+    --shop-fixed-inner: var(--shop-content-width);
+}

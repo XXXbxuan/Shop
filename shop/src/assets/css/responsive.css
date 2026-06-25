@@ -1,1698 +1,543 @@
-@media(max-width:1366px){
-    .el-dialog{
-        width: 50% !important;
-    }
-    .career-text-title{
-        font-size: 18px!important;
-    }
-    .career-about-desc{
-        font-size: 18px!important;
-    }
-    .approach-section-text{
-        font-size: 15px!important;
-    }
-    .textInvestment-fara{
-        font-size: 34px;
-    }
-    .fara-img{
-        height: 470px!important;
-    }
-}
+/* responsive: component-owned styles. */
 
-@media(max-width:1024px){
-    .custom-size{
-        max-width: 100%;
+@media (max-width: 1080px) {
+    .shop-hero-layout {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+    .shop-mini-promos {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: none;
+    }
+
+    .shop-product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .shop-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.8em;
+    }
+
+    .shop-footer-links {
+        padding: 2.4em 0 0;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.8em;
+    }
+
+    .shop-payment-panel {
         width: 100%;
+        margin: 0 0 1.5em;
+        padding: 2.4em 2em;
     }
 
-    .footer{
-        width: 100%;
-        left: 0;
-    }
-
-
-    .el-dialog{
-        width: 90% !important;
-    }
-
-    .approach-title-text, .fundamentals-title-text,.opportunity-title{
-        font-size: 3.2vw;
-    }
-    .approach-text{
-        font-size: 16px;
-    }
-    .approach-container{
-        max-width: 740px;
-    }
-
-    .strategy-title{
-        font-size: 14px!important;
-    }
-    .people-title{
-        font-size: 17px!important;
-    }
-    .people-job-role{
-        font-size: 11px!important;
-    }
-    .approach-section-title{
-        font-size: 33px!important;
-    }
-    .approach-text-container{
-        padding:2rem 2rem 0 !important;
-    }
-    .fundamentals-title{
-        font-size: 40px;
-    }
-    .fundamentals-text{
-        font-size: 18px;
+    .shop-payment-panel .item-1 {
+        max-width: 30em;
     }
 }
+@media (max-width: 760px) {
+    .shop-container {
+        width: min(100% - 28px, 1280px);
+    }
 
-@media(max-width:992px){
-    .header-web{
-        display: none!important;
+    .shop-search {
+        height: 43px;
     }
-    .header-mobile{
-        display: block!important;
+
+    .shop-search button {
+        min-width: 62px;
+        height: 34px;
     }
-    .header-container{
-        position: relative;
-        height: 55px!important;
+
+    .shop-navigation-inner {
+        gap: 24px;
     }
-    .header-menu-mobile{
-        display: block;
-        position: absolute;
-        z-index: 7;
-        top: .5rem;
-        right: .5rem;
-        font-size: 30px;
-        cursor: pointer;
-        color: #4a7bbc;
+
+    .shop-dashboard {
+        padding-top: 16px;
     }
-    .farallon-logo{
-        position: absolute;
-        top: 8px;
-        left: .5rem;
-        height: 100%;
-        max-height: 40px;
+
+    .shop-hero-layout {
+        grid-template-columns: 1fr;
     }
-    .fara-img{
-        height: 400px!important;
-        min-height: 400px!important;
-    }
-    .farallon-image{
-        min-height: 400px!important;
-    }
-    .textInvestment-fara{
-        font-size: 4vw;
-    }
-    .textFarallon-fara{
-        font-size: 13px!important;
-    }
-    .approach-container{
-        max-width: 640px;
-        text-align: center;
-        margin: 0 auto;
-        padding: 3rem 1rem;
-    }
-    /* //footer */
-    .footer-section-1.expand{
+
+    .shop-category-menu {
+        min-height: 0;
         display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    .footer-section-2{
-        display: flex;
-        flex-direction: column;
-    }
-    .footer-copyright{
-        margin-top: 1rem;
-        justify-content: flex-start;
-    }
-    .footer-icon{
-        margin-bottom: 2rem;
-    }
-    .contact-text{
-        font-size: 17px!important;
-    }
-    .working-title{
-        font-size: 13px!important;
-    }
-    .career-working-text{
-        font-size: 15px!important;
-    }
-    .section-image-text{
-        min-height: 400px!important;
-    }
-    .image-about{
-        height: 400px!important;
-    }
-    .text-about-wrapper{
-        padding: 2rem 1rem!important;
-    }
-    .career-about-desc {
-        font-size: 13px !important;
-    }
-    .approach-section-text{
-        font-size: 13px!important;
-    }
-    .text-about-title{
-        font-size: 23px!important;
-    }
-    .text-about-desc{
-        font-size: 16px!important;
-    }
-    .manage-text-name{
-        font-size: 3.2vw;
-    }
-    .manage-text-quotes{
-        font-size: 16px;
-    }
-    .manage-text-container{
-        padding:2rem;
-    }
-    .privacy-policy-text1,.privacy-policy-title,.privacy-policy-tBOld{
-        font-size: 16px!important;
-    }
-    .ourpeople-d-grid{
-        grid-template-columns: repeat(4, 1fr)!important;
-    }
-}
-
-@media(max-width:880px){
-    .contact-title{
-        font-size: 32px!important;
-    }
-    .contact-1-section{
-        padding: 2rem!important;
-        min-height: 400px!important;
-    }
-    .approach-title-text,.fundamentals-title-text,.opportunity-title{
-        font-size: 26px;
-    }
-    .dashboard{
-        padding-left: .5rem;
-        padding-right: .5rem;
-    }
-    .about-approach-title-text{
-        font-size: 26px!important;
-    }
-    .manage-text-name{
-        font-size: 26px;
-    }
-    .person-text{
-        font-size: 17px!important;
-    }
-    .fallon-latin-title{
-        font-size: 28px!important;
-    }
-    .fallo-latin-ltda,.latin-requrest, .latin-text-1{
-        font-size: 17px!important;
-    }
-    .privacy-title{
-        font-size: 32px!important;
-    }
-    .gdpr-text1,.gdpr-title,.privacy-text2,.privacy-text1{
-        font-size: 17px!important;
-    }
-    .read-user-agreement,.user-agreement-title,.user-agreement-text2,.user-agreement-text{
-        font-size: 17px!important;
-    }
-    .privacy-link{
-        font-size: 17px!important;
-    }
-}
-
-@media (max-width:767px){
-    .textInvestment-fara{
-        font-size: 30px!important;
-        margin-bottom: 1rem;
-    }
-    .farallon-image {
-        min-height: 300px !important;
-        width:100%
-    }
-    .fara-img{
-        height: 300px!important;
-        min-height: 0px !important;
-    }
-    .farallon-container{
-        padding:.5rem;
-    }
-    .fara.expand{
-        display: flex;
-        flex-direction: column;
-    }
-    .footer-text-container{
-        display: flex;
-        flex-direction: column;
-    }
-    .footer-text{
-        padding-bottom: 1rem;
-    }
-    .contact-title{
-        /* font-size: 15px!important; */
-    }
-    .office-title{
-        font-size: 26px!important;
-    }
-    .office-title-text{
-        font-size: 20px!important;
-    }
-    .contact-2-section{
-        width: 100%!important ;
-        min-height: 0px!important;
-        height: 300px!important;
-    }
-    .office-title{
-        margin-bottom: .5rem!important;
-    }
-    .contact-container.expand {
-        display: flex;
-        flex-direction: column;
-        align-items: start;
-    }
-    .contact-1-section{
-        padding: .5rem!important;
-        min-height: 0px!important;
-    }
-    .career-working-container{
-        padding:0!important;
-        padding-top: 2.5rem!important;
-        padding-bottom: 1rem!important;
-        padding-left: 1rem!important;
-        padding-right: 1rem!important;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 12px;
+        scrollbar-width: none;
     }
 
-    .section-image-text{
-        display: flex;
-        flex-direction: column;
-    }
-    .img-about-wrapper{
-        width: 100%!important;
-    }
-    .text-about-wrapper{
-        width: 100%!important;
-    }
-    .flex-cl-reverse{
-        flex-direction: column-reverse!important;
-    }
-    .hover-wrapper{
-        min-height: 0px!important;
-    }
-    .strategy-text{
-        margin-top: 4rem!important;
-    }
-    .approach-text-container{
-        width: 100%!important;
-        padding:2rem 0rem!important;
-    }
-    .approach-wrapper{
-        margin-bottom:0rem!important;
-    }
-    .people-image{
-        height: 300px;
-    }
-    .about-approach-learn-btn.expand.expand{
-        display: flex;
-        flex-direction: column;
-        text-align: center;
-        align-items: center;
-    }
-    .about-capability-text{
-        font-size: 18px!important;
-    }
-    .text-about-desc{
-        max-width: none;
-        line-height: 1.4;
-    }
-    .text-about-title{
-        font-size: 20px!important;
-    }
-    .timeline-web{
-        display: none!important;
-    }
-    .timeline-mobile{
-        display: block!important;
-    }
-    .time-line-image-title::before{
-        width: 100%!important;
-    }
-    .our-timeline{
-        margin-bottom: 0px!important;
-    }
-    .time-line-image-container{
-        padding: 1.2rem!important;
-    }
-    .time-line-image-desc{
-        font-size: 25px!important;
-    }
-    .div-timeline-desc{
-        padding:1.2rem!important;
-    }
-    .timeline-title{
-        font-size: 17px!important;
-    }
-    .image-partner{
-        position: relative;
-        -o-object-fit: cover;
-        object-fit: cover;
-        min-width: 100%;
-        min-height: 100%;
-        max-height: 101%;
-        height: auto!important;
-        width: 100%!important;
-    }
-    .image-container-manage{
-        max-height: 300px;
-        height: auto!important;
-    }
-    .working-container-manage{
-        min-height: 300px!important;
-        height: auto!important;
-    }
-    .manage-text-container{
-        padding:1rem!important
-    }
-    .manage-text-job::after{
-        content:none!important;
-        /* display: ; */
-    }
-    .fundamentals-mobile-1 {
-        display: flex!important;
-        justify-content: space-evenly;
-    }
-    .fundamentals-title-text-mobile-1{
-        text-align: center;
-        max-width: 740px;
-        padding: 2rem .5rem!important;
-        align-items: self-start!important;
-        font-size: 26px!important;
-    }
-    .fundamendatls-d-flex-wrap{
-        display: flex;
-        flex-direction: column;
-    }
-    .fundamentals-container{
-        padding:1rem!important;
-    }
-    .fundamentals-title-home{
-        font-size: 5vw;
-    }
-    .person-image-container{
-        align-self: flex-start;
-    }
-    .ourpeople-d-grid{
-        grid-template-columns: repeat(3, 1fr)!important;
-    }
-    .person-img{
-        object-fit: cover!important;
-        align-items: stretch;
-        width: 100%!important;
-        height: 100%!important;
-        position: static!important;
-        transform: none!important   ;
-    }
-    .person-image-container{
-        align-self: auto!important;
-        position: static!important;
-    }   
-}
-
-@media(max-width:665px){
-    .ourpeople-d-grid{
-        grid-template-columns: repeat(2, 1fr)!important;
-    }
-
-    .custom-size{
-        max-width: 100%;
-        width: 100%;
-    }
-
-    .last-row{
-        flex-direction: column;
-    }
-
-    .last-row-item .custom-button{
-        font-size: 13px;
-        margin-top: 18px !important;
-        padding: 8px;
-    }
-
-    .profile-head{
-        padding: 7px 20px 25px;
-        margin: 0 15px 0;
-    }
-
-    .login-form{
-        padding: 20px 0;
-    }
-
-    .login-area{
-        margin: 20px 15px;
-    }
-
-    .dashboard-head{
-        margin-top: 4px;
-    }
-
-    .custom-page-content,.custom-content{
-        padding: 15px;
-    }
-
-    .contact-head{
-        padding: 20px 15px;
-    }
-
-    .contact-content{
-        margin: 0 15px 10px;
-    }
-
-    .el-message-box{
-        width: 90%;
-    }
-
-    .el-message{
-        width: 200px;
-        height: 200px;
-    }
-
-    .custom-input .el-input-group__prepend{
-        padding: 10px 0px 10px 15px;
-    }
-
-    .custom-input .el-input__wrapper{
-        padding: 5px 5px 5px 13px;
-    }
-
-    .custom-input .el-input__wrapper input{
-        font-size: 13px;
-    }
-
-    .sidebar{
-        width: 80%;
-        max-width: 310px;
-    }
-
-    .sidebar-header{
-        padding: 20px;
-    }
-
-    .custom-page-bg{
-        padding: 15px 15px 0;
-    }
-
-    .custom-page-bg.px-0 .custom-header-title{
-        padding: 0 15px;
-    }
-
-    .footer .item i{
-        font-size: 20px;
-    }
-    
-    .footer p{
-        font-size: 12.5px;
-        line-height: 14px;
-        font-weight: 400;
-        margin: 3px 0 0;
-    }
-
-    .footer .item{
-        padding: 14px 0 13px;
-    }
-
-    .custom-title{
-        font-size: 19px;
-        margin-bottom: 0;
-    }
-
-    .custom-title-big .left i{
-        font-size: 20px;
-        margin-right: 5px;
-    }
-
-    .custom-icon{
-        font-size: 20px;
-    }
-
-    .custom-button{
-        font-size: 13.5px;
-        padding: 10px;
-    }
-
-    .login-form .custom-button{
-        margin-top: 45px;
-    }
-
-    .custom-submit-form .el-form-item{
-        padding: 8px 13px;
-        margin-bottom: 16px;
-    }
-
-    .custom-submit-form .el-form-item__label{
-        font-size: 13px !important;
-    }
-
-    .custom-submit-form .el-input__inner{
-        font-size: 13px !important;
-    }
-
-    .custom-outline-button{
-        font-size: 14.5px;
-    }
-
-    .custom-submit-form .append .el-input-group__append{
-        font-size: 16px;
-        padding: 0;
-    }
-
-    .custom-submit-form .append.el-form-item{
-        padding-left: 13px;
-    }
-
-    .custom-submit-form .append .el-input__wrapper{
-        padding: 8px 12px 8px 0 !important;
-    }
-
-    .custom-submit-form .append label{
-        padding: 8px 0;
-    }
-
-    .custom-row-form .el-form-item__label{
-        /* width: 50%; */
-        font-size: 14px;
-    }
-
-    .custom-row-form .el-form-item__content{
-        font-size: 14px;
-    }
-
-    .custom-header{
-        font-size: 15px;
-    }
-
-    .custom-header i{
-        font-size: 17px;
-    }
-
-    .record-area .item .item-button i{
-        font-size: 27px;
-    }
-
-    .record-area .item .item-button i.edit{
-        margin: 0 0 12px 0 !important;
-    }
-
-    .record-area .item .item-content{
-        /* margin-right: 15px; */
-    }
-
-    .record-area .item .item-button{
-        text-align: right;
-    }
-
-    .record-area .item .item-content .subtitle{
-        font-size: 14px;
-        line-height: 16px;
-    }
-
-    .record-area{
-        margin-top: 10px;
-        overflow: auto;
-    }
-
-    .record-area .item .item-content .date,.receipt-form-item .el-form-item__label,.record-area .item .item-content .subtitle{
-        font-size: 13px;
-    }
-
-    .record-area .item .item-content .title,.record-area .item .item-value{
-        font-size: 15.4px;
-    }
-
-    .receipt-title{
-        font-size: 21px;
-    }
-
-    .record-area .item .item-img{
-        height: 40px;
-        margin-right: 15px;
-    }
-
-    .record-area-date .item-date{
-        font-size: 13px;
-        line-height: 16px;
-    }
-
-    .record-area-date .item-content{
-        padding: 12px 15px;
-    }
-
-    .record-area-date .item .item-content .date{
-        font-size: 13px;
-    }
-
-    .record-area-date .item .item-content .title{
-        font-size: 16px;
-        margin-bottom: 3px;
-    }
-
-    .record-area-date .item .item-content .subtitle{
-        font-size: 14px;
-        line-height: 16.5px;
-    }
-
-    .qr-area .qr-link{
-        font-size: 15px;
-        text-align: center;
-        margin: 10px 0 30px;
-    }
-
-    .custom-submit-form.mobile .el-form-item{
-        flex-direction: column;
-    }
-
-    .custom-submit-form.mobile .el-form-item__label{
-        width: 100%;
+    .shop-category-menu::-webkit-scrollbar {
         display: none;
     }
 
-    .custom-submit-form.mobile .el-input__wrapper{
-        padding: 0;
-    }
-
-    .custom-submit-form.mobile .el-input__inner{
-        text-align: left;
-    }
-
-    .record-area .item{
-        padding: 13px 14px;
-    }
-
-    .login-form-subtitle{
-        font-size: 13.5px;
-        margin-bottom: 18px;
-    }
-
-    .login-form-title{
-        font-size: 20px;
-    }
-
-    .record-area .item .item-value p{
-        text-align: right;
-    }
-
-    .record-area .item .item-value{
-        min-width: 70px;
-    }
-
-    .record-area .item .item-content .subtitle{
-        word-break: break-word;
-    }
-
-    .dashboard-wallet{
-        margin-top: 18px;
-        padding: 20px 15px 15px;
-    }
-
-    .dashboard-wallet .top img{
-        height: 35px;
-    }
-
-    .dashboard-wallet-bg .button-area .custom-button{
-        margin-left: 10px;
-        min-width: 100px;
-        padding: 8px;
-        font-size: 13px;
-    }
-
-    .dashboard-wallet .center .title{
-        margin-top: 25px;
-        font-size: 14px;
-    }
-
-    .dashboard-wallet .center .subtitle{
-        font-size: 23px;
-    }
-
-    .dashboard-wallet .bottom{
-        margin-top: 23px;
-    }
-
-    .dashboard-wallet .bottom .item{
-        padding-left: 0px;
-    }
-
-    .dashboard-wallet .bottom .title{
-        font-size: 16px;
-    }
-
-    .custom-input-title p,.ads-result .center .item .title,.team-detail .item .title,.ico-list .item .top,.ico-summary-bg .desc,.pool-result .item-area .item,.pool-summary-bg .title,.staking-summary .item .left,.staking-summary .item .right,.staking-detail .bottom .left .title, .staking-detail .bottom .center .title,.mission-list .item p,.subscribe-list .item .center .center-item .title,.assets-total,.dashboard-wallet .bottom .subtitle,.dashboard-invite .subtitle,.dashboard-staking .item-area .item .item-subtitle{
-        font-size: 14px;
-    }
-
-    .custom-select .el-input{
-        height: 42px;
-    }
-
-    .dashboard-invite,.dashboard-staking{
-        margin-top: 10px;
-    }
-
-    .dashboard-invite,.dashboard-staking{
-        padding: 14px;
-    }
-
-    .dashboard-invite .title{
-        font-size: 18px;
-        margin-bottom: 0;
-    }
-
-    .dashboard-invite .custom-button{
-        min-width: 70px;
-        padding: 5px;
-        font-size: 13px;
-    }
-    
-    .dashbaord-menu{
-        gap: 7px;
-        margin-top: 10px;
-    }
-
-    .dashbaord-menu .item{
-        min-height: 100px;
-    }
-
-    .dashbaord-menu .item img{
-        min-height: 21px;
-    }
-
-    .dashbaord-menu .item p{
-        font-size: 12.5px;
-        font-weight: 300;
-    }
-
-    .dashboard-staking .custom-button{
-        min-width: 95px;
-        padding: 7px;
-        font-size: 13px;
-    }
-    
-    .dashboard-staking .left .title{
-        font-size: 15px;
-        margin-bottom: 10px;
-    }
-
-    .dashboard-staking .item-area .item .item-title{
-        font-size: 17px;
-    }
-
-    .custom-header-title p{
-        font-size: 20px;
-    }
-
-    .custom-header-title i{
-        font-size: 19px;
-    }
-
-    .assets-summary{
-        margin-top: 15px;
-        padding: 15px;
-    }
-
-    .assets-summary-bg .assets-value{
-        font-size: 21px;
-    }
-
-    .assets-summary-bg .assets-earn{
-        font-size: 15.5px;
-    }
-
-    .assets-summary-bg .item-area{
-        margin-top: 20px;
-    }
-
-    .assets-summary-bg .item-area .subtitle{
-        font-size: 15px;
-    }
-
-    .assets-summary-bg .item-area .title{
-        font-size: 13.3px;
-    }
-
-    .assets-wallet{
-        padding: 13px;
-    }
-
-    .assets-wallet p{
-        font-size: 15px;
-    }
-
-    .assets-wallet .right .subtitle{
-        text-align: end;
-        font-weight: 300;
-        font-size: 14px;
-    }
-
-    .subscribe-bg{
-        padding: 15px;
-    }
-
-    .subscribe-bg .title{
-        font-size: 15px;
-        margin-bottom: 8px;
-    }
-
-    .subscribe-package{
-        display: flex;
-        flex-wrap: nowrap;
-        overflow: hidden;
-        gap: 6px;
-        overflow-x: scroll;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        flex-wrap: unset;
-    }
-
-    .subscribe-package .item{
-        font-size: 13px;
-        padding: 4px 1px;
-        min-width: 30%;
-    }
-
-    .subscribe-progress{
-        margin-top: 13px;
-    }
-
-    .subscribe-amount{
-        margin-top: 4px;
-        font-size: 18px;
-    }
-
-    .subscribe-amount span{
-        font-size: 15px;
-    }
-
-    .subscribe-bottom .left .title, .subscribe-bottom .center .title{
-        font-size: 13px;
-    }
-
-    .subscribe-bottom .left .subtitle, .subscribe-bottom .center .subtitle{
-        font-size: 17px;
-    }
-
-    .subscribe-bottom .right .custom-button{
-        font-size: 13.5px;
-        padding: 8px;
-        min-width: 97px;
-    }
-
-    .subscribe-list .item{
-        padding: 15px;
-    }
-
-    .subscribe-list .item .top .title{
-        font-size: 20px;
-        line-height: 23px;
-    }
-
-    .subscribe-list .item .top .subtitle{
-        font-size: 14px;
-        line-height: 16px;
-    }
-
-    .subscribe-list .item .top img{
-        height: 65px;
-    }
-
-    .subscribe-list .item .top .unit-price{
-        font-size: 14px;
-    }
-
-    .subscribe-list .item .center{
-        margin-top: -4px
-    }
-
-    .subscribe-list .item .center .center-item .subtitle{
-        font-size: 15.5px;
-    }
-
-    .profile-detail{
-        margin-top: 15px;
-        padding: 15px;
-    }
-
-    .profile-detail-bg .top .left .name{
-        font-size: 16.5px;
-        margin-bottom: 5px;
-    }
-
-    .profile-detail-bg .top .left .email{
-        font-size: 15px;
-    }
-
-    .profile-detail-bg .top .left .refer{
-        font-size: 15px;
-    }
-
-    .profile-detail-bg .top .right i{
-        font-size: 18px;
-        padding: 20px;
-    }
-
-    .profile-detail-bg .bottom .custom-button{
-        font-size: 13px;
-        padding: 9px;
-    }
-
-    .profile-detail-bg .bottom .custom-button i{
-        font-size: 13.5px;
-    }
-
-    .profile-list .item{
-        padding: 15px;
-        font-size: 14px;
-    }
-
-    .profile-logout{
-        margin-top: 35px;
-    }
-
-    .profile-detail-bg .bottom{
-        margin-top: 25px;
-    }
-
-    .custom-tab .el-tabs__item{
-        font-size: 13px;
-    }
-
-    .mission-list .item{
-        padding: 15px;
-    }
-
-    .mission-list .item .custom-button{
-        padding: 7px;
-        min-width: 88px;
-    }
-
-    .guide-item{
-        min-height: 180px;
-    }
-
-    .guide-item .item{
-        padding: 10px;
-        font-weight: 400;
-        font-size: 15px;
-    }
-
-    .staking-amount{
-        font-size: 18px;
-        margin-top: 5px;
-    }
-
-    .staking-detail .bottom .left .subtitle, .staking-detail .bottom .center .subtitle{
-        font-size: 16px;
-    }
-
-    .staking-detail .bottom .right .custom-button{
-        padding: 8px;
-        font-size: 13px;
-        min-width: 105px;
-    }
-
-    .staking-list .staking-item .top .custom-button{
-        padding: 6px;
-        min-width: 100px;
-    }
-
-    .staking-list .staking-item .bottom{
-        margin-top: 20px;
-    }
-
-    .staking-list .staking-item .center .item .title{
-        font-size: 16px;
-    }
-
-    .staking-list .staking-item .bottom .area .amount{
-        font-size: 16px;
-    }
-
-    .staking-list .staking-item .bottom .area .date{
-        font-size: 13px;
-    }
-
-    .staking-detail-area .custom-form-title{
-        margin-top: 15px;
-    }
-
-    .custom-form-title{
-        margin-bottom: 9px;
-        font-size: 14px;
-    }
-
-    .staking-available{
-        font-size: 13.5px;
-    }
-
-    .staking-desc{
-        font-size: 14px;
-        margin-bottom: 9px;
-    }
-
-    .staking-summary-title .title{
-        font-size: 17.5px;
-    }
-
-    .staking-summary-title .span{
-        font-size: 14px;
-    }
-
-    .staking-summary{
-        padding: 15px;
-    }
-
-    .staking-summary-terms{
-        font-size: 13.5px;
-        line-height: 20px;
-    }
-
-    .pool-summary{
-        padding: 30px;
-    }
-
-    .pool-summary-bg .subtitle{
-        font-size: 21px;
-    }
-
-    .pool-result .item-area{
-        margin-bottom: 18px;
-    }
-
-    .dashboard-head-icon{
-        margin-bottom: 7px;
-    }
-
-    .dashboard-head-icon i{
-        font-size: 18px;
-    }
-
-    .ico-summary{
-        margin-top: 20px;
-        padding: 15px;
-    }
-
-    .ico-summary-bg .desc{
-        margin-bottom: 4px;
-    }
-
-    .ico-summary-bg .title{
-        font-size: 21px;
-    }
-
-    .ico-summary-bg .title-desc{
-        font-size: 13.5px;
-    }
-
-    .ico-progress{
-        margin-top: 12px;
-    }
-
-    .ico-progress .el-progress-bar__inner .el-progress-bar__innerText{
-        font-size: 11px;
-        font-weight: 300;
-    }
-
-    .ico-summary-bg .bottom{
-        margin-top: 22px;
-    }
-
-    .ico-summary-bg .bottom .bottom-title{
-        font-size: 17px;
-    }
-
-    .ico-summary-bg .bottom .bottom-desc{
-        font-size: 13px;
-    }
-
-    .ico-summary-bg .bottom .custom-button{
-        padding: 7px;
-        min-width: 100px;
-    }
-
-    .ico-list .item{
-        padding: 13px 15px 18px;
-    }
-
-    .ico-list .item .center .left .title{
-        font-size: 19px;
-        margin-bottom: 7px;
-    }
-
-    .ico-list .item .center .left .desc{
-        font-size: 13px;
-    }
-
-    .ico-list .item .center .right .custom-button{
-        font-size: 13px;
-        padding: 7px;
-        min-width: 95px;
-    }
-
-    .leader-card .leader-item .bottom{
-        font-size: 14px;
-    }
-
-    .leader-card .leader-item .bottom .right{
-        font-size: 16px;
-    }
-
-    .leader-reward .item{
-        padding: 15px;
-        margin-bottom: 15px;
-    }
-
-    .leader-reward .item .left{
-        font-size: 14px;
-    }
-
-    .leader-reward .item .right .custom-button{
-        min-width: 85px;
-        padding: 7px;
-        font-size: 13px;
-    }
-
-    .leader-terms-title{
-        font-size: 19px;
-    }
-
-    .leader-terms{
-        font-size: 13.5px;
-    }
-
-    .subscribe-list .item .bottom{
-        margin-top: 25px;
-    }
-
-    .subscribe-list .item .bottom .custom-button{
-        padding: 8.5px;
-        font-size: 13px
-    }
-
-    .team-summary{
-        margin-top: 20px;
-        padding: 30px;
-    }
-
-    .team-summary-bg .right i{
-        font-size: 18px;
-        padding: 18px;
-    }
-
-    .team-summary-bg .title{
-        font-size: 14px
-    }
-
-    .team-summary-bg .subtitle{
-        font-size: 18.5px;
-    }
-
-    .team-detail,.team-level{
-        margin-top: 5px;
-    }
-
-    .team-detail .item .subtitle{
-        font-size: 15.5px;
-    }
-
-    .team-level .item{
-        margin-bottom: 15px;
-        font-size: 14px;
-    }
-    
-    .membership-rank{
-        margin-top: 30px;
-    }
-
-    .membership-rank img{
-        height: 150px;
-    }
-
-    .membership-detail{
-        margin-top: 3px;
-    }
-
-    .membership-detail img{
-        min-height: 200px;
-    }
-
-    .membership-detail .detail .title{
-        font-size: 20px;
-        margin-top: 13px;
-    }
-
-    .membership-detail .detail .custom-button{
-        margin-top: 15px;
-        padding: 7px;
-        font-size: 13px;
-        min-width: 100px;
-    }
-
-    .membership-condition{
-        font-size: 13.5px;
-    }
-
-    .ads-result{
-        margin-bottom: 30px;
-        padding: 15px;
-        margin-top: 20px;
-    }
-
-    .ads-result .top .title{
-        font-size: 14px;
-        margin-bottom: 5px;
-    }
-
-    .ads-result .top .subtitle{
-        margin-bottom: 5px;
-        font-size: 20px;
-    }
-
-    .ads-result .center .item .subtitle{
-        font-size: 16px;
-    }
-
-    .ads-result .bottom .custom-button{
-        font-size: 13px;
-        padding: 7.5px;
-    }
-
-    .customer-card{
-        padding: 15px;
-        margin-top: 15px;
-        font-size: 14px;
-    }
-
-    .customer-card img{
-        height: 30px;
-        margin-right: 11px;
-    }
-
-    .custom-select .el-input__wrapper,.custom-input-title .custom-upload{
+    .shop-menu-heading,
+.shop-category-menu a {
+        display: none;
+    }
+
+    .shop-category-menu button {
+        width: auto;
+        min-height: 34px;
+        flex: 0 0 auto;
+        border: 1px solid var(--shop-line);
+        border-radius: 999px;
         padding: 0 13px;
     }
 
-    .custom-upload input{
-        font-size: 14px;
+    .shop-category-menu button span:last-child {
+        display: none;
     }
 
-    .deposit-qr{
-        margin-top: 17px;
+    .shop-hero-card {
+        min-height: 430px;
     }
 
-    .deposit-qr .deposit_address{
-        margin-top: 8px;
-        font-size: 14px;
+    .shop-hero-overlay {
+        padding: 30px;
     }
 
-    .deposit-qr .deposit_copy{
-        margin-bottom: 16px;
-        font-size: 15.5px;
+    .shop-slider-dots {
+        left: 30px;
     }
 
-    .custom-input-title{
-        margin-bottom: 20px;
+    .shop-mini-promos {
+        grid-template-columns: 1fr 1fr;
     }
 
-    .custom-tel-input{
-        height: 42px;
+    .shop-product-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .acceptor-list .item{
-        padding: 15px;
+    .shop-store-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
     }
 
-    .acceptor-list .item .title{
-        font-size: 18px;
+    .shop-store-card > button {
+        margin-left: 114px;
     }
 
-    .acceptor-list .item i{
-        font-size: 15px;
+    .shop-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.6em;
     }
 
-    .acceptor-list .acceptor-wallet{
-        font-size: 18px;
+    .shop-footer-links {
+        padding: 2.4em 0 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2em 1.6em;
     }
 
-    .acceptor-list .acceptor-wallet span,.acceptor-list .acceptor-desc{
-        font-size: 14px;
+    .shop-payment-panel {
+        width: 100%;
+        margin: 0 0 1.4em;
+        padding: 2.4em 1.5em;
     }
 
-    .acceptor-list .custom-button{
-        margin-top: 24px;
-        padding: 9.5px;
-        font-size: 13px;
+    .shop-payment-panel .wallet-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.4em .9em;
+    }
+}
+@media (max-width: 480px) {
+    .shop-wordmark {
+        font-size: 12px;
     }
 
-    .dashboard-qrshare .title{
-        font-size: 21px;
+    .shop-search input {
+        padding-inline: 10px;
+        font-size: 11px;
     }
 
-    .dashboard-qrshare .subtitle{
-        font-size: 13.5px;
+    .shop-search-symbol {
+        margin-left: 15px;
     }
 
-    .dashboard-qrshare .qr-code{
-        width: 170px !important;
-        height: 170px !important;
+    .shop-hero-card {
+        min-height: 390px;
     }
 
-    .login-bg{
-        padding-bottom: 70px;
+    .shop-hero-overlay h1 {
+        font-size: 36px;
     }
 
-    .custom-tel-input input{
-        font-size: 13px;
+    .shop-mini-promos {
+        grid-template-columns: 1fr;
     }
 
-    .profile-update{
-        margin: 20px;
+    .shop-section {
+        padding-top: 54px;
     }
 
-    .profile-update .user-icon{
-        padding: 24px;
-        font-size: 28px;
+    .shop-section-heading {
+        align-items: flex-start;
     }
 
-    .profile-update .pen-icon{
-        width: 30px;
-        height: 30px;
-        font-size: 10px;
-        bottom: -5px;
-        right: 5px;
+    .shop-section-heading a {
+        white-space: nowrap;
     }
 
-    .membership-home-card .small{
-        font-size: 14px;
+    .shop-product-info {
+        padding: 12px;
     }
 
-    .membership-detail .detail .title span{
-        font-size: 14px;
+    .shop-product-info h3 {
+        font-size: 12px;
     }
 
-    .membership-modal .custom-button{
-        margin-top: 29px;
-        padding: 8=9px;
+    .shop-price-row strong {
+        font-size: 16px;
     }
 
-    .membership-modal .item{
-        font-size: 14px
+    .shop-store-logo {
+        width: 70px;
+        height: 70px;
+        flex-basis: 70px;
     }
 
-    .staking-list .staking-item .center .item .subtitle{
-        font-size: 13.5px;
+    .shop-store-card > button {
+        margin-left: 0;
     }
 
-    .register_text{
-        margin-bottom: 70px;
+    .shop-footer {
+        padding: 2em 0 1.2em;
     }
 
-    .introduction-page .bottom{
-        bottom: 70px;
+    .shop-footer-links {
+        grid-template-columns: 1fr;
+        padding: 0;
+        gap: 1.7em;
     }
 
-    .introduction-swiper .swiper-pagination{
-        bottom: 115px;
+    .shop-payment-panel {
+        padding: 2.2em 1.2em;
+        border-radius: 1.1em;
     }
 
-    .profile-update .user-profile{
-        height: 75px;
-        width: 75px;
+    .shop-payment-panel .item-1 > .text-1 {
+        font-size: 1.25em;
     }
 
-    .profile-avatar{
-        height: 60px;
-        width: 60px;
+    .shop-payment-panel .wallet-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.35em 1em;
     }
 
-    .ads-modal .title{
-        text-align: center;
-        font-size: 18px;
-        margin-bottom: 10px;
+    .shop-footer-bottom {
+        flex-direction: column;
     }
-    
-    .ads-modal .subtitle{
-        font-size: 14px;
-        margin-bottom: 22px;
+}
+@media (max-width: 1080px) {
+    .shop-store-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 760px) {
+
+    .shop-newsletter-banner {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
-    .bank-hint{
-        font-size: 14px;
+    .shop-newsletter-banner form {
+        width: 100%;
+    }
+}
+@media (max-width: 480px) {
+
+    .shop-store-grid {
+        grid-template-columns: 1fr;
     }
 
-    .withdraw-model-msg{
-        font-size: 15.5px;
+    .shop-store-card {
+        min-height: 170px;
     }
 
-    .custom-tab.my-team .el-tabs__item{
-        padding: 0 18px !important;
+    .shop-newsletter-banner {
+        padding: 27px 22px;
     }
 
-    .receipt-area .receipt-img{
-        height: 200px;
+    .shop-newsletter-banner form {
+        min-height: 48px;
+        padding-left: 14px;
+    }
+
+    .shop-newsletter-banner button {
+        padding-inline: 14px;
+    }
+}
+@media (max-width: 980px) {
+    .shop-archus-offer-section {
+        margin-top: 4.5em;
+        margin-bottom: 4.5em;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .shop-archus-offer-section::before {
+        display: none;
+    }
+
+    .shop-archus-offer-inner {
+        width: min(1280px, calc(100% - 32px));
+        min-height: 0;
+        grid-template-columns: 1fr;
+    }
+
+    .shop-archus-black-area {
+        min-height: 28em;
+        margin-top: 0;
+        padding: 4em 2em 12em;
+        background: #000000;
+    }
+
+    .shop-archus-orange-area {
+        width: 100%;
+        min-height: 28em;
+        margin: 0;
+        padding: 4em 2em 12em;
+    }
+
+    .shop-archus-number-orange {
+        right: 2.4em;
+    }
+
+    .shop-archus-black-image {
+        right: 2em;
+        top: auto;
+        bottom: 1.4em;
+        width: 12.5em;
+        max-width: none;
+    }
+
+    .shop-archus-orange-image {
+        right: 2em;
+        bottom: 1.4em;
+        width: 14.5em;
+        max-width: none;
+    }
+}
+@media (max-width: 560px) {
+    .shop-archus-black-copy h2,
+.shop-archus-orange-copy h2 {
+        font-size: 2.75em;
+    }
+
+    .shop-archus-subtitle {
+        font-size: 1em;
+        line-height: 1.35;
+    }
+
+    .shop-archus-black-area {
+        min-height: 24em;
+        padding: 3.2em 1.5em 10em;
+    }
+
+    .shop-archus-orange-area {
+        min-height: 24em;
+        padding: 3.2em 1.5em 10em;
+    }
+
+    .shop-archus-black-copy,
+.shop-archus-orange-copy {
         max-width: 100%;
     }
 
-    .leader-comingsoon{
-        padding: 30px 20px 45px;
+    .shop-archus-black-image {
+        width: 9.8em;
+        right: 1.4em;
+        bottom: 1.2em;
     }
 
-    .leader-comingsoon .center .item{
-        font-weight: 300;
-        font-size: 14px;
+    .shop-archus-orange-image {
+        width: 11em;
+        right: 1.4em;
+        bottom: 1.2em;
+    }
+}
+@media (max-width: 1080px) {
+    .shop-opportunity-stage {
+        min-height: 560px;
     }
 
-    .leader-comingsoon .title{
-        font-size: 18px;
-        margin-bottom: 18px;
+    .shop-opportunity-side {
+        width: 180px;
     }
 
-    .staking-detail .head-title{
-        font-size: 15px;
+    .shop-opportunity-stage-copy {
+        left: 225px;
+        width: min(560px, calc(100% - 260px));
     }
 
-    .share-item{
-        min-width: 100%;
+    .shop-opportunity-stage-figure {
+        right: 2.5%;
+        width: min(34%, 18em);
+    }
+}
+@media (max-width: 760px) {
+    .shop-category-fullbleed .shop-category-row {
+        grid-auto-columns: 72vw;
     }
 
-    .deposit-term{
-        font-size: 14px;
+    .shop-category-strip-card {
+        min-height: 240px;
     }
 
-    .dashboard-qrshare .bottom .copy-text{
-        font-size: 13px;
+    .shop-opportunity-stage {
+        min-height: 540px;
     }
 
-    .ads-mission{
-        margin-top: 20px;
-        padding: 15px;
+    .shop-opportunity-side {
+        top: auto;
+        bottom: 0;
+        width: 100%;
+        height: 96px;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: 1fr;
     }
 
-    .ads-mission .center{
-        margin-left: 10px;
-        margin-right: 4px;
+    .shop-opportunity-side button {
+        padding: 10px 12px;
+        border-right: 1px solid rgba(255, 255, 255, .18);
+        border-bottom: 0;
+        gap: 8px;
     }
 
-    .ads-mission .center p{
-        font-size: 14.5px;
-        line-height: 17px;
+    .shop-opportunity-side button:last-child {
+        border-right: 0;
     }
 
-    .ads-mission .center .box{
-        font-weight: 500;
-        font-size: 13px;
+    .shop-opportunity-side button > i {
+        font-size: 20px;
     }
 
-    .ads-mission .right{
-        padding: 5px 10px;
-        font-size: 13px;
+    .shop-opportunity-stage-copy {
+        left: 24px;
+        top: 36px;
+        width: calc(100% - 48px);
+        transform: none;
     }
 
-    .ads-mission .logo img{
-        height: 50px;
-        width: 50px;
+    .shop-opportunity-stage-copy h2 {
+        font-size: clamp(28px, 8vw, 44px);
     }
 
-    .ads-mission .logo .blur-area{
-        height: 60px;
-        width: 56px;
+    .shop-opportunity-stage-copy p {
+        max-width: 100%;
+        margin: 14px 0 20px;
     }
-    .person-wrapper{
-        display: flex!important;
+
+    .shop-opportunity-stage-figure {
+        right: 3%;
+        bottom: 96px;
+        width: min(42%, 12em);
+    }
+}
+@media (max-width: 1080px) {
+    .shop-footer-grid {
+        width: min(1280px, calc(100% - 48px));
+        grid-template-columns: 1fr;
+        gap: 2.5em;
+    }
+
+    .shop-footer-bottom {
+        width: min(1280px, calc(100% - 48px));
+    }
+}
+@media (max-width: 760px) {
+    .shop-newsletter-banner {
+        width: min(100% - 28px, 1280px);
+        margin-left: auto;
+        margin-right: auto;
+        transform: none;
+        align-items: flex-start;
         flex-direction: column;
-    }
-    .person-text{
-        font-size: 17px!important;
-    }
-    .person-desc-container {
-        padding: 1.5rem .5rem!important;
+        padding: 2em 1.5em;
     }
 
-    .person-name{
-        font-size: 32px!important;
-        padding: 2rem .5rem 1rem!important;
-    }
-    .contact-title{
-        font-size: 32!important;
-    }
-    .career-learn-btn{
-        width: 100%!important;
-    }
-    .career-working-container{
-        padding:0!important;
-        padding-top: 1rem!important;
-        padding-bottom: 1rem!important;
-        padding-left: 1rem!important;
-        padding-right: 1rem!important;
-    }
-    .career-working-text{
-        font-size: 13px!important;
-    }
-    .fundamentals-offer ,.opportunity-text{
-        font-size: 18px!important;
-    }
-    .fundamentals-title-text,.opportunity-title{
-        font-size: 23px!important;
-        text-align: center!important;
-    }
-    .mobile{
-        display: block!important;
-    }
-    .web{
-        display: none!important;
-    }
-    .strategy-title-mobile{
-        padding:.5rem!important;
-        font-size: 13px!important;
-    }
-    .strategy-text-mobile{
-        padding:.5rem!important;
-        font-size: 15px!important;
-    }
-    .strategy-img-mobile{
-        display: block;
-        object-fit: cover;
-        height: 300px;
+    .shop-newsletter-banner form {
         width: 100%;
-        z-index: -2;
-    }
-    
-    .hover-wrapper-mobile::before{
-        z-index: 2!important;
-        content: ""!important;
-        display: block!important;
-        position: absolute!important;
-        left: 0!important;
-        bottom: 0!important;
-        right: 0!important;
-        top: 0!important;
-        width: 100%!important;
-        height: 300px!important;
-        background: linear-gradient(180deg, rgba(31, 53, 117, 0) 23%, rgba(31, 53, 117, 0) 38%, #1f3575)!important;
-    }
-    .strategy-title-mobile-container{
-        padding:1rem;
-        margin-top: -5.0rem;
-        margin-bottom: 0.5rem;
-        position: relative;
-        /* border: 2px solid red; */
-        background-color: rgb(249, 249, 249);
-        overflow: hidden;
-        z-index: 10;
-    }
-
-    .people-image{
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-    .people-background-container{
-        min-height: 300px;
-    }
-
-    .fundamentals-mobile-1{
-        display: none!important;
-        display: flex;
-        flex-direction: column!important;
-        margin-bottom: 0rem!important;
-    }
-    .filter-people-checkbox{
-        justify-content: space-between!important;
     }
 }
-@media(max-width:650px){
-    .people-image{
+@media (max-width: 1080px) {
+    .shop-header-row {
+        grid-template-columns: auto minmax(16em, 1fr) auto;
+        gap: 1em;
+    }
 
+    .shop-search {
+        max-width: 32em;
+        margin-left: .7em;
+    }
+
+    .shop-header-actions {
+        gap: .45em;
+        margin-left: .6em;
     }
 }
-@media(max-width:460px){
-    .person-image{
+@media (max-width: 760px) {
+    .shop-header-row {
+        min-height: auto;
+        padding-top: .85em;
+        padding-bottom: .85em;
+        grid-template-columns: 1fr auto;
+        gap: .9em;
+    }
+
+    .shop-wordmark-logo {
+        height: 2.6em;
+    }
+
+    .shop-search {
+        grid-column: 1 / -1;
+        order: 3;
+        max-width: none;
         margin-left: 0;
-        min-width:0px!important;
-        min-height: 333px!important;
-        height: 100%!important;
-        position: relative;
-        text-align: center;
+        height: 2.75em;
+    }
+
+    .shop-header-actions {
+        gap: .35em;
+        margin-left: 0;
+    }
+
+    .shop-header-icon-btn {
+        width: 2.95em;
+        height: 2.55em;
+    }
+
+    .shop-language-icon-btn {
+        min-width: 3.5em;
+        padding: 0 .55em;
+    }
+
+    .shop-category-fullbleed .shop-category-row {
+        width: 100%;
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 72vw;
+        overflow-x: auto;
+    }
+
+    .shop-archus-orange-area {
         width: 100%;
     }
 
-    .people-background-container{
-        max-height: 100%!important;
-        min-height: 100%!important;
-        margin-bottom: 1rem!important;
+    .shop-newsletter-banner {
+        width: min(100% - 28px, 1280px);
     }
-    .person-button-container.expand.center{
-        display: flex;
-        flex-direction: column!important;
+}
+@media (max-width: 480px) {
+    .shop-search input {
+        font-size: .78em;
     }
-    .person-btn{
-        margin-bottom: 1rem!important;
-    }
-    .office{
-        padding: 2rem .5rem!important;
-    }
-    .contact-container.expand{
-        display: flex;
-        flex-direction: column;
-        align-items: start;
-    }
-    .contact-1-section{
-        padding: .5rem!important;
-    }
-    .column-margin{
-        padding-left: 0px!important;
-        padding-right: 0px!important;
-    }
-    .contact-img{
-        height: 300px!important;
-        object-fit: cover!important;
-        width: 100%!important;
-    }
-    .contact-title{
-        font-size: 28px!important;
-        flex-wrap: wrap;
-        padding-top: 1rem;
-        padding-bottom: 0;
-        margin-bottom: .5rem;
-        margin-top: .5rem;
-    }
-    .fundamentals-title-text{
-        padding-top: 2rem !important;
-    }
-    .image-about{
-        height:250px!important  ;
-    }
-    .fundamentals{
-        padding:0 0 2rem!important; 
+
+    .shop-search button {
+        min-width: 4.2em;
     }
 }

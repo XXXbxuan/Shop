@@ -1,0 +1,153 @@
+/* base: component-owned styles. */
+
+.shop-layout,
+.shop-layout * {
+    box-sizing: border-box;
+}
+
+.shop-layout {
+    min-height: 100vh;
+    background: var(--shop-paper);
+    color: var(--shop-ink);
+    font-family: "Shop Gate", "Noto Sans SC", Arial, sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+.shop-layout button,
+.shop-layout input {
+    font: inherit;
+}
+
+.shop-layout button,
+.shop-layout a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.shop-container {
+    width: min(1280px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.shop-image-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0)),
+        repeating-linear-gradient(-45deg, #e8e5dc 0, #e8e5dc 8px, #efede6 8px, #efede6 16px);
+    color: #8f8b7f;
+}
+
+.shop-placeholder-icon {
+    position: relative;
+    width: 32px;
+    height: 25px;
+    border: 1.5px solid currentColor;
+    border-radius: 4px;
+}
+
+.shop-placeholder-icon::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    width: 5px;
+    height: 5px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+}
+
+.shop-placeholder-icon::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    height: 10px;
+    border-left: 1.5px solid currentColor;
+    border-top: 1.5px solid currentColor;
+    transform: skew(-30deg) rotate(4deg);
+}
+
+.shop-image-placeholder small {
+    font-size: 10px;
+    letter-spacing: .04em;
+}
+
+.shop-image-placeholder > img {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.shop-image-placeholder > img ~ .shop-placeholder-icon,
+.shop-image-placeholder > img ~ small {
+    display: none;
+}
+
+.shop-section-heading p {
+    margin: 0 0 12px;
+    color: var(--shop-orange);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+}
+
+.shop-section {
+    padding-top: 72px;
+}
+
+.shop-section-heading {
+    margin-bottom: 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.shop-section-heading p {
+    margin-bottom: 8px;
+}
+
+.shop-section-heading h2 {
+    margin: 0;
+    font-size: clamp(25px, 3vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+}
+
+.shop-section-heading a {
+    padding-bottom: 4px;
+    color: var(--shop-ink);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.shop-section-heading a span {
+    margin-left: 10px;
+    color: var(--shop-orange);
+}
+
+.shop-section-heading a i {
+    font-size: .85em;
+}
+
+.shop-section-heading a i {
+    margin-left: 10px;
+    color: var(--shop-orange);
+}
+
+.shop-layout {
+    overflow-x: hidden;
+}

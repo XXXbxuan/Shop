@@ -1,0 +1,93 @@
+/* navigation: component-owned styles. */
+
+.shop-navigation {
+    background: var(--shop-white);
+    border-bottom: 1px solid var(--shop-line);
+}
+
+.shop-navigation-inner {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.shop-navigation-inner::-webkit-scrollbar {
+    display: none;
+}
+
+.shop-navigation-inner a {
+    position: relative;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    color: var(--shop-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.shop-navigation-inner a.active {
+    color: var(--shop-ink);
+    font-weight: 600;
+}
+
+.shop-navigation-inner a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--shop-orange);
+}
+
+.shop-navigation {
+    position: relative;
+    z-index: 10;
+    background: var(--shop-white);
+    border-bottom: 1px solid var(--shop-line);
+}
+
+.shop-navigation-inner {
+    min-height: 3em;
+    display: flex;
+    align-items: center;
+    gap: 2.1em;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.shop-navigation-inner::-webkit-scrollbar {
+    display: none;
+}
+
+.shop-navigation-inner a {
+    position: relative;
+    height: 3em;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    color: var(--shop-muted);
+    text-decoration: none;
+    font-size: .82em;
+    font-weight: 500;
+}
+
+.shop-navigation-inner a.active {
+    color: var(--shop-ink);
+    font-weight: 600;
+}
+
+.shop-navigation-inner a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: .13em;
+    background: var(--shop-orange);
+}

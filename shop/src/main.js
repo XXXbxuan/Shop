@@ -18,10 +18,19 @@ import VueCountdown from '@chenfengyuan/vue-countdown'
 import VueTelInput from 'vue3-tel-input'
 import Vue3VideoPlayer from '@cloudgeek/vue3-video-player'
 
+import './assets/fonts/font-awesome/style.css'
 import 'element-plus/dist/index.css'
 import 'nprogress/nprogress.css'
 import './assets/css/animate.css'
-
+import './assets/css/shop-fonts.css'
+import './assets/css/shop-variables.css'
+import './assets/css/shop-global.css'
+import './assets/css/header.css'
+import './assets/css/subheader.css'
+import './assets/css/dashboard.css'
+import './assets/css/footer.css'
+import './assets/css/responsive.css'
+import './assets/scss/main.scss'
 import './system/engine/permission'
 
 const app = createApp(App)
@@ -39,7 +48,6 @@ ${error && error.stack ? error.stack : ''}
         </pre>
     `
 }
-
 
 app.use(router)
 app.use(i18n)
