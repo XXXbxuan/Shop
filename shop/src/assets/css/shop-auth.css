@@ -1,0 +1,281 @@
+.shop-auth-page {
+    min-height: calc(100vh - 9em);
+    padding: 4.8em 0 5.8em;
+    background:
+        radial-gradient(circle at 12% 10%, rgba(247, 153, 43, .16), transparent 28em),
+        linear-gradient(180deg, #fbfaf6 0%, #f2eee7 100%);
+    color: var(--shop-ink);
+    font-family: var(--shop-font-family);
+}
+
+.shop-auth-shell {
+    width: min(86em, calc(100% - 3em));
+    min-height: 42em;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(28em, .8fr);
+    gap: 2em;
+    align-items: stretch;
+}
+
+.shop-auth-panel {
+    border: .0625em solid rgba(24, 24, 21, .12);
+    background: #ffffff;
+}
+
+.shop-auth-form-panel {
+    padding: 4em 4.2em;
+}
+
+.shop-auth-back {
+    border: 0;
+    padding: 0;
+    margin-bottom: 2.8em;
+    display: inline-flex;
+    align-items: center;
+    gap: .55em;
+    background: transparent;
+    color: var(--shop-ink);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.shop-auth-kicker {
+    margin: 0 0 1.1em;
+    color: var(--shop-orange);
+    font-size: .78em;
+    font-weight: 900;
+    letter-spacing: .34em;
+}
+
+.shop-auth-form-panel h1 {
+    margin: 0;
+    color: var(--shop-ink);
+    font-size: clamp(3.2em, 6vw, 5.7em);
+    line-height: .95;
+    font-weight: 900;
+    letter-spacing: -.08em;
+}
+
+.shop-auth-subtitle {
+    max-width: 40em;
+    margin: 1.05em 0 2.2em;
+    color: #5b6474;
+    font-size: .98em;
+    line-height: 1.7;
+    font-weight: 500;
+}
+
+.shop-auth-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8em;
+    margin-bottom: 2em;
+}
+
+.shop-auth-tabs button {
+    height: 3.35em;
+    border: .0625em solid rgba(24, 24, 21, .18);
+    background: #ffffff;
+    color: var(--shop-ink);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.shop-auth-tabs button.active {
+    border-color: var(--shop-orange);
+    background: var(--shop-orange);
+    color: #ffffff;
+}
+
+.shop-auth-form {
+    --shop-auth-phone-height: 3.45em;
+    display: grid;
+    gap: 1.35em;
+}
+
+.shop-auth-field span {
+    display: block;
+    margin-bottom: .5em;
+    color: #3f4551;
+    font-size: .86em;
+    font-weight: 800;
+}
+
+.shop-auth-field span::before {
+    content: "* ";
+    color: var(--shop-orange);
+}
+
+.shop-auth-field input,
+.shop-auth-field select {
+    width: 100%;
+    height: var(--shop-auth-phone-height);
+    min-height: var(--shop-auth-phone-height);
+    max-height: var(--shop-auth-phone-height);
+    border: .0625em solid #cfcfc8;
+    border-radius: 0;
+    padding: 0 1.15em;
+    background: #ffffff;
+    color: var(--shop-ink);
+    font: inherit;
+    line-height: 1;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.shop-auth-field input:focus,
+.shop-auth-field select:focus {
+    border-color: var(--shop-orange);
+    box-shadow: 0 0 0 .22em rgba(247, 153, 43, .12);
+}
+
+.shop-auth-phone {
+    display: grid;
+    grid-template-columns: 7.4em 1fr;
+    gap: 0.55em;
+    align-items: center;
+}
+
+.shop-auth-phone select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--shop-ink) 50%), linear-gradient(135deg, var(--shop-ink) 50%, transparent 50%);
+    background-position: calc(100% - 1.05em) 50%, calc(100% - .75em) 50%;
+    background-size: .34em .34em, .34em .34em;
+    background-repeat: no-repeat;
+    color: var(--shop-ink);
+    font-weight: 850;
+}
+
+.shop-auth-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    color: #596272;
+    font-size: .92em;
+}
+
+.shop-auth-links button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--shop-orange);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.shop-auth-feedback {
+    margin: 0;
+    padding: .9em 1em;
+    background: rgba(247, 153, 43, .12);
+    color: #8f4e00;
+    font-size: .9em;
+    font-weight: 700;
+}
+
+.shop-auth-feedback.error {
+    background: rgba(213, 44, 44, .1);
+    color: #9a2727;
+}
+
+.shop-auth-submit {
+    height: 3.6em;
+    border: 0;
+    margin-top: .6em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .7em;
+    background: var(--shop-orange);
+    color: #ffffff;
+    font-size: 1em;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.shop-auth-submit:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
+.shop-auth-art-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 4em;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background:
+        linear-gradient(135deg, rgba(18, 24, 58, .95), rgba(70, 29, 180, .9)),
+        var(--shop-ink);
+    color: #ffffff;
+}
+
+.shop-auth-art-panel::before {
+    content: "";
+    position: absolute;
+    inset: 2em;
+    border: .0625em solid rgba(255, 255, 255, .18);
+    z-index: -1;
+}
+
+.shop-auth-art-panel::after {
+    content: "";
+    position: absolute;
+    right: -10em;
+    top: -9em;
+    width: 26em;
+    height: 26em;
+    border-radius: 50%;
+    background: rgba(247, 153, 43, .35);
+    z-index: -1;
+}
+
+.shop-auth-art-label {
+    color: var(--shop-orange);
+    font-size: .78em;
+    font-weight: 900;
+    letter-spacing: .32em;
+}
+
+.shop-auth-phone-art {
+    width: min(24em, 80%);
+    aspect-ratio: 1;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+}
+
+.shop-auth-phone-art i:first-child {
+    font-size: 13em;
+    opacity: .9;
+    transform: rotate(-8deg);
+}
+
+.shop-auth-phone-art i:last-child {
+    position: absolute;
+    font-size: 7.5em;
+    color: var(--shop-orange);
+    transform: translate(1.5em, 1.1em) rotate(10deg);
+}
+
+.shop-auth-art-panel h2 {
+    max-width: 9em;
+    margin: 0 0 .5em;
+    color: #ffffff;
+    font-size: clamp(2.4em, 4vw, 3.8em);
+    line-height: .98;
+    font-weight: 900;
+    letter-spacing: -.07em;
+}
+
+.shop-auth-art-panel p {
+    max-width: 32em;
+    margin: 0;
+    color: rgba(255, 255, 255, .78);
+    line-height: 1.7;
+}

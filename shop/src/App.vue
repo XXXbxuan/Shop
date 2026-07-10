@@ -32,16 +32,11 @@ provide('preloader', onPreload)
 </script>
 
 <script>
-import { currentLanguage } from '@/system/store/state.js'
+import { getCurrentShopLanguage } from '@/system/engine/shopLanguage.js'
 
 export default {
     created() {
-        if (currentLanguage.value === 'none') {
-            currentLanguage.value = 'en'
-            this.$i18n.locale = 'en'
-        } else {
-            this.$i18n.locale = currentLanguage.value
-        }
+        this.$i18n.locale = getCurrentShopLanguage()
     },
 }
 </script>

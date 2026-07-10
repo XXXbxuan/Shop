@@ -1,0 +1,150 @@
+/* shop-auth-responsive: login and register mobile only. */
+
+@media (max-width: 61.25em) {
+    .shop-auth-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-auth-art-panel {
+        min-height: 24em;
+    }
+}
+
+@media (max-width: 47.5em) {
+    .shop-auth-page {
+        min-height: 100vh;
+        padding: .6em .6em 6.2em;
+        background: linear-gradient(180deg, #f8f3ea 0%, #ebe6dc 100%);
+    }
+
+    .shop-auth-shell {
+        width: 100%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column-reverse;
+        gap: .95em;
+    }
+
+    .shop-auth-panel {
+        border: 0;
+        border-radius: 1.2em;
+        overflow: hidden;
+        box-shadow: 0 .9em 2em rgba(42, 34, 22, .1);
+    }
+
+    .shop-auth-art-panel {
+        min-height: 29em;
+        padding: 2em 1.7em 2.25em;
+        justify-content: flex-end;
+        background:
+            radial-gradient(circle at 84% 2%, rgba(255, 148, 31, .42) 0 7.8em, transparent 8em),
+            linear-gradient(160deg, #131846 0%, #27115f 48%, #3f168c 100%);
+    }
+
+    .shop-auth-art-panel::before {
+        inset: 1.6em;
+    }
+
+    .shop-auth-art-panel::after {
+        right: -8em;
+        top: -6em;
+        width: 22em;
+        height: 22em;
+    }
+
+    .shop-auth-art-label {
+        position: absolute;
+        top: 2em;
+        left: 1.8em;
+        font-size: .72em;
+        letter-spacing: .38em;
+    }
+
+    .shop-auth-phone-art {
+        position: absolute;
+        top: 3.3em;
+        left: 50%;
+        width: 14em;
+        margin: 0;
+        transform: translateX(-50%) rotate(-6deg);
+        opacity: .9;
+    }
+
+    .shop-auth-phone-art i:first-child {
+        font-size: 9em;
+    }
+
+    .shop-auth-phone-art i:last-child {
+        font-size: 4.2em;
+        transform: translate(1.5em, 1em) rotate(10deg);
+    }
+
+    .shop-auth-art-panel h2 {
+        max-width: 12.7em;
+        font-size: 1.55em;
+        line-height: .95;
+        letter-spacing: -.06em;
+    }
+
+    .shop-auth-art-panel p {
+        font-size: .68em;
+        line-height: 1.65;
+    }
+
+    .shop-auth-form-panel {
+        padding: 1.45em 1.25em 1.6em;
+    }
+
+    .shop-auth-back {
+        min-height: 2.8em;
+        margin-bottom: 1.3em;
+        padding: 0 1em;
+        border-radius: 999em;
+        background: #fff7ee;
+    }
+
+    .shop-auth-kicker {
+        font-size: .68em;
+        letter-spacing: .26em;
+    }
+
+    .shop-auth-form-panel h1 {
+        font-size: 1.7em;
+        line-height: .96;
+        letter-spacing: 0;
+    }
+
+    .shop-auth-subtitle {
+        margin: .85em 0 1.35em;
+        font-size: .7em;
+        line-height: 1.55;
+    }
+
+    .shop-auth-tabs {
+        gap: .55em;
+        margin-bottom: 1.25em;
+    }
+
+    .shop-auth-tabs button,
+    .shop-auth-field input,
+    .shop-auth-field select,
+    .shop-auth-submit {
+        border-radius: .9em;
+    }
+
+    .shop-auth-form {
+        --shop-auth-phone-height: 3.2em;
+        gap: .95em;
+    }
+
+    .shop-auth-phone {
+        grid-template-columns: minmax(7.1em, .9fr) minmax(0, 1.4fr);
+        gap: .5em;
+    }
+
+    .shop-auth-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .45em;
+    }
+}

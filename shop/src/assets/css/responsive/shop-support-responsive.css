@@ -1,0 +1,370 @@
+/* shop-support-responsive: mobile support / FAQ modal only. */
+/* Import after header.css and existing mobile responsive CSS. */
+
+@media (max-width: 47.5em) {
+    .shop-header-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 520;
+        padding: 0 .85em max(3.2em, env(safe-area-inset-bottom));
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        background: rgba(0, 0, 0, .56);
+        backdrop-filter: blur(.45em);
+        box-sizing: border-box;
+    }
+
+    .shop-support-modal,
+    .shop-faq-modal {
+        position: relative;
+        width: min(100%, 26.5em);
+        margin: 0 auto 2em;
+        border: 0;
+        border-radius: 1.25em;
+        overflow: hidden;
+        box-shadow: 0 -1.2em 3em rgba(0, 0, 0, .24);
+    }
+
+    /* Source fix: support modal should follow content height, not a forced full panel height. */
+    .shop-support-modal {
+        height: auto;
+        min-height: 0;
+        max-height: calc(100dvh - 7.2em);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    /* FAQ is a chat page, so it can stay as a taller scrollable sheet. */
+    .shop-faq-modal {
+        height: min(82dvh, 44em);
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    .shop-header-modal-close {
+        position: absolute;
+        z-index: 8;
+        top: .85em;
+        right: .85em;
+        width: 3.15em;
+        height: 3.15em;
+        border: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #11110f;
+        color: #ffffff;
+        font-size: 1em;
+        box-shadow: 0 .65em 1.4em rgba(0, 0, 0, .18);
+    }
+
+    .shop-header-modal-close i {
+        margin: 0;
+        font-size: 1.05em;
+        line-height: 1;
+    }
+
+    .shop-support-modal-hero {
+        min-height: 9.2em;
+        padding: 1.25em 4.7em 1.25em 1.25em;
+        display: grid;
+        grid-template-columns: 3.6em minmax(0, 1fr);
+        align-items: center;
+        gap: .95em;
+        background:
+            radial-gradient(circle at 78% 12%, rgba(255, 148, 31, .15), transparent 36%),
+            linear-gradient(135deg, #fff7ec 0%, #f2e6d7 100%);
+        border-bottom: .0625em solid rgba(24, 24, 21, .08);
+    }
+
+    .shop-support-modal-icon {
+        width: 3.6em;
+        height: 3.6em;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #ff941f;
+        color: #ffffff;
+        box-shadow: 0 .65em 1.4em rgba(255, 148, 31, .28);
+    }
+
+    .shop-support-modal-icon i {
+        font-size: 1.25em;
+    }
+
+    .shop-support-modal-hero p,
+    .shop-faq-chat-head p {
+        margin: 0 0 .35em;
+        color: #ff7a18;
+        font-size: .72em;
+        font-weight: 950;
+        line-height: 1.15;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+    }
+
+    .shop-support-modal-hero h2,
+    .shop-faq-chat-head h2 {
+        margin: 0;
+        color: #151511;
+        font-size: 1.55em;
+        font-weight: 950;
+        line-height: 1.04;
+        letter-spacing: -.03em;
+    }
+
+    /* Source fix: no minmax(0, 1fr) here, otherwise the body expands and creates blank white space. */
+    .shop-support-modal-body {
+        flex: 0 0 auto;
+        min-height: 0;
+        padding: 1.3em 1.2em 1.05em;
+        display: flex;
+        flex-direction: column;
+        gap: 1em;
+        overflow: visible;
+        background: #fffdfa;
+    }
+
+    .shop-support-message-head {
+        display: block;
+        width: fit-content;
+        max-width: 86%;
+        padding: 1em 1.05em;
+        border: .0625em solid rgba(18, 18, 14, .08);
+        border-radius: 1.05em 1.05em 1.05em .35em;
+        background: #f3eee6;
+        color: #151511;
+        box-shadow: none;
+    }
+
+    .shop-support-message-head span {
+        display: none;
+    }
+
+    .shop-support-message-head strong {
+        display: block;
+        color: #151511;
+        font-size: .95em;
+        font-weight: 650;
+        line-height: 1.55;
+    }
+
+    .shop-support-language-grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .55em;
+        margin: 0;
+    }
+
+    .shop-support-language-grid button {
+        min-height: 2.55em;
+        padding: 0 1em;
+        border: .0625em solid rgba(18, 18, 14, .14);
+        border-radius: 999em;
+        background: #ffffff;
+        color: #151511;
+        font-size: .86em;
+        font-weight: 850;
+        white-space: nowrap;
+        box-shadow: 0 .25em .9em rgba(42, 34, 22, .04);
+    }
+
+    .shop-support-language-grid button.active {
+        border-color: #ff941f;
+        background: #ff941f;
+        color: #ffffff;
+    }
+
+    .shop-support-message-head + .shop-support-language-grid::after {
+        content: "Saya perlukan bantuan akaun beli-belah.";
+        display: block;
+        width: fit-content;
+        max-width: 84%;
+        margin: 1.15em 0 .05em auto;
+        padding: .95em 1.05em;
+        border-radius: 1em 1em .35em 1em;
+        background: #ff941f;
+        color: #ffffff;
+        font-size: .94em;
+        font-weight: 750;
+        line-height: 1.45;
+        box-shadow: 0 .75em 1.45em rgba(255, 148, 31, .22);
+    }
+
+    /* Source fix: support input should be normal flow, not sticky, so it does not reserve extra blank space. */
+    .shop-support-input-row {
+        position: static;
+        bottom: auto;
+        z-index: auto;
+        margin: 0;
+        padding: .85em;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 5.2em;
+        gap: .65em;
+        background: rgba(255, 253, 250, .96);
+        border: .0625em solid rgba(18, 18, 14, .08);
+        border-radius: 1em;
+        backdrop-filter: blur(.4em);
+    }
+
+    .shop-support-input-row input,
+    .shop-faq-input-row input {
+        width: 100%;
+        min-width: 0;
+        height: 3.35em;
+        padding: 0 1em;
+        border: .0625em solid rgba(18, 18, 14, .12);
+        border-radius: .85em;
+        background: #fffaf2;
+        color: #151511;
+        font-size: .92em;
+        box-sizing: border-box;
+    }
+
+    .shop-support-input-row button,
+    .shop-faq-input-row button {
+        min-width: 0;
+        height: 3.35em;
+        padding: 0 .65em;
+        border: 0;
+        border-radius: .85em;
+        background: #ff941f;
+        color: #ffffff;
+        font-size: .92em;
+        font-weight: 950;
+        box-shadow: 0 .65em 1.35em rgba(255, 148, 31, .22);
+    }
+
+    /* FAQ modal layout */
+    .shop-faq-sidebar {
+        display: none;
+    }
+
+    .shop-faq-chat {
+        min-height: 0;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        background: #fffdfa;
+    }
+
+    .shop-faq-chat-head {
+        min-height: 8.4em;
+        padding: 1.35em 4.8em 1.1em 1.25em;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1em;
+        background:
+            radial-gradient(circle at 80% 10%, rgba(255, 148, 31, .13), transparent 36%),
+            linear-gradient(135deg, #fff7ec 0%, #f2e6d7 100%);
+        border-bottom: .0625em solid rgba(24, 24, 21, .08);
+    }
+
+    .shop-faq-chat-head span {
+        min-width: 9.6em;
+        height: 2.35em;
+        padding: 0 .9em;
+        border-radius: 999em;
+        display: inline-grid;
+        place-items: center;
+        background: rgba(255, 255, 255, .62);
+        color: #ff7a18;
+        font-size: .78em;
+        font-weight: 900;
+    }
+
+    .shop-faq-chat-body {
+        padding: 1.2em;
+        overflow-y: auto;
+        background: #fffdfa;
+    }
+
+    .shop-faq-bubble {
+        width: fit-content;
+        max-width: 86%;
+        padding: 1em 1.05em;
+        border-radius: 1.05em;
+        font-size: .95em;
+        line-height: 1.5;
+    }
+
+    .shop-faq-bubble.support {
+        border-bottom-left-radius: .35em;
+        background: #f3eee6;
+        color: #151511;
+    }
+
+    .shop-faq-bubble.user {
+        margin-left: auto;
+        border-bottom-right-radius: .35em;
+        background: #ff941f;
+        color: #ffffff;
+    }
+
+    .shop-faq-topic-grid {
+        margin: 1em 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: .55em;
+    }
+
+    .shop-faq-topic-grid button {
+        min-height: 2.55em;
+        padding: 0 1em;
+        border: .0625em solid rgba(18, 18, 14, .14);
+        border-radius: 999em;
+        background: #ffffff;
+        color: #151511;
+        font-size: .86em;
+        font-weight: 850;
+    }
+
+    .shop-faq-input-row {
+        position: sticky;
+        bottom: 0;
+        z-index: 4;
+        margin: 0;
+        padding: .85em;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 5.2em;
+        gap: .65em;
+        background: rgba(255, 253, 250, .96);
+        border-top: .0625em solid rgba(18, 18, 14, .08);
+        backdrop-filter: blur(.4em);
+    }
+}
+
+@media (max-width: 26.25em) {
+    .shop-support-modal,
+    .shop-faq-modal {
+        width: 100%;
+    }
+
+    .shop-support-modal {
+        height: auto;
+        max-height: calc(100dvh - 6.9em);
+    }
+
+    .shop-faq-modal {
+        height: min(82dvh, 44em);
+    }
+
+    .shop-support-modal-hero {
+        min-height: 8.8em;
+        padding-right: 4.4em;
+    }
+
+    .shop-support-modal-hero h2,
+    .shop-faq-chat-head h2 {
+        font-size: 1.38em;
+    }
+
+    .shop-support-input-row,
+    .shop-faq-input-row {
+        grid-template-columns: minmax(0, 1fr) 4.7em;
+    }
+}

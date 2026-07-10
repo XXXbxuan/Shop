@@ -6,24 +6,32 @@ import {getItem,setItem,removeItem} from '@/system/store/localstorage.js';
 import axios from 'axios';
 import router from '@/system/engine/router';
 
+export function postMethod(url, postData) {
+    const data = request({
+        url: config.url + url,
+        method: 'post',
+        data: postData
+    });
+
+    return Promise.resolve(data);
+}
+
+export function getMethod(url) {
+    const data = request({
+        url: config.url + url,
+        method: 'get',
+    });
+
+    return Promise.resolve(data);
+}
+
 export default{
     install: (app) => {
         app.config.globalProperties.$m = {
             postMethod(url,postData){
-                const data = request({
-                    url: config.url+url,
-                    method: 'post',
-                    data: postData
-                });
-                
-                return Promise.resolve(data);
+                return postMethod(url, postData);
             },getMethod(url){
-                const data = request({
-                    url: config.url+url,
-                    method: 'get',
-                });
-                
-                return Promise.resolve(data);
+                return getMethod(url);
             },getEAES(data){
                 return getEAES(data);
             },getDAES(data){

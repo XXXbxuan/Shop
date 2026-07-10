@@ -17,6 +17,7 @@ import VueQrcode from '@chenfengyuan/vue-qrcode'
 import VueCountdown from '@chenfengyuan/vue-countdown'
 import VueTelInput from 'vue3-tel-input'
 import Vue3VideoPlayer from '@cloudgeek/vue3-video-player'
+import { installShopAutoText } from './system/language/shopText.js'
 
 import './assets/fonts/font-awesome/style.css'
 import 'element-plus/dist/index.css'
@@ -28,9 +29,35 @@ import './assets/css/shop-global.css'
 import './assets/css/header.css'
 import './assets/css/subheader.css'
 import './assets/css/dashboard.css'
+import './assets/css/shop-classification.css'
+import './assets/css/shop-commodity.css'
+import './assets/css/shop-discount.css'
+import './assets/css/shop-product-detail.css'
+import './assets/css/shop-store.css'
+import './assets/css/shop-merchant.css'
+import './assets/css/shop-auth.css'
+import './assets/css/shop-profile.css'
+import './assets/css/shop-cart.css'
+import './assets/css/shop-page.css'
 import './assets/css/footer.css'
 import './assets/css/responsive.css'
+import './assets/css/shop-credit.css'
+import './assets/css/shop-checkout.css'
 import './assets/scss/main.scss'
+import './assets/css/responsive/dashboard-responsive.css'
+import './assets/css/responsive/classification-responsive.css'
+import './assets/css/responsive/commodity-responsive.css'
+import './assets/css/responsive/discount-responsive.css'
+import './assets/css/responsive/auth-responsive.css'
+import './assets/css/responsive/shop-mobile-responsive.css'
+import './assets/css/responsive/product-detail-responsive.css'
+import './assets/css/responsive/cart-responsive.css'
+import './assets/css/responsive/checkout-responsive.css'
+import './assets/css/responsive/profile-responsive.css'
+import './assets/css/responsive/credit-responsive.css'
+import './assets/css/responsive/shop-support-responsive.css'
+import './assets/css/responsive/store-responsive.css'
+
 import './system/engine/permission'
 
 const app = createApp(App)
@@ -51,6 +78,7 @@ ${error && error.stack ? error.stack : ''}
 
 app.use(router)
 app.use(i18n)
+installShopAutoText(app)
 app.use(ElementPlus)
 app.use(Global)
 app.use(PermmissionVue)

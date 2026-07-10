@@ -1,0 +1,776 @@
+.shop-merchant-page {
+    min-height: 100vh;
+    padding: 4.7em 0 5.5em;
+    background: var(--shop-color-background);
+    color: var(--shop-ink);
+    font-family: var(--shop-font-family);
+    font-size: var(--shop-font-size);
+}
+
+.shop-merchant-container {
+    width: min(78em, calc(100% - 3em));
+    margin: 0 auto;
+}
+
+.shop-merchant-editorial-card {
+    min-height: 43em;
+    display: grid;
+    grid-template-columns: 41% 59%;
+    background: var(--shop-white);
+    border: 0.0625em solid rgba(24, 24, 21, 0.12);
+    overflow: hidden;
+}
+
+.shop-merchant-left {
+    position: relative;
+    min-height: 43em;
+    background:
+        linear-gradient(
+            90deg,
+            var(--shop-white) 0%,
+            var(--shop-white) 80%,
+            var(--shop-ink) 72%,
+            var(--shop-ink) 100%
+        );
+}
+
+.shop-merchant-quote-wrap {
+    position: absolute;
+    top: 3.25em;
+    left: 3.5em;
+    z-index: 3;
+}
+
+.shop-merchant-quote {
+    max-width: 10.5em;
+    margin: 0;
+    color: var(--shop-ink);
+    font-size: 1.08em;
+    line-height: 0.98;
+    font-weight: 900;
+    letter-spacing: -0.055em;
+}
+
+.shop-merchant-quote-author {
+    margin: 0.62em 0 0;
+    color: var(--shop-muted);
+    font-size: 0.72em;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.shop-merchant-vertical-image {
+    position: absolute;
+    left: 3.5em;
+    bottom: 6.5em;
+    width: 16em;
+    height: 28.5em;
+    overflow: visible;
+}
+
+.shop-merchant-vertical-image img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    box-shadow: 0 1.1em 2.4em rgba(24, 24, 21, 0.13);
+}
+
+.shop-merchant-image-corner {
+    position: absolute;
+    z-index: 5;
+    width: 5.8em;
+    height: 5.8em;
+    pointer-events: none;
+}
+
+.shop-merchant-image-corner-left {
+    left: -0.85em;
+    bottom: -0.85em;
+    border-left: 0.24em solid var(--shop-orange);
+    border-bottom: 0.24em solid var(--shop-orange);
+}
+
+.shop-merchant-image-corner-right {
+    top: -0.85em;
+    right: -0.85em;
+    border-top: 0.24em solid var(--shop-orange);
+    border-right: 0.24em solid var(--shop-orange);
+}
+
+.shop-merchant-right {
+    position: relative;
+    min-height: 43em;
+    background: var(--shop-white);
+}
+
+.shop-merchant-right-inner {
+    position: absolute;
+    left: 4.5em;
+    right: 4.5em;
+    bottom: 6.3em;
+}
+
+.shop-merchant-kicker,
+.shop-merchant-section-head p,
+.shop-merchant-process-copy > p,
+.shop-merchant-application-head > p {
+    margin: 0 0 1.25em;
+    color: #7e7365;
+    font-size: 0.78em;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0.34em;
+}
+
+.shop-merchant-right h1 {
+    max-width: 7.4em;
+    margin: 0 0 0.7em;
+    color: var(--shop-ink);
+    font-size: clamp(3em, 5vw, 4.6em);
+    line-height: 1.0;
+    font-weight: 900;
+    letter-spacing: -0.075em;
+}
+
+.shop-merchant-desc {
+    max-width: 34em;
+    margin: 0 0 1.1em;
+    color: #43506b;
+    font-size: 0.98em;
+    line-height: 1.78;
+    font-weight: 500;
+}
+
+.shop-merchant-action,
+.shop-merchant-submit {
+    min-width: 11.8em;
+    height: 3.2em;
+    padding: 0 1.45em;
+    border: 0;
+    border-radius: 999em;
+    background: var(--shop-orange);
+    color: var(--shop-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7em;
+    font-size: 0.92em;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.shop-merchant-action {
+    margin-top: 1.35em;
+}
+
+.shop-merchant-action:hover,
+.shop-merchant-submit:hover {
+    transform: translateY(-0.1em);
+    opacity: 0.92;
+}
+
+.shop-merchant-benefit-section,
+.shop-merchant-process-section,
+.shop-merchant-application-section {
+    margin-top: 11em;
+}
+
+.shop-merchant-section-head {
+    display: block;
+    text-align: center;
+    border-top: 0.12em solid var(--shop-ink);
+    padding-top: 3em;
+}
+
+.shop-merchant-section-head h2 {
+    margin: 0 auto;
+    max-width: none;
+    color: var(--shop-ink);
+    font-size: clamp(3em, 5vw, 4.4em);
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -0.075em;
+    white-space: nowrap;      /* 強制一行 */
+}
+
+.shop-merchant-benefit-grid {
+    position: relative;
+    margin-top: 7.1em;
+    padding-bottom: 3.4em;    /* 內容和下面黑線的距離 */
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.4em;
+    border-bottom: 0.12em solid var(--shop-ink); /* 下面黑線 */
+}
+
+.shop-merchant-benefit-card {
+    min-height: 13em;
+    padding: 0 1.1em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    border: 0;
+    background: transparent;
+    text-align: center;
+}
+
+.shop-merchant-benefit-icon {
+    width: 4.05em;
+    height: 4.05em;
+    margin-bottom: 1.8em;
+    border: 0.34em solid var(--shop-orange);
+    display: grid;
+    place-items: center;
+    background: var(--shop-white);
+    color: var(--shop-ink);
+    font-size: 0.95em;
+}
+
+.shop-merchant-benefit-icon i {
+    font-size: 1.55em;
+}
+
+.shop-merchant-benefit-card h3,
+.shop-merchant-process-step h3,
+.shop-merchant-form-part-title h3 {
+    margin: 0;
+    color: var(--shop-ink);
+    font-size: 1.08em;
+    line-height: 1.18;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+}
+
+.shop-merchant-benefit-card p,
+.shop-merchant-process-step p {
+    margin: 0.9em 0 0;
+    color: #596272;
+    font-size: 0.88em;
+    line-height: 1.55;
+    font-weight: 500;
+}
+
+/* =========================
+   Merchant Process Section
+   Black / White / Orange Style
+========================= */
+
+.shop-merchant-process-card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 48% 52%;
+    min-height: 33em;
+    padding: 2.2em 0 0 2.2em;
+    background: transparent;
+    color: var(--shop-ink);
+    font-family: var(--shop-font-family);
+}
+
+.shop-merchant-process-media {
+    position: relative;
+    z-index: 3;
+    padding: 0;
+    align-self: start;
+}
+
+.shop-merchant-process-media img {
+    width: 100%;
+    height: 30.5em;
+    min-height: 0;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    box-shadow: 0 1.4em 3.5em rgba(24, 24, 21, 0.14);
+}
+
+.shop-merchant-process-copy {
+    position: relative;
+    z-index: 2;
+    min-height: 26em;
+    margin: 3em 0 0 -1.5em;
+    padding: 4.5em 4.6em 3.6em 5.2em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--shop-orange);
+    color: var(--shop-ink);
+    box-shadow: 0 1.4em 3.8em rgba(24, 24, 21, 0.1);
+}
+
+.shop-merchant-process-copy > p {
+    margin: 0 0 1.25em;
+    color: rgba(24, 24, 21, 0.72);
+    font-size: 0.78em;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+}
+
+.shop-merchant-process-copy h2 {
+    margin: 0 0 1.1em;
+    color: var(--shop-ink);
+    font-size: clamp(2.25em, 3.8vw, 3.55em);
+    line-height: 0.98;
+    font-weight: 900;
+    letter-spacing: -0.065em;
+}
+
+.shop-merchant-process-step {
+    display: grid;
+    grid-template-columns: 3.2em 1fr;
+    gap: 1em;
+    padding: 1.1em 0;
+    border-top: 0.08em solid rgba(24, 24, 21, 0.22);
+}
+
+.shop-merchant-process-step span {
+    width: 2.15em;
+    height: 2.15em;
+    display: inline-grid;
+    place-items: center;
+    background: var(--shop-ink);
+    color: var(--shop-white);
+    font-size: 0.78em;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+}
+
+.shop-merchant-process-step h3 {
+    margin: 0;
+    color: var(--shop-ink);
+    font-size: 1.08em;
+    line-height: 1.18;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+}
+
+.shop-merchant-process-step p {
+    margin: 0.55em 0 0;
+    color: rgba(24, 24, 21, 0.72);
+    font-size: 0.88em;
+    line-height: 1.55;
+    font-weight: 600;
+}
+
+.shop-merchant-process-pattern {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    bottom: 0;
+    width: 21em;
+    height: 21em;
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(24, 24, 21, 0.95) 0,
+            rgba(24, 24, 21, 0.95) 0.08em,
+            transparent 0.08em,
+            transparent 0.48em
+        );
+    opacity: 0.9;
+}
+
+
+.shop-merchant-application-card {
+    background: var(--shop-white);
+    border: 0.0625em solid rgba(24, 24, 21, 0.13);
+}
+
+.shop-merchant-application-head {
+    padding: 2.4em 2.6em 1.2em;
+    border-bottom: 0.0625em solid rgba(24, 24, 21, 0.12);
+}
+
+.shop-merchant-application-head h2 {
+    margin: 0;
+    color: var(--shop-ink);
+    font-size: clamp(2em, 4vw, 3.2em);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -0.06em;
+}
+
+.shop-merchant-application-head span {
+    display: block;
+    margin-top: 0.7em;
+    color: var(--shop-muted);
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.shop-merchant-application-head button,
+.shop-merchant-agreement button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--shop-orange);
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.shop-merchant-form {
+    display: grid;
+    grid-template-columns: 16em 1fr;
+    min-height: 34em;
+}
+
+.shop-merchant-step-tabs {
+    padding: 2em 1.7em;
+    border-right: 0.0625em solid rgba(24, 24, 21, 0.12);
+    background: #fbfaf6;
+}
+
+.shop-merchant-step-tab {
+    width: 100%;
+    min-height: 5em;
+    padding: 1.9em 0;
+    border: 0;
+    border-bottom: 0.0625em solid rgba(24, 24, 21, 0.14);
+    background: transparent;
+    display: grid;
+    grid-template-columns: 2.5em 1fr;
+    gap: 0.9em;
+    align-items: start;
+    text-align: left;
+    cursor: pointer;
+}
+
+.shop-merchant-step-tab span {
+    color: var(--shop-orange);
+    font-size: 0.86em;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+}
+
+.shop-merchant-step-tab strong {
+    color: #616873;
+    font-size: 0.92em;
+    line-height: 1.18;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    transition: color 0.2s ease;
+}
+
+.shop-merchant-step-tab.active strong,
+.shop-merchant-step-tab:hover strong {
+    color: var(--shop-ink);
+}
+
+.shop-merchant-step-panel {
+    padding: 2.8em 3em 2.4em;
+    display: grid;
+    grid-template-columns: 5.8em 1fr;
+    gap: 2.2em;
+}
+
+.shop-merchant-step-number {
+    color: var(--shop-orange);
+    font-size: 3.1em;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    padding-top: 0.4em;
+}
+
+.shop-merchant-step-content {
+    max-width: 55em;
+}
+
+.shop-merchant-form-part-title {
+    margin-bottom: 1.6em;
+}
+
+.shop-merchant-form-part-title p {
+    max-width: 35em;
+    margin: 0.65em 0 0;
+    color: #8d929c;
+    font-size: 0.86em;
+    line-height: 1.62;
+    font-weight: 500;
+}
+
+.shop-merchant-step-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.15em 1.7em;
+}
+
+.shop-merchant-field-full,
+.shop-merchant-agreement,
+.shop-merchant-step-actions {
+    grid-column: 1 / -1;
+}
+
+.shop-merchant-field {
+    margin-top: 1.15em;
+}
+
+.shop-merchant-field label {
+    display: block;
+    margin-bottom: 0.45em;
+    color: #3f4551;
+    font-size: 0.78em;
+    font-weight: 700;
+}
+
+.shop-merchant-field label::before {
+    content: "* ";
+    color: var(--shop-orange);
+}
+
+.shop-merchant-field input,
+.shop-merchant-field select {
+    width: 100%;
+    height: 3.05em;
+    border: 0.0625em solid #cfcfc8;
+    border-radius: 0;
+    padding: 0 0.95em;
+    background: #fff;
+    color: var(--shop-ink);
+    outline: none;
+    font-size: 0.86em;
+}
+
+.shop-merchant-field input:focus,
+.shop-merchant-field select:focus {
+    border-color: var(--shop-orange);
+}
+
+.shop-merchant-upload-row {
+    display: flex;
+    gap: 0.7em;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.shop-merchant-upload {
+    position: relative;
+    width: 6.2em;
+    height: 6.2em;
+    border: 0.0625em dashed #b7b4aa;
+    display: grid;
+    place-items: center;
+    color: #a1a1a1;
+    cursor: pointer;
+    overflow: hidden;
+    background: #faf9f4;
+}
+
+.shop-merchant-upload img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.shop-merchant-upload input {
+    display: none;
+}
+
+.shop-merchant-upload i {
+    font-size: 1.45em;
+}
+
+.shop-merchant-sample {
+    min-width: 10em;
+}
+
+.shop-merchant-sample p {
+    margin: 0 0 0.7em;
+    color: #596272;
+    font-size: 0.78em;
+    font-weight: 700;
+}
+
+.shop-merchant-sample > div {
+    display: flex;
+    gap: 0.55em;
+}
+
+.shop-merchant-sample span {
+    width: 4.6em;
+    height: 3.2em;
+    display: grid;
+    place-items: center;
+    background: #f7f5ef;
+    color: var(--shop-orange);
+    border: 0.0625em solid #deddd5;
+}
+
+.shop-merchant-phone {
+    display: grid;
+    grid-template-columns: 4.6em 1fr;
+}
+
+.shop-merchant-phone input:first-child {
+    border-right: 0;
+}
+
+.shop-merchant-agreement {
+    margin-top: 1.25em;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55em;
+    color: #596272;
+    font-size: 0.82em;
+    line-height: 1.45;
+    font-weight: 600;
+}
+
+.shop-merchant-agreement input {
+    margin-top: 0.18em;
+}
+
+.shop-merchant-step-actions {
+    margin-top: 2.2em;
+    padding-top: 1.35em;
+    border-top: 0.0625em solid rgba(24, 24, 21, 0.12);
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+}
+
+.shop-merchant-step-back,
+.shop-merchant-step-next {
+    min-width: 10.5em;
+    height: 3.2em;
+    padding: 0 1.45em;
+    border-radius: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7em;
+    font-size: 0.9em;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.shop-merchant-step-back {
+    border: 0.0625em solid rgba(24, 24, 21, 0.28);
+    background: transparent;
+    color: var(--shop-ink);
+}
+
+.shop-merchant-step-next {
+    border: 0.0625em solid var(--shop-orange);
+    background: var(--shop-orange);
+    color: var(--shop-white);
+}
+
+.shop-merchant-step-back:hover:not(:disabled),
+.shop-merchant-step-next:hover,
+.shop-merchant-submit:hover {
+    transform: translateY(-0.1em);
+    opacity: 0.92;
+}
+
+.shop-merchant-step-back:disabled {
+    cursor: not-allowed;
+    opacity: 0.36;
+}
+
+.shop-merchant-submit {
+    min-width: 13.5em;
+    border-radius: 0;
+}
+
+.shop-merchant-agreement-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 320;
+    padding: 2em;
+    display: grid;
+    place-items: center;
+    background: rgba(13, 15, 20, .45);
+    backdrop-filter: blur(.35em);
+}
+
+.shop-merchant-agreement-modal {
+    position: relative;
+    width: min(62em, 100%);
+    max-height: min(48em, calc(100vh - 3em));
+    overflow: auto;
+    background: #fff6bf;
+    color: var(--shop-ink);
+    border: .0625em solid rgba(24, 24, 21, .12);
+    box-shadow: 0 2em 5.5em rgba(0, 0, 0, .24);
+}
+
+.shop-merchant-agreement-close {
+    position: absolute;
+    top: 1em;
+    right: 1em;
+    z-index: 5;
+    width: 2.7em;
+    height: 2.7em;
+    border: 0;
+    display: grid;
+    place-items: center;
+    background: var(--shop-ink);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.shop-merchant-agreement-hero {
+    padding: 1.7em 1.7em 0;
+}
+
+.shop-merchant-agreement-hero img {
+    width: 100%;
+    height: 18em;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+.shop-merchant-agreement-copy {
+    padding: 1.6em 1.8em 1.3em;
+}
+
+.shop-merchant-agreement-kicker {
+    margin: 0 0 .8em;
+    color: var(--shop-orange);
+    font-size: .75em;
+    font-weight: 900;
+    letter-spacing: .32em;
+}
+
+.shop-merchant-agreement-copy h2 {
+    margin: 0 0 .55em;
+    color: var(--shop-ink);
+    font-size: clamp(2em, 4vw, 3.5em);
+    line-height: .95;
+    font-weight: 900;
+    letter-spacing: -.07em;
+}
+
+.shop-merchant-agreement-copy p {
+    max-width: 68em;
+    margin: 0;
+    color: #232833;
+    font-size: .95em;
+    line-height: 1.68;
+    font-weight: 600;
+}
+
+.shop-merchant-agreement-content {
+    margin: 0 1.8em 1.8em;
+    padding: 1.55em 1.7em;
+    background: #ffffff;
+    border: .0625em solid rgba(24, 24, 21, .12);
+    color: #1d2530;
+    line-height: 1.75;
+    font-weight: 600;
+}
+
+.shop-merchant-agreement-content div + div {
+    margin-top: 1.1em;
+}

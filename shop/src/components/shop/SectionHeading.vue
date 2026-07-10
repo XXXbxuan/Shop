@@ -1,7 +1,7 @@
 <template>
     <div class="shop-section-heading">
         <h2>{{ title }}</h2>
-        <a v-if="link" href="#" @click.prevent>
+        <a v-if="link" href="#" @click.prevent="$emit('action')">
             {{ link }}
             <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
         </a>
@@ -11,6 +11,8 @@
 <script>
 export default {
     name: 'ShopSectionHeading',
+
+    emits: ['action'],
 
     props: {
         title: {

@@ -1,0 +1,548 @@
+/* =========================
+   Shop Store Page - refreshed
+   Black / white / orange, connected tabs + white product area
+========================= */
+
+.shop-store-page {
+    width: min(var(--shop-fixed-page), 100%);
+    margin: 0 auto;
+    padding: 3em 0 5em;
+    background: var(--shop-color-background);
+    color: var(--shop-ink);
+    font-family: var(--shop-font-family);
+    font-size: var(--shop-font-size);
+}
+
+/* =========================
+   Store Hero
+========================= */
+
+.shop-store-hero {
+    position: relative;
+    width: min(var(--shop-fixed-wide), calc(100% - 3em));
+    min-height: 19.5em;
+    margin: 0 auto;
+    padding: 2.8em 3em;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(27em, 38em);
+    gap: 2.5em;
+    align-items: center;
+    overflow: hidden;
+    background: #121210;
+    color: var(--shop-white);
+    box-shadow: 0 1.7em 4.5em rgba(24, 24, 21, 0.12);
+}
+
+.shop-store-hero::before,
+.shop-store-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.shop-store-hero::before {
+    right: -4em;
+    top: -7em;
+    width: 18em;
+    height: 18em;
+    background: rgba(247, 153, 43, 0.16);
+}
+
+.shop-store-hero::after {
+    left: 39%;
+    bottom: -8em;
+    width: 15.5em;
+    height: 15.5em;
+    background: rgba(247, 153, 43, 0.09);
+}
+
+.shop-store-hero-copy,
+.shop-store-metrics {
+    position: relative;
+    z-index: 2;
+}
+
+.shop-store-identity {
+    display: flex;
+    align-items: center;
+    gap: 1.55em;
+}
+
+.shop-store-identity img,
+.shop-store-identity > span {
+    width: 5.8em;
+    height: 5.8em;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    background: transparent;
+    color: var(--shop-white);
+    object-fit: contain;
+    font-size: 2.0em;
+    font-weight: 900;
+}
+
+.shop-store-identity-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.shop-store-hero-pill {
+    width: fit-content;
+    min-height: 2.15em;
+    padding: 0 1.05em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    margin: 0 0 1.2em;
+    background: var(--shop-orange);
+    color: var(--shop-white);
+    font-size: 0.76em;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.shop-store-identity h1 {
+    max-width: 9em;
+    margin: 0;
+    color: var(--shop-white);
+    font-size: clamp(3.3em, 5.7vw, 6em);
+    line-height: 0.88;
+    font-weight: 900;
+    letter-spacing: -0.07em;
+}
+
+.shop-store-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 0.0625em solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.shop-store-metrics div {
+    min-height: 7.8em;
+    padding: 1.25em 0.8em;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    border-right: 0.0625em solid rgba(255, 255, 255, 0.18);
+}
+
+.shop-store-metrics div:last-child {
+    border-right: 0;
+}
+
+.shop-store-metrics strong {
+    color: var(--shop-orange);
+    font-size: 2.55em;
+    line-height: 1;
+    font-weight: 900;
+}
+
+.shop-store-metrics span {
+    margin-top: 0.35em;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9em;
+    font-weight: 700;
+}
+
+/* =========================
+   Product Section
+========================= */
+
+.shop-store-products {
+    width: min(var(--shop-fixed-wide), calc(100% - 3em));
+    margin: 6em auto 0;
+}
+
+.shop-store-section-head {
+    margin-bottom: 1.5em;
+}
+
+.shop-store-section-head h2 {
+    margin: 0;
+    color: var(--shop-ink);
+    font-size: clamp(2.15em, 4vw, 4.4em);
+    line-height: 0.92;
+    font-weight: 900;
+    letter-spacing: -0.065em;
+}
+
+.shop-store-panel {
+    background: var(--shop-white);
+    border: 0.09375em solid rgba(24, 24, 21, 0.14);
+    box-shadow: 0 1.25em 2.6em rgba(24, 24, 21, 0.06);
+    overflow: hidden;
+}
+
+.shop-store-panel-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.75em;
+    flex-wrap: wrap;
+    padding: 1.2em 1.25em 0;
+    background: var(--shop-white);
+}
+
+.shop-store-product-tabs,
+.shop-store-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.shop-store-product-tabs {
+    gap: 0;
+    padding: 0;
+    background: #141411;
+    box-shadow: 0 0.7em 1.8em rgba(24, 24, 21, 0.08);
+    overflow: hidden;
+}
+
+.shop-store-toolbar {
+    gap: 0.7em;
+    justify-content: flex-end;
+    padding-bottom: 0.9em;
+}
+
+.shop-store-product-tabs button {
+    min-height: 3.25em;
+    min-width: 11.6em;
+    padding: 0 1.5em;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.8em;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.shop-store-product-tabs button + button {
+    border-left: 0.0625em solid rgba(255, 255, 255, 0.1);
+}
+
+.shop-store-product-tabs button:hover,
+.shop-store-product-tabs button.active {
+    background: var(--shop-orange);
+    color: var(--shop-white);
+}
+
+.shop-store-toolbar button {
+    min-height: 3.05em;
+    padding: 0 1.45em;
+    border: 0.0625em solid rgba(24, 24, 21, 0.16);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
+    background: var(--shop-white);
+    color: #6c6a63;
+    font-size: 0.84em;
+    font-weight: 900;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.shop-store-toolbar button span {
+    min-width: 0;
+}
+
+.shop-store-toolbar button i {
+    font-size: 0.9em;
+    line-height: 1;
+}
+
+.shop-store-toolbar button:hover,
+.shop-store-toolbar button.active {
+    border-color: var(--shop-orange);
+    background: var(--shop-orange);
+    color: var(--shop-white);
+}
+/* =========================
+   List / State
+========================= */
+
+.shop-store-state {
+    min-height: 12em;
+    padding: 3em 2em;
+    display: grid;
+    place-items: center;
+    background: var(--shop-white);
+    color: var(--shop-muted);
+    text-align: center;
+}
+
+.shop-store-state h3 {
+    margin: 0 0 0.35em;
+    color: var(--shop-ink);
+    font-size: 1.35em;
+    font-weight: 900;
+}
+
+.shop-store-state p {
+    margin: 0;
+}
+
+.shop-store-product-list {
+    padding: 1.15em;
+    display: grid;
+    gap: 1em;
+    background: var(--shop-white);
+}
+
+.shop-store-product-row {
+    min-height: 12.1em;
+    display: grid;
+    grid-template-columns: 5.6em 13.2em minmax(0, 1fr) 16.5em;
+    border: 0.09375em solid var(--shop-ink);
+    background: var(--shop-color-background);
+    color: var(--shop-ink);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shop-store-product-row:hover {
+    transform: translateY(-0.12em);
+    box-shadow: 0 1em 2.2em rgba(24, 24, 21, 0.18);
+}
+
+.shop-store-product-number {
+    border-right: 0.09375em solid var(--shop-ink);
+    display: grid;
+    place-items: center;
+    color: var(--shop-ink);
+    font-size: 2.6em;
+    font-weight: 900;
+    letter-spacing: -0.08em;
+}
+
+.shop-store-product-image {
+    padding: 0.75em;
+    border-right: 0.09375em solid var(--shop-ink);
+    display: grid;
+    place-items: center;
+    background: var(--shop-white);
+}
+
+.shop-store-product-image img {
+    width: 100%;
+    height: 10.6em;
+    display: block;
+    object-fit: contain;
+}
+
+.shop-store-product-image span {
+    width: 100%;
+    height: 10.6em;
+    display: grid;
+    place-items: center;
+    background: #f3eee4;
+    color: var(--shop-muted);
+    font-size: 1.6em;
+}
+
+.shop-store-product-body {
+    padding: 1.35em 1.45em;
+    border-right: 0.09375em solid var(--shop-ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.shop-store-product-body p {
+    width: fit-content;
+    margin: 0 0 0.7em;
+    padding: 0.28em 0.55em;
+    background: rgba(247, 153, 43, 0.12);
+    color: var(--shop-orange);
+    font-size: 0.68em;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+}
+
+.shop-store-product-body h3 {
+    max-width: 34em;
+    margin: 0 0 0.7em;
+    color: var(--shop-ink);
+    font-size: 1.15em;
+    line-height: 1.18;
+    font-weight: 900;
+}
+
+.shop-store-product-body span {
+    max-width: 34em;
+    color: var(--shop-muted);
+    font-size: 0.86em;
+    line-height: 1.55;
+}
+
+.shop-store-product-action {
+    padding: 1.15em;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1em;
+    min-width: 0;
+}
+
+.shop-store-product-action strong {
+    color: var(--shop-ink);
+    font-size: 2.15em;
+    line-height: 1;
+    font-weight: 900;
+    text-align: center;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.shop-store-action-row {
+    display: grid;
+    grid-template-columns: minmax(4.55em, 1fr) 2.65em 2.65em;
+    align-items: center;
+    gap: 0.55em;
+    min-width: 0;
+}
+
+.shop-store-buy-now,
+.shop-store-icon-button {
+    min-height: 2.65em;
+    border: 0.09375em solid var(--shop-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55em;
+    background: var(--shop-ink);
+    color: var(--shop-white);
+    font-size: 0.76em;
+    font-weight: 900;
+    min-width: 0;
+    padding: 0 .72em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.shop-store-icon-button {
+    width: 2.65em;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--shop-ink);
+    font-size: 0.86em;
+}
+
+.shop-store-buy-now:hover,
+.shop-store-icon-button:hover,
+.shop-store-icon-button.active {
+    border-color: var(--shop-orange);
+    background: var(--shop-orange);
+    color: var(--shop-white);
+}
+
+.shop-store-icon-button.active {
+    border-color: rgba(229, 57, 53, .18);
+    background: #fff7ea;
+    color: #e53935;
+}
+
+/* =========================
+   Pagination
+========================= */
+
+.shop-store-pagination {
+    margin-top: 1.7em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    flex-wrap: wrap;
+}
+
+.shop-store-pagination button {
+    min-width: 2.4em;
+    height: 2.4em;
+    border: 0.0625em solid rgba(24, 24, 21, 0.18);
+    background: var(--shop-white);
+    color: var(--shop-ink);
+    font-size: 0.78em;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.shop-store-pagination button:hover:not(:disabled),
+.shop-store-pagination button.active {
+    border-color: var(--shop-ink);
+    background: var(--shop-ink);
+    color: var(--shop-white);
+}
+
+.shop-store-pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.shop-store-pagination button.dots {
+    border-color: transparent;
+    background: transparent;
+    cursor: default;
+    opacity: 1;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+.shop-store-follow-button {
+    min-height: 3em;
+    margin-top: 1.2em;
+    padding: 0 1.25em;
+    border: 0.0625em solid rgba(255, 255, 255, 0.18);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--shop-white);
+    font-size: 0.86em;
+    font-weight: 900;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.shop-store-follow-button i {
+    color: var(--shop-orange);
+}
+
+.shop-store-follow-button:hover,
+.shop-store-follow-button.active {
+    border-color: var(--shop-orange);
+    background: var(--shop-orange);
+    color: var(--shop-white);
+}
+
+.shop-store-follow-button.active {
+    border-color: rgba(229, 57, 53, .18);
+    background: #fff7ea;
+    color: #e53935;
+}
+
+.shop-store-follow-button:hover i,
+.shop-store-follow-button.active i {
+    color: var(--shop-white);
+}
+
+.shop-store-follow-button.active i {
+    color: #e53935;
+}

@@ -8,8 +8,13 @@
                     class="shop-footer-column"
                 >
                     <h3>{{ column.title }}</h3>
-                    <a v-for="link in column.links" :key="link" href="#" @click.prevent>
-                        {{ link }}
+                    <a
+                        v-for="link in column.links"
+                        :key="link.label"
+                        href="#"
+                        @click.prevent="goFooterLink(link)"
+                    >
+                        {{ link.label }}
                     </a>
                 </section>
             </section>
@@ -32,6 +37,12 @@
             </section>
         </div>
 
+        <form class="shop-footer-email" @submit.prevent="sendFooterEmail">
+            <span>Melanggan berita</span>
+            <input v-model="footerEmail" type="email" placeholder="Masukkan e-mel anda">
+            <button type="submit">Langganan</button>
+        </form>
+
         <div class="shop-container shop-footer-bottom">
             <span>© 2026 Shop Demo. Hak cipta terpelihara.</span>
             <span>Direka untuk pengalaman membeli-belah yang lebih mudah.</span>
@@ -52,19 +63,37 @@ import okxIcon from '@/assets/img/payments/okx.png'
 const footerColumns = [
     {
         title: 'Perkhidmatan pelanggan',
-        links: ['Perkhidmatan pelanggan dalam talian', 'Hubungi kami'],
+        links: [
+            { label: 'Perkhidmatan pelanggan dalam talian', event: 'shop-open-support' },
+            { label: 'Hubungi kami', event: 'shop-open-faq' },
+        ],
     },
     {
         title: 'Pulangan dan pertukaran',
-        links: ['Dasar Privasi', 'Dasar Pulangan', 'Penghantaran dan pickup', 'Dasar Penjual'],
+        links: [
+            { label: 'Dasar Privasi', route: '/shop/page/security' },
+            { label: 'Dasar Pulangan', route: '/shop/page/return' },
+            { label: 'Penghantaran dan pickup', route: '/shop/page/exchange' },
+            { label: 'Dasar Penjual', route: '/shop/page/seller' },
+        ],
     },
     {
         title: 'Pusat Pengguna',
-        links: ['Pendaftaran Pengguna', 'Pertanyaan pesanan', 'Koleksi Produk', 'Dompet saya'],
+        links: [
+            { label: 'Pendaftaran Pengguna', route: '/register' },
+            { label: 'Pertanyaan pesanan', route: '/my_order' },
+            { label: 'Koleksi Produk', route: '/my_product_collection' },
+            { label: 'Dompet saya', route: '/my_wallet' },
+        ],
     },
     {
         title: 'Mengenai kita',
-        links: ['Mengenai kita', 'Pengambilan', 'Berita', 'Kenyataan hamba moden'],
+        links: [
+            { label: 'Mengenai kita', url: 'https://www.aboutamazon.com/about-us' },
+            { label: 'Pengambilan', url: 'https://www.aboutamazon.com/impact/economy/job-creation' },
+            { label: 'Berita', url: 'https://www.aboutamazon.com/news' },
+            { label: 'Kenyataan hamba moden', url: 'https://www.aboutamazon.com/impact/community' },
+        ],
     },
 ]
 
@@ -86,7 +115,46 @@ export default {
         return {
             footerColumns,
             paymentMethods,
+            footerEmail: '',
         }
+    },
+
+    methods: {
+        goFooterLink(link) {
+            if (!link) return
+
+            if (link.event) {
+                window.dispatchEvent(new CustomEvent(link.event))
+                return
+            }
+
+            if (link.url) {
+                this.$m.openBrowser(link.url)
+                return
+            }
+
+            if (!link.route) return
+
+            this.$router.push(link.route)
+        },
+
+        sendFooterEmail() {
+            if (!this.footerEmail) {
+                this.$message({
+                    message: 'Sila masukkan e-mel anda',
+                    type: 'warning',
+                    duration: 1200,
+                })
+                return
+            }
+
+            this.$message({
+                message: 'Langganan berjaya',
+                type: 'success',
+                duration: 1200,
+            })
+            this.footerEmail = ''
+        },
     },
 }
 </script>

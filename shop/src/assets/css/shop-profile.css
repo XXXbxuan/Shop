@@ -1,0 +1,1279 @@
+.shop-profile-page {
+    min-height: 100vh;
+    padding: 2.3em clamp(1.1em, 2.8vw, 3em) 4.5em;
+    background: #f5f1e9;
+    color: #11110f;
+    font-family: var(--shop-font-family, 'Poppins', Arial, sans-serif);
+}
+
+.shop-profile-back {
+    width: min(96em, 100%);
+    margin: 0 auto 1.7em;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: .65em;
+    border: 0;
+    background: transparent;
+    color: #68635b;
+    font-size: .98em;
+    cursor: pointer;
+}
+
+.shop-profile-back:hover {
+    color: #ff941f;
+}
+
+.shop-profile-topbar {
+    width: min(96em, 100%);
+    margin: 0 auto 2em;
+    display: grid;
+    grid-template-columns: minmax(20em, 1.18fr) repeat(3, minmax(11em, 1fr));
+    border: 1px solid rgba(20, 20, 18, .14);
+    border-radius: 1.25em;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 1.3em 3em rgba(25, 24, 21, .08);
+}
+
+.shop-profile-member {
+    position: relative;
+    min-height: 8.2em;
+    padding: 1.7em 1.9em;
+    display: grid;
+    grid-template-columns: 4.5em minmax(0, 1fr);
+    gap: 1.1em;
+    align-items: center;
+    background:
+        radial-gradient(circle at 92% 0%, rgba(255, 148, 31, .24), transparent 7.8em),
+        linear-gradient(115deg, #151511 0%, #151511 68%, #3a2a18 68%, #3a2a18 100%);
+    color: #fff;
+}
+
+.shop-profile-member::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: .22em;
+    background: #ff941f;
+}
+
+.shop-profile-avatar {
+    width: 4.25em;
+    height: 4.25em;
+    display: grid;
+    place-items: center;
+    border-radius: 1em;
+    background: #ff941f;
+    color: #fff;
+    box-shadow: .55em .55em 0 rgba(255, 255, 255, .08);
+}
+
+.shop-profile-avatar i {
+    font-size: 2.05em;
+}
+
+.shop-profile-member p,
+.shop-profile-title p,
+.shop-profile-quick-panel > p,
+.shop-profile-panel-head p,
+.shop-profile-setting-head p,
+.shop-profile-modal-head p,
+.shop-profile-store-body p,
+.shop-profile-history-head p {
+    margin: 0;
+    color: #ff941f;
+    font-size: .76em;
+    font-weight: 900;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+.shop-profile-member h1 {
+    margin: .18em 0 .08em;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: #fff;
+    font-size: clamp(1.45em, 2.6vw, 2.65em);
+    line-height: .98;
+    letter-spacing: -.045em;
+}
+
+.shop-profile-member span {
+    color: rgba(255, 255, 255, .68);
+}
+
+.shop-profile-stat {
+    min-height: 8.2em;
+    padding: 1.6em;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: .25em;
+    text-align: center;
+    border-left: 1px solid rgba(20, 20, 18, .14);
+    background: #fff;
+}
+
+.shop-profile-stat strong {
+    color: #ff941f;
+    font-size: clamp(2.1em, 4vw, 3.3em);
+    line-height: 1;
+    letter-spacing: -.045em;
+}
+
+.shop-profile-stat span {
+    color: #676159;
+}
+
+.shop-profile-shell {
+    width: min(96em, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 18.5em minmax(0, 1fr);
+    gap: 1.8em;
+    align-items: start;
+}
+
+.shop-profile-sidebar {
+    position: sticky;
+    top: 1.2em;
+    display: grid;
+    gap: 1em;
+}
+
+.shop-profile-menu-list {
+    padding: .7em;
+    border: 1px solid rgba(20, 20, 18, .13);
+    border-radius: 1.2em;
+    background: #fff;
+    box-shadow: 0 1.2em 2.7em rgba(22, 22, 18, .06);
+}
+
+.shop-profile-menu-list button,
+.shop-profile-logout {
+    width: 100%;
+    min-height: 3.8em;
+    padding: 0 1.05em;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    border: 1px solid transparent;
+    border-radius: .95em;
+    background: transparent;
+    color: #6d675e;
+    font-size: 1em;
+    text-align: left;
+    cursor: pointer;
+}
+
+.shop-profile-menu-list button + button {
+    margin-top: .35em;
+}
+
+.shop-profile-menu-list button i,
+.shop-profile-logout i {
+    width: 2.35em;
+    height: 2.35em;
+    display: grid;
+    place-items: center;
+    border-radius: .8em;
+    color: #8b857b;
+}
+
+.shop-profile-menu-list button.active {
+    border-color: rgba(255, 148, 31, .38);
+    background: #eee6d8;
+    color: #11110f;
+    font-weight: 800;
+}
+
+.shop-profile-menu-list button.active i,
+.shop-profile-menu-list button:hover i {
+    background: #ff941f;
+    color: #fff;
+}
+
+.shop-profile-menu-list button:hover {
+    color: #11110f;
+}
+
+.shop-profile-logout {
+    border-color: rgba(224, 36, 36, .28) ;
+    border-radius: 1.05em;
+    background: #e02424 ;
+    color: #fff ;
+    font-weight: 900;
+    box-shadow: 0 1em 2em rgba(224, 36, 36, .16);
+}
+
+.shop-profile-logout i {
+    background: rgba(255, 255, 255, .18);
+    color: #fff ;
+}
+
+.shop-profile-logout:hover {
+    border-color: #b91c1c ;
+    background: #b91c1c ;
+    color: #fff ;
+}
+
+.shop-profile-content {
+    min-width: 0;
+}
+
+.shop-profile-title {
+    margin-bottom: 1.6em;
+}
+
+.shop-profile-title h2 {
+    margin: .25em 0 .08em;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.2em, 4vw, 4.2em);
+    line-height: .98;
+    letter-spacing: -.045em;
+}
+
+.shop-profile-title > span {
+    color: #6b655c;
+    font-size: 1.08em;
+}
+
+.shop-profile-quick-panel,
+.shop-profile-activity-panel,
+.shop-profile-form-panel,
+.shop-profile-list-panel,
+.shop-profile-setting-detail,
+.shop-profile-settings-grid,
+.shop-profile-table,
+.shop-profile-history-head {
+    border: 1px solid rgba(20, 20, 18, .13);
+    border-radius: 1.2em;
+    background: #fff;
+    box-shadow: 0 .9em 2.2em rgba(22, 22, 18, .055);
+}
+
+.shop-profile-quick-panel {
+    padding: 1.8em;
+}
+
+.shop-profile-quick-grid {
+    margin-top: 1.45em;
+    display: grid;
+    gap: 1em;
+}
+
+.shop-profile-quick-grid.overview {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.shop-profile-quick-card {
+    min-height: 8.7em;
+    padding: 1.35em;
+    border: 1px solid rgba(20, 20, 18, .12);
+    border-radius: 1em;
+    background: #f7f3eb;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.shop-profile-quick-card:hover,
+.shop-profile-quick-card.active {
+    transform: translateY(-.18em);
+    border-color: rgba(255, 148, 31, .55);
+    box-shadow: 0 1em 2em rgba(255, 148, 31, .1);
+}
+
+.shop-profile-quick-card.active {
+    background: #fff6e9;
+}
+
+.shop-profile-quick-card > span,
+.shop-profile-empty > span,
+.shop-profile-setting-card > span,
+.shop-profile-password-intro > span,
+.shop-profile-activity-row > span {
+    width: 3em;
+    height: 3em;
+    display: grid;
+    place-items: center;
+    border-radius: .9em;
+    background: #efe7d8;
+    color: #ff941f;
+}
+
+.shop-profile-quick-card small {
+    display: block;
+    margin-top: 1.2em;
+    color: #6b655c;
+    font-size: 1em;
+}
+
+.shop-profile-quick-card strong {
+    display: block;
+    margin-top: .15em;
+    color: #050505;
+    font-size: 1.55em;
+    line-height: 1;
+}
+
+.shop-profile-activity-panel,
+.shop-profile-list-panel {
+    margin-top: 1.35em;
+    padding: 1.8em;
+    min-height: 20em;
+}
+
+.shop-profile-panel-head,
+.shop-profile-setting-head,
+.shop-profile-address-toolbar,
+.shop-profile-history-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+}
+
+.shop-profile-panel-head button,
+.shop-profile-setting-head button,
+.shop-profile-history-head button {
+    border: 0;
+    background: transparent;
+    color: #ff8c14;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.shop-profile-panel-actions {
+    display: flex;
+    align-items: center;
+    gap: .65em;
+}
+
+.shop-profile-mini-action {
+    width: 2.45em;
+    height: 2.45em;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ff941f ;
+    color: #fff ;
+}
+
+.shop-profile-activity-list,
+.shop-profile-overview-address {
+    margin-top: 1.2em;
+    display: grid;
+    gap: .8em;
+}
+
+.shop-profile-activity-row {
+    padding: 1em;
+    display: grid;
+    grid-template-columns: 3em 1fr auto;
+    gap: 1em;
+    align-items: center;
+    border: 1px solid rgba(20, 20, 18, .1);
+    border-radius: 1em;
+    background: #fbfaf7;
+    cursor: pointer;
+}
+
+.shop-profile-activity-row:hover {
+    border-color: rgba(255, 148, 31, .45);
+    background: #fffaf2;
+}
+
+.shop-profile-activity-row strong,
+.shop-profile-activity-row small {
+    display: block;
+}
+
+.shop-profile-activity-row small {
+    margin-top: .18em;
+    color: #777168;
+}
+
+.shop-profile-activity-row > i {
+    color: #b1aa9f;
+}
+
+.shop-profile-activity-row em {
+    padding: .38em .68em;
+    border-radius: 999em;
+    background: #fff0db;
+    color: #ff7a00;
+    font-style: normal;
+    font-size: .8em;
+    font-weight: 900;
+}
+
+.shop-profile-address-mini {
+    padding: 1em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    border: 1px solid rgba(20, 20, 18, .1);
+    border-radius: 1em;
+    background: #fbfaf7;
+}
+
+.shop-profile-address-mini strong,
+.shop-profile-address-mini small {
+    display: block;
+}
+
+.shop-profile-address-mini small {
+    margin-top: .2em;
+    color: #6d675e;
+}
+
+.shop-profile-address-mini em {
+    margin-top: .55em;
+    width: fit-content;
+    padding: .28em .6em;
+    display: block;
+    border-radius: 999em;
+    background: #ff941f;
+    color: #fff;
+    font-style: normal;
+    font-size: .74em;
+    font-weight: 900;
+}
+
+.shop-profile-address-mini > div:last-child {
+    display: flex;
+    gap: .45em;
+}
+
+.shop-profile-address-mini button {
+    width: 2.35em;
+    height: 2.35em;
+    border: 1px solid rgba(20, 20, 18, .12);
+    border-radius: .7em;
+    background: #fff;
+    color: #ff941f;
+    cursor: pointer;
+}
+
+.shop-profile-empty {
+    min-height: 16em;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: .75em;
+    color: #6f695f;
+    text-align: center;
+}
+
+.shop-profile-empty > span {
+    width: 4.2em;
+    height: 4.2em;
+    margin-bottom: .35em;
+    color: #777168;
+    font-size: 1.15em;
+}
+
+.shop-profile-empty strong {
+    color: #11110f;
+    font-size: 1.15em;
+}
+
+.shop-profile-empty small {
+    max-width: 28em;
+    color: #6d675e;
+    line-height: 1.65;
+}
+
+.shop-profile-wallet-card {
+    position: relative;
+    margin-bottom: 1.4em;
+    padding: 2.2em;
+    border-radius: 1.2em;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 92% 8%, rgba(255, 148, 31, .2), transparent 7.2em),
+        linear-gradient(110deg, #151511, #151511 76%, #342616);
+    color: #fff;
+    box-shadow: 0 1.2em 2.7em rgba(22, 22, 18, .16);
+}
+
+.shop-profile-wallet-card p {
+    margin: 0;
+    color: rgba(255, 255, 255, .58);
+    font-weight: 900;
+    letter-spacing: .14em;
+}
+
+.shop-profile-wallet-card strong {
+    display: block;
+    margin: .22em 0 .55em;
+    color: #ff941f;
+    font-size: clamp(3.4em, 6vw, 5.2em);
+    line-height: 1;
+}
+
+.shop-profile-wallet-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .9em;
+}
+
+.shop-profile-wallet-action {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) 3.4em;
+    gap: .45em;
+}
+
+.shop-profile-wallet-main,
+.shop-profile-wallet-icon,
+.shop-profile-submit {
+    min-height: 3.2em;
+    border: 1px solid rgba(255, 148, 31, .75);
+    border-radius: .85em;
+    background: transparent;
+    color: #ff941f;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.shop-profile-wallet-main.active,
+.shop-profile-wallet-icon,
+.shop-profile-submit {
+    background: #ff941f;
+    color: #fff;
+}
+
+.shop-profile-wallet-icon {
+    padding: 0;
+    display: grid;
+    place-items: center;
+}
+
+.shop-profile-wallet-action:nth-child(2) .shop-profile-wallet-icon {
+    border-color: #ff941f;
+    background: #111;
+    color: #ff941f;
+}
+
+.shop-profile-history-head {
+    margin-bottom: 1.2em;
+    padding: 1.1em 1.3em;
+}
+
+.shop-profile-history-head h3 {
+    margin: .28em 0 0;
+    font-size: 1.15em;
+}
+
+.shop-profile-form-panel,
+.shop-profile-setting-detail {
+    padding: 1.7em;
+}
+
+.shop-profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1em;
+}
+
+.shop-profile-form-grid.compact {
+    grid-template-columns: 1fr;
+}
+
+.shop-profile-form-grid label {
+    display: grid;
+    gap: .52em;
+    color: #5d584f;
+    font-size: .94em;
+}
+
+.shop-profile-form-grid input,
+.shop-profile-form-grid select,
+.shop-profile-form-grid textarea {
+    width: 100%;
+    min-height: 3.25em;
+    padding: 0 1em;
+    border: 1px solid rgba(20, 20, 18, .18);
+    border-radius: .55em;
+    background: #fff;
+    color: #11110f;
+    font: inherit;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.shop-profile-form-grid textarea {
+    min-height: 7.5em;
+    padding-top: .9em;
+    resize: vertical;
+}
+
+.shop-profile-form-grid input:focus,
+.shop-profile-form-grid select:focus,
+.shop-profile-form-grid textarea:focus {
+    border-color: #ff941f;
+    box-shadow: 0 0 0 .18em rgba(255, 148, 31, .12);
+}
+
+.shop-profile-form-grid .span-2 {
+    grid-column: 1 / -1;
+}
+
+.shop-profile-form-note {
+    display: grid;
+    gap: .45em;
+    color: #5d584f;
+}
+
+.shop-profile-switch {
+    display: flex ;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: .7em ;
+}
+
+.shop-profile-switch input {
+    width: auto;
+    min-height: auto;
+}
+
+.shop-profile-submit {
+    width: min(24em, 100%);
+    border: 0;
+}
+
+.shop-profile-table {
+    margin-top: 1.35em;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.shop-profile-table table {
+    width: 100%;
+    min-width: 72em;
+    border-collapse: collapse;
+}
+
+.shop-profile-table th,
+.shop-profile-table td {
+    padding: 1.15em;
+    border-bottom: 1px solid rgba(20, 20, 18, .1);
+    text-align: left;
+    color: #5f5a52;
+}
+
+.shop-profile-table th {
+    color: #11110f;
+    font-weight: 900;
+}
+
+.shop-profile-table td[colspan] {
+    height: 8em;
+    text-align: center;
+    color: #8a8379;
+}
+
+.shop-profile-order-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55em;
+    margin: 1.15em 0;
+}
+
+.shop-profile-order-tabs button {
+    min-height: 3.1em;
+    padding: 0 1.1em;
+    display: inline-flex;
+    align-items: center;
+    gap: .55em;
+    border: 1px solid transparent;
+    border-radius: .8em;
+    background: #f1ece3;
+    color: #777168;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.shop-profile-order-tabs button.active {
+    border-color: #ff941f;
+    background: #ff941f;
+    color: #fff;
+}
+
+.shop-profile-order-list {
+    display: grid;
+    gap: .8em;
+}
+
+.shop-profile-order-card {
+    padding: 1em;
+    display: grid;
+    grid-template-columns: 4.4em minmax(0, 1fr) auto;
+    gap: 1em;
+    align-items: center;
+    border: 1px solid rgba(20, 20, 18, .1);
+    border-radius: 1em;
+    background: #fbfaf7;
+}
+
+.shop-profile-order-image {
+    width: 4.4em;
+    height: 4.4em;
+    display: grid;
+    place-items: center;
+    border-radius: .85em;
+    overflow: hidden;
+    background: #efe7d8;
+    color: #ff941f;
+}
+
+.shop-profile-order-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.shop-profile-order-card strong,
+.shop-profile-order-card small {
+    display: block;
+}
+
+.shop-profile-order-card small {
+    margin-top: .2em;
+    color: #6d675e;
+}
+
+.shop-profile-order-card em {
+    padding: .4em .75em;
+    border-radius: 999em;
+    background: #fff0db;
+    color: #ff7a00;
+    font-size: .82em;
+    font-style: normal;
+    font-weight: 900;
+}
+
+.shop-profile-product-grid {
+    margin-top: 1.25em;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13.5em, 1fr));
+    gap: 1em;
+}
+
+.shop-profile-product-card {
+    position: relative;
+    min-height: 20em;
+    padding: .75em;
+    border: 1px solid rgba(20, 20, 18, .12);
+    border-radius: 1em;
+    background: #fff;
+    box-shadow: 0 .8em 1.8em rgba(22, 22, 18, .045);
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.shop-profile-product-card:hover {
+    transform: translateY(-.16em);
+    border-color: rgba(255, 148, 31, .5);
+    box-shadow: 0 1.1em 2.4em rgba(22, 22, 18, .08);
+}
+
+.shop-profile-card-heart {
+    position: absolute;
+    top: 1em;
+    right: 1em;
+    z-index: 2;
+    width: 2.7em;
+    height: 2.7em;
+    border: 0;
+    border-radius: .75em;
+    display: grid;
+    place-items: center;
+    background: #fff7ea;
+    color: #e53935;
+    box-shadow: 0 .45em 1.2em rgba(22, 22, 18, .12);
+    cursor: pointer;
+}
+
+.shop-profile-product-image {
+    height: 12.2em;
+    border-radius: .75em;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #f7f3eb;
+    cursor: pointer;
+}
+
+.shop-profile-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.shop-profile-product-image span {
+    color: #b3aa9b;
+    font-size: 1.5em;
+}
+
+.shop-profile-product-body {
+    flex: 1;
+    padding: .9em .2em .1em;
+    display: flex;
+    flex-direction: column;
+}
+
+.shop-profile-product-body strong {
+    display: block;
+    color: #ff5a00;
+    font-size: 1.15em;
+    font-weight: 900;
+}
+
+.shop-profile-product-body h3 {
+    min-height: 2.9em;
+    margin: .45em 0 .75em;
+    overflow: hidden;
+    color: #11110f;
+    font-size: .95em;
+    line-height: 1.45;
+    font-weight: 800;
+}
+
+.shop-profile-product-actions,
+.shop-profile-store-actions,
+.shop-profile-address-actions {
+    display: flex;
+    align-items: center;
+    gap: .55em;
+    flex-wrap: wrap;
+}
+
+.shop-profile-product-actions {
+    margin-top: auto;
+    padding-bottom: .55em;
+}
+
+.shop-profile-product-actions button,
+.shop-profile-store-actions button,
+.shop-profile-address-actions button {
+    min-height: 2.65em;
+    padding: 0 .9em;
+    border: 1px solid rgba(20, 20, 18, .14);
+    border-radius: .72em;
+    background: #fff;
+    color: #11110f;
+    font-size: .86em;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.shop-profile-product-actions button:first-child,
+.shop-profile-store-actions button:last-child,
+.shop-profile-address-toolbar button,
+.shop-profile-address-actions button:first-child {
+    border-color: #ff941f;
+    background: #ff941f;
+    color: #fff;
+}
+
+.shop-profile-product-actions button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.shop-profile-store-grid {
+    margin-top: 1.25em;
+    display: grid;
+    gap: 1em;
+}
+
+.shop-profile-store-card {
+    padding: 1.2em;
+    display: grid;
+    grid-template-columns: 5.4em minmax(0, 1fr) auto;
+    gap: 1.2em;
+    align-items: center;
+    border: 1px solid rgba(20, 20, 18, .12);
+    border-radius: 1em;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(255, 148, 31, .09), transparent 9em),
+        #fff;
+}
+
+.shop-profile-store-logo {
+    width: 3.6em;
+    height: 3.5em;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #ff941f;
+    color: #11110f;
+    font-size: 1.5em;
+    font-weight: 900;
+}
+
+.shop-profile-store-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.shop-profile-store-body h3 {
+    margin: .2em 0 .55em;
+    color: #11110f;
+    font-size: 1.35em;
+    font-weight: 900;
+}
+
+.shop-profile-store-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55em;
+}
+
+.shop-profile-store-stats span {
+    padding: .4em .68em;
+    border-radius: 999em;
+    background: #f7f3eb;
+    color: #6b655c;
+    font-size: .82em;
+    font-weight: 800;
+}
+
+.shop-profile-store-stats strong {
+    color: #ff941f;
+}
+
+.shop-profile-store-actions {
+    justify-content: flex-end;
+}
+
+.shop-profile-settings-grid {
+    padding: 1.7em;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1em;
+}
+
+.shop-profile-setting-card {
+    min-height: 5.9em;
+    padding: 1.1em 1.2em;
+    display: grid;
+    grid-template-columns: 3em minmax(0, 1fr) auto;
+    gap: 1em;
+    align-items: center;
+    border: 1px solid rgba(20, 20, 18, .12);
+    border-radius: 1em;
+    background: #fff;
+    color: #11110f;
+    text-align: left;
+    cursor: pointer;
+}
+
+.shop-profile-setting-card:hover {
+    border-color: rgba(255, 148, 31, .45);
+}
+
+.shop-profile-setting-card strong {
+    display: block;
+    margin-bottom: .18em;
+}
+
+.shop-profile-setting-card small {
+    color: #6d675e;
+    font-size: .96em;
+}
+
+.shop-profile-setting-card.danger {
+    border-color: #ff941f;
+    background: #ff941f;
+    color: #fff;
+}
+
+.shop-profile-setting-card.danger span {
+    background: rgba(0, 0, 0, .13);
+    color: #fff;
+}
+
+.shop-profile-setting-card.danger small {
+    color: rgba(255, 255, 255, .86);
+}
+
+.shop-profile-setting-head {
+    margin-bottom: 1.2em;
+}
+
+.shop-profile-setting-head h3 {
+    margin: .25em 0 0;
+    font-size: 1.4em;
+}
+
+.shop-profile-setting-head button {
+    width: 2.4em;
+    height: 2.4em;
+    border-radius: 50%;
+    background: #eee7dc;
+    color: #6d675e;
+}
+
+.shop-profile-password-intro {
+    margin-bottom: 1.15em;
+    padding: 1em;
+    display: grid;
+    grid-template-columns: 3em 1fr;
+    gap: 1em;
+    align-items: center;
+    border-radius: 1em;
+    background: #fbfaf7;
+}
+
+.shop-profile-password-intro strong,
+.shop-profile-password-intro small {
+    display: block;
+}
+
+.shop-profile-password-intro small {
+    margin-top: .2em;
+    color: #6d675e;
+}
+
+.shop-profile-address-area {
+    display: grid;
+    gap: 1.2em;
+}
+
+.shop-profile-address-toolbar {
+    padding: 1em;
+    border-radius: 1em;
+    background: #fbfaf7;
+}
+
+.shop-profile-address-toolbar strong,
+.shop-profile-address-toolbar small {
+    display: block;
+}
+
+.shop-profile-address-toolbar small {
+    margin-top: .2em;
+    color: #6d675e;
+}
+
+.shop-profile-address-toolbar button {
+    min-height: 2.9em;
+    padding: 0 1em;
+    border: 0;
+    border-radius: .75em;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.shop-profile-address-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18em, 1fr));
+    gap: .85em;
+}
+
+.shop-profile-address-card {
+    padding: 1em;
+    border: 1px solid rgba(20, 20, 18, .12);
+    border-radius: 1em;
+    background: #fff;
+}
+
+.shop-profile-address-card.default {
+    border-color: #ff941f;
+    background: #fffaf2;
+}
+
+.shop-profile-address-main {
+    display: flex;
+    justify-content: space-between;
+    gap: .8em;
+}
+
+.shop-profile-address-main strong,
+.shop-profile-address-main span {
+    display: block;
+}
+
+.shop-profile-address-main span,
+.shop-profile-address-card p,
+.shop-profile-address-card small {
+    color: #6d675e;
+}
+
+.shop-profile-address-card em {
+    height: fit-content;
+    padding: .28em .6em;
+    border-radius: 999em;
+    background: #ff941f;
+    color: #fff;
+    font-size: .74em;
+    font-style: normal;
+    font-weight: 900;
+}
+
+.shop-profile-address-card p {
+    min-height: 3em;
+    margin: .8em 0 .55em;
+    line-height: 1.55;
+}
+
+.shop-profile-address-actions {
+    margin-top: .85em;
+}
+
+.shop-profile-address-actions button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.shop-profile-address-actions .danger {
+    color: #d92d20;
+}
+
+.shop-profile-modal-overlay {
+    position: fixed;
+    z-index: 2500;
+    inset: 0;
+    padding: 1.4em;
+    display: grid;
+    place-items: center;
+    background: rgba(17, 17, 15, .55);
+    backdrop-filter: blur(.25em);
+}
+
+.shop-profile-modal-card {
+    position: relative;
+    width: min(39em, 100%);
+    max-height: min(44em, calc(100vh - 2.8em));
+    padding: 1.7em;
+    border: 1px solid rgba(255, 148, 31, .28);
+    border-radius: 1.25em;
+    background: #fff;
+    box-shadow: 0 2em 5em rgba(0, 0, 0, .28);
+    overflow: auto;
+}
+
+.shop-profile-modal-card .shop-profile-form-grid {
+    grid-template-columns: 1fr;
+}
+
+.shop-profile-modal-close {
+    position: absolute;
+    top: 1em;
+    right: 1em;
+    width: 2.5em;
+    height: 2.5em;
+    border: 0;
+    border-radius: 50%;
+    background: #f1ece3;
+    color: #6d675e;
+    cursor: pointer;
+}
+
+.shop-profile-modal-head {
+    margin-bottom: 1.25em;
+    padding-right: 2.4em;
+}
+
+.shop-profile-modal-head.center {
+    padding-right: 0;
+    text-align: center;
+}
+
+.shop-profile-modal-head h3 {
+    margin: .28em 0 .28em;
+    color: #11110f;
+    font-size: 1.8em;
+    line-height: 1.05;
+    letter-spacing: -.04em;
+}
+
+.shop-profile-modal-head span {
+    color: #6d675e;
+    line-height: 1.55;
+}
+
+.shop-profile-confirm-box {
+    margin: 1em 0;
+    padding: 1em;
+    display: grid;
+    gap: .35em;
+    border: 1px solid rgba(20, 20, 18, .12);
+    border-radius: 1em;
+    background: #fbfaf7;
+}
+
+.shop-profile-confirm-box span {
+    color: #6d675e;
+}
+
+.shop-profile-confirm-actions {
+    margin-top: 1.25em;
+    display: flex;
+    justify-content: center;
+    gap: .8em;
+}
+
+.shop-profile-confirm-actions button {
+    min-width: 8.5em;
+    min-height: 3.1em;
+    border: 1px solid rgba(20, 20, 18, .14);
+    border-radius: .85em;
+    background: #fff;
+    color: #11110f;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.shop-profile-confirm-actions .danger {
+    border-color: #ff941f;
+    background: #ff941f;
+    color: #fff;
+}
+
+/* Wallet top-up QR / readonly fields */
+.shop-profile-qr-box {
+    display: grid;
+    grid-template-columns: 7.2em auto;
+    gap: 1em;
+    align-items: center;
+}
+
+.shop-profile-qr-box img,
+.shop-profile-qr-box span {
+    width: 7.2em;
+    height: 7.2em;
+    display: grid;
+    place-items: center;
+    border: 1px dashed rgba(20, 20, 18, .22);
+    background: #fff;
+    color: #ff941f;
+    font-size: 2em;
+    object-fit: contain;
+}
+
+.shop-profile-qr-box button {
+    width: fit-content;
+    min-height: 2.8em;
+    padding: 0 1.1em;
+    border: 1px solid rgba(20, 20, 18, .15);
+    border-radius: .65em;
+    background: #fff;
+    color: #11110f;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.shop-profile-form-grid input[readonly] {
+    background: #f5f1e9;
+    color: #6d675e;
+    cursor: not-allowed;
+}

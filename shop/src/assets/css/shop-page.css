@@ -1,0 +1,300 @@
+.shop-page-view {
+    width: min(var(--shop-fixed-page), 100%);
+    margin: 0 auto;
+    padding: 3.4em var(--shop-page-gutter) 4.5em;
+    background: #f4f0e8;
+    color: #111111;
+}
+
+.shop-page-hero {
+    width: min(1180px, 100%);
+    margin: 0 auto 1.8em;
+}
+
+.shop-page-back {
+    min-height: 2.65em;
+    margin-bottom: 1.6em;
+    padding: 0 1.15em;
+    border: 1px solid rgba(17, 17, 17, .16);
+    border-radius: 999em;
+    background: #ffffff;
+    color: #111111;
+    font-size: .9em;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 .8em 1.8em rgba(0, 0, 0, .06);
+}
+
+.shop-page-back i {
+    margin-right: .45em;
+}
+
+.shop-page-hero p {
+    margin: 0 0 .35em;
+    color: var(--shop-orange);
+    font-size: .78em;
+    font-weight: 900;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+.shop-page-hero h1 {
+    margin: 0;
+    color: #111111;
+    font-family: var(--shop-heading-font);
+    font-size: clamp(2.2em, 5vw, 4.8em);
+    font-weight: 900;
+    line-height: .96;
+    letter-spacing: 0;
+}
+
+.shop-page-card {
+    width: min(1500px, 100%);
+    margin: 0 auto;
+    padding: 1.15em;
+    border: 1px solid rgba(17, 17, 17, .1);
+    border-radius: 1em;
+    background: #ffffff;
+    box-shadow: 0 1.2em 3em rgba(0, 0, 0, .06);
+}
+
+.shop-page-loading,
+.shop-page-empty {
+    padding: 1.35em;
+    color: rgba(17, 17, 17, .62);
+    font-size: .95em;
+    font-weight: 700;
+}
+
+.shop-page-rich-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(16em, .45fr);
+    gap: 1em;
+    align-items: start;
+}
+
+.shop-page-content {
+    min-width: 0;
+    padding: .7em;
+    border: 1px solid rgba(17, 17, 17, .1);
+    border-radius: .8em;
+    background: #f8f5ef;
+    color: #222222;
+    font-size: .95em;
+    line-height: 1.72;
+}
+
+.shop-page-content h1,
+.shop-page-content h2,
+.shop-page-content h3,
+.shop-page-content .title {
+    margin: 1.45em 0 .6em;
+    color: #111111;
+    font-family: var(--shop-heading-font);
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: 0;
+}
+
+.shop-page-content h1:first-child,
+.shop-page-content h2:first-child,
+.shop-page-content h3:first-child,
+.shop-page-content .title:first-child {
+    margin-top: 0;
+}
+
+.shop-page-content p {
+    margin: 0 0 1em;
+}
+
+.shop-page-content ul,
+.shop-page-content ol {
+    padding-left: 1.4em;
+}
+
+.shop-page-content a {
+    color: var(--shop-orange);
+    font-weight: 800;
+}
+
+.shop-page-accordion-item {
+    border: 1px solid rgba(17, 17, 17, .1);
+    border-radius: .65em;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.shop-page-accordion-item + .shop-page-accordion-item {
+    margin-top: .65em;
+}
+
+.shop-page-accordion-item > button {
+    width: 100%;
+    min-height: 4.6em;
+    padding: .75em 1em;
+    border: 0;
+    display: grid;
+    grid-template-columns: 3.2em minmax(0, 1fr) 2.2em;
+    gap: .85em;
+    align-items: center;
+    background: #ffffff;
+    color: #111111;
+    text-align: left;
+    cursor: pointer;
+}
+
+.shop-page-accordion-item > button span {
+    width: 3.2em;
+    height: 3.2em;
+    border-radius: .55em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #111111;
+    color: var(--shop-orange);
+    font-size: .82em;
+    font-weight: 900;
+}
+
+.shop-page-accordion-item > button strong {
+    min-width: 0;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    color: #111111;
+    font-size: 1.05em;
+    font-weight: 900;
+    line-height: 1.18;
+}
+
+.shop-page-accordion-item > button i {
+    width: 2.2em;
+    height: 2.2em;
+    border-radius: 999em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f0e8;
+    color: #111111;
+    transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+
+.shop-page-accordion-item.active > button {
+    background: #111111;
+}
+
+.shop-page-accordion-item.active > button strong {
+    color: #ffffff;
+}
+
+.shop-page-accordion-item.active > button i {
+    transform: rotate(180deg);
+    background: var(--shop-orange);
+    color: #111111;
+}
+
+.shop-page-accordion-detail {
+    padding: 1.2em 1.35em 1.35em 5em;
+    border-top: 1px solid rgba(17, 17, 17, .08);
+    background: #ffffff;
+    color: rgba(17, 17, 17, .76);
+}
+
+.shop-page-accordion-detail .title:first-child,
+.shop-page-accordion-detail h1:first-child,
+.shop-page-accordion-detail h2:first-child,
+.shop-page-accordion-detail h3:first-child {
+    display: none;
+}
+
+.shop-page-photo-stack {
+    display: grid;
+    gap: .8em;
+}
+
+.shop-page-photo-slot {
+    min-height: 15em;
+    padding: 1em;
+    border-radius: .8em;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    background-color: #ece6dc;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: #ffffff;
+}
+
+.shop-page-photo-slot span {
+    width: 2.3em;
+    height: 2.3em;
+    margin-bottom: auto;
+    border-radius: 999em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--shop-orange);
+    color: #111111;
+    font-weight: 900;
+}
+
+.shop-page-photo-slot strong {
+    display: block;
+    margin-bottom: .3em;
+    font-size: 1em;
+    font-weight: 900;
+}
+
+.shop-page-photo-slot p {
+    margin: 0;
+    color: rgba(255, 255, 255, .72);
+    font-size: .76em;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+@media (max-width: 1180px) {
+    .shop-page-rich-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .shop-page-photo-stack {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .shop-page-view {
+        padding: 2.2em 1.1em 3.2em;
+    }
+
+    .shop-page-card {
+        padding: .75em;
+        border-radius: .8em;
+    }
+
+    .shop-page-content {
+        padding: .55em;
+    }
+
+    .shop-page-photo-stack {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-page-accordion-item > button {
+        grid-template-columns: 2.8em minmax(0, 1fr) 2em;
+        gap: .65em;
+    }
+
+    .shop-page-accordion-item > button span {
+        width: 2.8em;
+        height: 2.8em;
+    }
+
+    .shop-page-accordion-detail {
+        padding: 1em;
+    }
+}

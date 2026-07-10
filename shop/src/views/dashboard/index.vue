@@ -6,40 +6,72 @@
                     <span>Kategori pilihan</span>
                     <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
                 </div>
-                <button v-for="item in sideCategories" :key="item" type="button">
-                    <span>{{ item }}</span>
+                <button v-for="item in sideCategories" :key="item.code || item.name" type="button" @click="goClassification()">
+                    <span>{{ item.name }}</span>
                     <span aria-hidden="true">›</span>
                 </button>
-                <a href="#categories">Lihat semua kategori</a>
+                <a href="#categories" @click.prevent="goClassification()">Lihat semua kategori</a>
             </aside>
 
-            <article class="shop-hero-card">
+            <article v-if="activeHero" class="shop-hero-card">
                 <ImagePlaceholder
-                    label="Gambar hero utama"
-                    src="https://gallery.shopdemoai.xyz/images/news/2026-02-07/KFuQlSu6EeOYttDvUXIKxSDjFbjYqVWtYVItywvR.jpg"
+                    :label="activeHero.title"
+                    :src="activeHero.image"
                 />
-                <div class="shop-hero-overlay">
-                    <p class="shop-eyebrow">SELAMAT DATANG KE SHOP DEMO</p>
-                    <h1>Temui pilihan yang terasa tepat untuk anda.</h1>
-                    <p>Barangan harian, penemuan baru dan tawaran istimewa dalam satu ruang.</p>
-                    <button type="button">
+
+                <button
+                    v-if="heroSlides.length > 1"
+                    type="button"
+                    class="shop-hero-slide-button prev"
+                    aria-label="Slaid sebelumnya"
+                    @click.stop.prevent="prevHeroSlide()"
+                >
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                </button>
+
+                <button
+                    v-if="heroSlides.length > 1"
+                    type="button"
+                    class="shop-hero-slide-button next"
+                    aria-label="Slaid seterusnya"
+                    @click.stop.prevent="nextHeroSlide()"
+                >
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+
+                <div v-if="false" class="shop-hero-overlay">
+                    <p class="shop-eyebrow">{{ activeHero.eyebrow }}</p>
+                    <h1>{{ activeHero.title }}</h1>
+                    <p>{{ activeHero.description }}</p>
+                    <button type="button" @click="goToLink(activeHero.link)">
                         Kedai sekarang
                         <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div class="shop-slider-dots" aria-hidden="true">
-                    <span class="active"></span><span></span><span></span>
+                <div v-if="heroSlides.length > 1" class="shop-slider-dots" aria-hidden="true">
+                    <button
+                        v-for="(slide, index) in heroSlides"
+                        :key="slide.code || index"
+                        type="button"
+                        :class="{ active: activeHeroIndex === index }"
+                        @click.stop.prevent="selectHeroSlide(index)"
+                    ></button>
                 </div>
             </article>
 
             <div class="shop-mini-promos">
-                <article v-for="promo in miniPromos" :key="promo.title" class="shop-mini-promo">
+                <article
+                    v-for="promo in miniPromos"
+                    :key="promo.title"
+                    class="shop-mini-promo"
+                    @click="goCommodity()"
+                >
                     <ImagePlaceholder :label="promo.placeholder" :src="promo.image" />
                     <div class="shop-mini-copy">
                         <p>{{ promo.category }}</p>
                         <h2>{{ promo.title }}</h2>
                     </div>
-                    <button type="button" aria-label="Buka promosi">
+                    <button type="button" aria-label="Buka promosi" @click.stop="goCommodity()">
                         <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
                     </button>
                 </article>
@@ -48,12 +80,21 @@
 
         <section id="categories" class="shop-section shop-category-fullbleed">
             <div class="shop-container">
-                <SectionHeading title="Kategori yang disyorkan" link="Semua kategori" />
+                <SectionHeading title="Kategori yang disyorkan" link="Semua kategori" @action="goClassification" />
             </div>
 
             <div class="shop-category-row">
-                <article v-for="category in categories" :key="category.name" class="shop-category-strip-card">
-                    <ImagePlaceholder :label="category.placeholder" :src="category.image" />
+                <article
+                    v-for="category in categories"
+                    :key="category.code || category.name"
+                    class="shop-category-strip-card"
+                    @click="goCommodity(category.code)"
+                >
+                    <ImagePlaceholder
+                            :label="category.placeholder"
+                            :src="category.image"
+                            fit="cover"
+                        />
                     <div class="shop-category-strip-copy">
                         <span class="shop-category-icon">
                             <i :class="category.icon" aria-hidden="true"></i>
@@ -65,9 +106,9 @@
         </section>
 
         <section class="shop-container shop-section">
-            <SectionHeading title="Produk baru ada di rak setiap hari" link="Lebih" />
+            <SectionHeading title="Produk baru ada di rak setiap hari" link="Lebih" @action="goCommodity" />
             <div class="shop-product-grid">
-                <ProductCard v-for="product in products" :key="`new-${product.id}`" :product="product" />
+                <ProductCard v-for="product in products" :key="`new-${product.code || product.id}`" :product="product" @toggle-favorite="toggleFavorite" @favorite="toggleFavorite" />
             </div>
         </section>
 
@@ -89,7 +130,7 @@
                         <p class="shop-archus-subtitle">{{ archusOffers.black.subtitle }}</p>
                         <span>{{ archusOffers.black.description }}</span>
 
-                        <button type="button">
+                        <button type="button" @click="goCommodity()">
                             Kedai sekarang
                             <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
                         </button>
@@ -104,7 +145,7 @@
                         <p class="shop-archus-subtitle">{{ archusOffers.orange.subtitle }}</p>
                         <span>{{ archusOffers.orange.description }}</span>
 
-                        <button type="button">
+                        <button type="button" @click="goCommodity()">
                             Kedai sekarang
                             <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
                         </button>
@@ -122,8 +163,10 @@
             <div class="shop-product-grid">
                 <ProductCard
                     v-for="product in recommendedProducts"
-                    :key="`recommended-${product.id}`"
+                    :key="`recommended-${product.code || product.id}`"
                     :product="product"
+                    @toggle-favorite="toggleFavorite"
+                    @favorite="toggleFavorite"
                 />
             </div>
         </section>
@@ -131,7 +174,7 @@
         <section class="shop-container shop-section">
             <SectionHeading title="Kedai yang disyorkan" link="" />
             <div class="shop-store-grid">
-                <article class="shop-store-card">
+                <article v-if="store" class="shop-store-card">
                     <div class="shop-store-heading">
                         <div class="shop-store-logo">
                             <img :src="store.logo" :alt="store.name">
@@ -143,7 +186,7 @@
                         <div><strong>{{ store.sales }}</strong><span>Jualan</span></div>
                         <div><strong>{{ store.rating }}</strong><span>Ulasan baik</span></div>
                     </div>
-                    <button type="button">
+                    <button type="button" @click="goStore(store)">
                         Lawati kedai
                         <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
                     </button>
@@ -156,8 +199,10 @@
             <div class="shop-product-grid">
                 <ProductCard
                     v-for="product in hotProducts"
-                    :key="`hot-${product.id}`"
+                    :key="`hot-${product.code || product.id}`"
                     :product="product"
+                    @toggle-favorite="toggleFavorite"
+                    @favorite="toggleFavorite"
                 />
             </div>
         </section>
@@ -195,7 +240,7 @@
             <div class="shop-opportunity-stage-copy">
                 <h2>{{ selectedOpportunity.title }}</h2>
                 <p>{{ selectedOpportunity.description }}</p>
-                <button v-if="selectedOpportunity.action" type="button">
+                <button v-if="selectedOpportunity.action" type="button" @click="handleOpportunityAction(selectedOpportunity)">
                     {{ selectedOpportunity.action }}
                     <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
                 </button>
@@ -208,8 +253,8 @@
                 <h2>Berhati-hati dengan semua diskaun dan bardain!</h2>
                 <span>Jangan ketinggalan menefit anda!</span>
             </div>
-            <form @submit.prevent>
-                <input type="email" placeholder="Masukkan e-mel anda">
+            <form @submit.prevent="sendNewsletter">
+                <input v-model="newsletterEmail" type="email" placeholder="Masukkan e-mel anda">
                 <button type="submit">
                     Langgan
                     <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
@@ -218,9 +263,6 @@
             <span class="shop-newsletter-shape" aria-hidden="true"></span>
         </section>
 
-        <button class="shop-scroll-top" type="button" aria-label="Kembali ke atas" @click="scrollTop">
-            <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
-        </button>
     </main>
 </template>
 
@@ -228,7 +270,11 @@
 import ImagePlaceholder from '@/components/shop/ImagePlaceholder.vue'
 import ProductCard from '@/components/shop/ProductCard.vue'
 import SectionHeading from '@/components/shop/SectionHeading.vue'
-import { newProducts, recommendedProducts } from './data.js'
+import {
+    getDashboard,
+    getFavoriteRecords,
+    submitProductFavorite,
+} from '@/api/shop.js'
 
 export default {
     name: 'DashboardPage',
@@ -242,6 +288,12 @@ export default {
     data() {
         return {
             activeOpportunity: 0,
+            activeHeroIndex: 0,
+            postData: {
+                data: '',
+                language: '',
+            },
+            heroSlides: [],
             archusOffers: {
                 black: {
                     title: 'Peribadi',
@@ -258,15 +310,7 @@ export default {
                     alt: 'Korean cosmetic products',
                 },
             },
-            sideCategories: [
-                'Sukan & aktiviti',
-                'Pakaian',
-                'Haiwan peliharaan',
-                'Bayi',
-                'Sekolah & Pejabat',
-                'Buatan tangan',
-                'Taman',
-            ],
+            sideCategories: [],
             miniPromos: [
                 {
                     category: 'Perabot',
@@ -281,71 +325,8 @@ export default {
                     image: 'https://shopdemoai.xyz/assets/banner_4-CYwL72EG.png',
                 },
             ],
-            categories: [
-                {
-                    name: 'Minuman',
-                    placeholder: 'Gambar kategori minuman',
-                    image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/jkEDsoLNQUWeVndZK9rr6LVt2EFLGMORAHBjN2To.jpg',
-                    icon: 'fa-solid fa-mug-hot',
-                    description: 'Minuman pilihan untuk setiap waktu, daripada teh harian hingga koleksi istimewa.',
-                },
-                {
-                    name: 'Peralatan rumah',
-                    placeholder: 'Gambar peralatan rumah',
-                    image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/bxrH0LfzHMmmXscfefHvw5HCg1epIWZuLu350Igb.jpg',
-                    icon: 'fa-solid fa-kitchen-set',
-                    description: 'Peralatan praktikal yang membantu menjadikan rutin rumah lebih cepat dan mudah.',
-                },
-                {
-                    name: 'Pakaian lelaki',
-                    placeholder: 'Gambar pakaian lelaki',
-                    image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/m4jxFuOq2N1olcBupobm9c5yVhCOOoNlfxMIvabB.jpg',
-                    icon: 'fa-solid fa-shirt',
-                    description: 'Gaya lelaki moden untuk kerja, hujung minggu dan setiap acara di antaranya.',
-                },
-                {
-                    name: 'Pakaian wanita',
-                    placeholder: 'Gambar pakaian wanita',
-                    image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/ikpgLk1e7pIUbVcQxaQxhOiU8Ep2bL6DBdsvT720.jpg',
-                    icon: 'fa-solid fa-person-dress',
-                    description: 'Pilihan pakaian wanita yang segar, selesa dan mudah dipadankan.',
-                },
-                {
-                    name: 'Aksesori telefon',
-                    placeholder: 'Gambar aksesori telefon',
-                    image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/fQRleG5OGf7vuCEaeRF3hlXjxlwjRIifPHtVGAIw.webp',
-                    icon: 'fa-solid fa-mobile-screen-button',
-                    description: 'Lindungi dan lengkapkan telefon anda dengan aksesori yang berguna.',
-                },
-                {
-                    name: 'Aksesori komputer',
-                    placeholder: 'Gambar aksesori komputer',
-                    image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/G21GOOPTxbesbhODmw4mK0PDou7xl26Wu0UIh27d.jpg',
-                    icon: 'fa-solid fa-computer-mouse',
-                    description: 'Naik taraf ruang kerja dan permainan dengan aksesori komputer pilihan.',
-                },
-                {
-                    name: 'Perkakasan & alatan',
-                    placeholder: 'Gambar perkakasan',
-                    image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/BiBaLBYUBDWwgfdPzXMnmqGaofjoLkvlZNjyLU4Z.jpg',
-                    icon: 'fa-solid fa-screwdriver-wrench',
-                    description: 'Alatan yang boleh diharap untuk pembaikan, projek dan kegunaan profesional.',
-                },
-                {
-                    name: 'Beg wanita',
-                    placeholder: 'Gambar beg wanita',
-                    image: 'https://gallery.shopdemoai.xyz/images/category/2026-02-07/ySHAFn8sMQZ3O6Eu0fhTkVVu8ROH7Kklnrz0DXvZ.jpg',
-                    icon: 'fa-solid fa-bag-shopping',
-                    description: 'Beg bergaya dengan ruang yang praktikal untuk kegunaan harian.',
-                },
-            ],
-            store: {
-                name: 'Amazon',
-                products: 560,
-                sales: 0,
-                rating: '100%',
-                logo: 'https://gallery.shopdemoai.xyz/merchant/2026-02-07/dcKo4eXX4URAiJyjjyb4AjIeZmiJMjo0r8vT67dA.png',
-            },
+            categories: [],
+            store: null,
             opportunities: [
                 {
                     nav: 'Pasaran borong',
@@ -368,24 +349,458 @@ export default {
                     figureImage: '',
                 },
             ],
-            products: newProducts,
-            recommendedProducts,
+            products: [],
+            recommendedProducts: [],
+            hotProductsFromApi: [],
+            newsletterEmail: '',
+            heroTimer: null,
         }
     },
 
     computed: {
+        activeHero() {
+            return this.heroSlides[this.activeHeroIndex] || this.heroSlides[0]
+        },
+
         selectedOpportunity() {
             return this.opportunities[this.activeOpportunity]
         },
 
         hotProducts() {
-            return this.recommendedProducts
+            return this.hotProductsFromApi.length ? this.hotProductsFromApi : this.recommendedProducts
         },
     },
 
+    created() {
+        this.initial()
+    },
+
+    beforeUnmount() {
+        this.stopHeroTimer()
+    },
+
     methods: {
-        scrollTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' })
+        initial() {
+            var result = getDashboard(this.$i18n.locale || 'ms')
+
+            result.then((value) => {
+                var data = value.data || {}
+
+                if (!value.valid) return
+
+                if (data.carouselList && data.carouselList.length) {
+                    this.heroSlides = data.carouselList.slice(0, 3).map((item) => this.normalizeHero(item))
+                    this.activeHeroIndex = 0
+                    this.startHeroTimer()
+                }
+
+                if (data.categoryList && data.categoryList.length) {
+                    this.categories = data.categoryList.map((item) => this.normalizeCategory(item))
+                    this.sideCategories = this.categories.slice(0, 7)
+                }
+
+                if (data.newProductList && data.newProductList.length) {
+                    this.products = data.newProductList.map((item) => this.normalizeProduct(item))
+                }
+
+                if (data.preferProductList && data.preferProductList.length) {
+                    this.recommendedProducts = data.preferProductList.map((item) => this.normalizeProduct(item))
+                }
+
+                if (data.hotProductList && data.hotProductList.length) {
+                    this.hotProductsFromApi = data.hotProductList.map((item) => this.normalizeProduct(item))
+                }
+
+                if (data.merchantList && data.merchantList.length) {
+                    this.store = this.normalizeStore(data.merchantList[0])
+                }
+
+                this.syncFavoriteStatus()
+            })
+        },
+
+        startHeroTimer() {
+            this.stopHeroTimer()
+
+            if (!this.heroSlides || this.heroSlides.length <= 1) return
+
+            this.heroTimer = window.setInterval(() => {
+                this.nextHeroSlide(false)
+            }, 3500)
+        },
+
+        stopHeroTimer() {
+            if (!this.heroTimer) return
+
+            window.clearInterval(this.heroTimer)
+            this.heroTimer = null
+        },
+
+        selectHeroSlide(index, restartTimer = true) {
+            if (!this.heroSlides.length) return
+
+            this.activeHeroIndex = index
+
+            if (restartTimer) {
+                this.startHeroTimer()
+            }
+        },
+
+        prevHeroSlide(restartTimer = true) {
+            if (!this.heroSlides.length) return
+
+            const lastIndex = this.heroSlides.length - 1
+            const index = this.activeHeroIndex <= 0 ? lastIndex : this.activeHeroIndex - 1
+
+            this.selectHeroSlide(index, restartTimer)
+        },
+
+        nextHeroSlide(restartTimer = true) {
+            if (!this.heroSlides.length) return
+
+            const index = (this.activeHeroIndex + 1) % this.heroSlides.length
+
+            this.selectHeroSlide(index, restartTimer)
+        },
+
+        normalizeHero(item) {
+            return {
+                code: item.code || item.id || '',
+                eyebrow: item.sub_title || item.subtitle || item.tag || 'SELAMAT DATANG KE SHOP DEMO',
+                title: item.title || item.name || item.carousel_name || 'Temui pilihan yang terasa tepat untuk anda.',
+                description: item.description || item.desc || item.content || 'Barangan pilihan dan tawaran istimewa.',
+                image: this.findImage(item),
+                link: item.link || item.url || '',
+            }
+        },
+
+        normalizeCategory(item) {
+            return {
+                code: item.code || item.id || '',
+                name: item.name || item.category_name || item.title || 'Kategori',
+                placeholder: item.name || item.category_name || item.title || 'Kategori',
+                image: this.findImage(item),
+                icon: this.categoryIcon(item.name || item.category_name || item.title),
+                description: item.description || item.desc || '',
+            }
+        },
+
+        normalizeProduct(item) {
+            return {
+                ...item,
+                code: item.code || item.product_code || item.id || '',
+                id: item.id || item.code || item.product_code,
+                name: item.name || item.product_name || item.title || item.productTitle || 'Produk',
+                price: item.price || item.selling_price || item.sale_price || item.product_price || '0.00',
+                image: this.findImage(item),
+                category: item.category_name || item.category || item.type_name || 'Produk',
+                liked: Boolean(item.is_favorite || item.favorite || item.liked),
+                favorite: Boolean(item.is_favorite || item.favorite || item.liked),
+                is_favorite: Boolean(item.is_favorite || item.favorite || item.liked),
+            }
+        },
+
+        normalizeStore(item) {
+            return {
+                name: item.shop_name || item.name || 'Amazon',
+                code: item.code || item.shop_code || item.id || '',
+                products: item.product_count || item.total_product || item.products || 0,
+                sales: item.total_sales || item.sales || 0,
+                rating: item.good_rate || item.rating || '100%',
+                logo: this.findImage(item),
+            }
+        },
+
+        categoryIcon(name) {
+            const value = `${name || ''}`.toLowerCase()
+
+            if (value.includes('minum') || value.includes('tea')) return 'fa-solid fa-mug-hot'
+            if (value.includes('rumah') || value.includes('home')) return 'fa-solid fa-kitchen-set'
+            if (value.includes('telefon') || value.includes('phone')) return 'fa-solid fa-mobile-screen-button'
+            if (value.includes('komputer') || value.includes('computer')) return 'fa-solid fa-computer-mouse'
+            if (value.includes('beg') || value.includes('bag')) return 'fa-solid fa-bag-shopping'
+            if (value.includes('wanita') || value.includes('woman')) return 'fa-solid fa-person-dress'
+            if (value.includes('lelaki') || value.includes('men')) return 'fa-solid fa-shirt'
+
+            return 'fa-solid fa-store'
+        },
+
+        getFullImageUrl(url) {
+            if (!url || typeof url !== 'string') return ''
+            if (url.startsWith('http')) return url
+            if (url.startsWith('/')) return `https://gallery.shopdemoai.xyz${url}`
+
+            return `https://gallery.shopdemoai.xyz/${url}`
+        },
+
+        findImage(source, depth = 0) {
+            if (!source || depth > 5) return ''
+            if (typeof source === 'string') {
+                const value = source.trim()
+
+                if ((value.startsWith('[') || value.startsWith('{')) && value.includes('.')) {
+                    try {
+                        const image = this.findImage(JSON.parse(value), depth + 1)
+                        if (image) return image
+                    } catch (error) {}
+                }
+
+                return this.isImageString(value) ? this.getFullImageUrl(value) : ''
+            }
+            if (Array.isArray(source)) {
+                for (const item of source) {
+                    const image = this.findImage(item, depth + 1)
+                    if (image) return image
+                }
+                return ''
+            }
+            if (typeof source === 'object') {
+                const imageKeys = [
+                    'img_list',
+                    'img_url_list',
+                    'image_list',
+                    'images',
+                    'picture_list',
+                    'gallery',
+                    'gallery_list',
+                    'product_images',
+                    'default_img',
+                    'default_image',
+                    'img_url',
+                    'image_url',
+                    'product_img_url',
+                    'product_image_url',
+                    'cover_image',
+                    'cover_img',
+                    'cover_img_url',
+                    'cover_url',
+                    'main_img',
+                    'main_img_url',
+                    'thumbnail',
+                    'thumbnail_url',
+                    'thumb_img_url',
+                    'logo_img_url',
+                    'banner_img_url',
+                    'pic_url',
+                    'photo_url',
+                    'image',
+                    'imageUrl',
+                    'src',
+                    'url',
+                    'path',
+                ]
+                for (const key of imageKeys) {
+                    const image = this.findImage(source[key], depth + 1)
+                    if (image) return image
+                }
+                for (const key in source) {
+                    const image = this.findImage(source[key], depth + 1)
+                    if (image) return image
+                }
+            }
+
+            return ''
+        },
+
+        isImageString(value) {
+            if (!value || typeof value !== 'string') return false
+
+            return value.includes('gallery.shopdemoai.xyz')
+                || value.includes('shopdemoai.xyz/assets/')
+                || value.includes('/images/')
+                || value.includes('/merchant/')
+                || /\.(jpg|jpeg|png|webp|gif|svg)(\?|$)/i.test(value)
+        },
+
+        async syncFavoriteStatus() {
+            const productGroups = [
+                this.products,
+                this.recommendedProducts,
+                this.hotProductsFromApi,
+            ]
+
+            if (!productGroups.some((group) => Array.isArray(group) && group.length)) return
+
+            try {
+                const result = await getFavoriteRecords({ action: '' }, this.$i18n.locale || 'ms')
+
+                if (!result || !result.valid || result.error) return
+
+                const favoriteList = this.extractFavoriteList(result.data)
+                const applyStatus = (product) => {
+                    const code = product.code || product.product_code || product.id
+                    const isFavorite = favoriteList.some((item) => this.matchFavoriteCode(item, code))
+
+                    product.liked = isFavorite
+                    product.favorite = isFavorite
+                    product.is_favorite = isFavorite
+                }
+
+                productGroups.forEach((group) => {
+                    if (Array.isArray(group)) group.forEach(applyStatus)
+                })
+            } catch (error) {}
+        },
+
+        extractFavoriteList(data = {}) {
+            const candidates = [
+                data.dataList,
+                data.list,
+                data.records,
+                data.rows,
+                data.tableData,
+                data.aaData,
+                data.productList,
+                data.data,
+                data.data?.dataList,
+                data.data?.list,
+                data.data?.records,
+                data.data?.rows,
+            ]
+
+            for (const candidate of candidates) {
+                if (Array.isArray(candidate)) return candidate
+            }
+
+            return this.findArray(data)
+        },
+
+        findArray(source, depth = 0) {
+            if (!source || depth > 5) return []
+
+            if (Array.isArray(source)) {
+                return source
+            }
+
+            if (typeof source !== 'object') return []
+
+            for (const value of Object.values(source)) {
+                const list = this.findArray(value, depth + 1)
+
+                if (list.length) return list
+            }
+
+            return []
+        },
+
+        matchFavoriteCode(item = {}, targetCode = '') {
+            const codes = [
+                item.code,
+                item.product_code,
+                item.commodity_code,
+                item.goods_code,
+                item.product?.code,
+                item.product?.product_code,
+                item.detail?.code,
+                item.detail?.product_code,
+            ].filter(Boolean).map(String)
+
+            return codes.includes(String(targetCode))
+        },
+
+        async toggleFavorite(product) {
+            const code = product.code || product.product_code || product.id
+
+            if (!code) return
+
+            const oldValue = Boolean(product.liked || product.favorite || product.is_favorite)
+            const nextValue = !oldValue
+
+            product.liked = nextValue
+            product.favorite = nextValue
+            product.is_favorite = nextValue
+
+            try {
+                const result = await submitProductFavorite({ code }, this.$i18n.locale || 'ms')
+
+                if (!result || result.valid === false || result.error) {
+                    product.liked = oldValue
+                    product.favorite = oldValue
+                    product.is_favorite = oldValue
+                    return
+                }
+
+                window.dispatchEvent(new CustomEvent('shop-favorite-updated', {
+                    detail: {
+                        code,
+                        favorite: nextValue,
+                    },
+                }))
+            } catch (error) {
+                product.liked = oldValue
+                product.favorite = oldValue
+                product.is_favorite = oldValue
+            }
+        },
+
+        goToProductDetail(product) {
+            const code = product.code || product.product_code || product.id
+
+            if (!code) return
+
+            this.$router.push({
+                name: 'ShopProductDetail',
+                params: { code },
+            })
+        },
+
+        goCommodity(categoryCode = '') {
+            this.$router.push({
+                name: 'ShopCommodity',
+                query: categoryCode ? { category: categoryCode } : {},
+            })
+        },
+
+        goClassification() {
+            this.$router.push({
+                name: 'ShopClassification',
+            })
+        },
+
+        handleOpportunityAction(opportunity) {
+            if (opportunity && opportunity.mode === 'commission') {
+                this.$router.push({
+                    name: 'ShopMerchant',
+                })
+            }
+        },
+
+        goStore(store) {
+            const code = store.code || store.shop_code || store.id || 'amazon'
+
+            this.$router.push({
+                name: 'ShopStore',
+                params: { code },
+            })
+        },
+
+        goToLink(link) {
+            if (!link) return
+
+            if (link.startsWith('http')) {
+                window.open(link, '_blank')
+                return
+            }
+
+            this.$router.push(link)
+        },
+
+        sendNewsletter() {
+            if (!this.newsletterEmail) {
+                this.$message({
+                    message: 'Sila masukkan e-mel anda',
+                    type: 'warning',
+                    duration: 1200,
+                })
+                return
+            }
+
+            this.$message({
+                message: 'Langganan berjaya',
+                type: 'success',
+                duration: 1200,
+            })
+            this.newsletterEmail = ''
         },
     },
 }

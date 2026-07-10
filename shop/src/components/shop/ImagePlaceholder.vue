@@ -1,5 +1,10 @@
 <template>
-    <div class="shop-image-placeholder" role="img" :aria-label="label">
+    <div
+        class="shop-image-placeholder"
+        :class="`shop-image-placeholder-${fit}`"
+        role="img"
+        :aria-label="label"
+    >
         <img
             v-if="src && !imageFailed"
             :src="src"
@@ -24,6 +29,13 @@ export default {
         label: {
             type: String,
             default: 'Gambar akan ditambah',
+        },
+        fit: {
+            type: String,
+            default: 'contain',
+            validator(value) {
+                return ['contain', 'cover'].includes(value)
+            },
         },
     },
 

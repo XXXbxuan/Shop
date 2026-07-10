@@ -1,0 +1,440 @@
+/* shop-store-responsive.clean.css
+   Store page responsive only. Import after shop-store.css.
+*/
+
+/* shop-store-responsive: extracted from shop-store.css. */
+
+@media (max-width: 980px) {
+    .shop-store-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-store-panel-nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1em;
+    }
+
+    .shop-store-toolbar {
+        justify-content: flex-start;
+        padding-bottom: 1em;
+    }
+
+    .shop-store-product-row {
+        grid-template-columns: 4.8em 12em minmax(0, 1fr);
+    }
+
+    .shop-store-product-action {
+        grid-column: 1 / -1;
+        border-top: 0.09375em solid var(--shop-ink);
+        display: grid;
+        grid-template-columns: 1fr 14em;
+        align-items: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .shop-store-page {
+        padding: 1.5em 0 3.5em;
+    }
+
+    .shop-store-hero,
+    .shop-store-products {
+        width: calc(100% - 1.25em);
+    }
+
+    .shop-store-hero {
+        padding: 1.5em;
+    }
+
+    .shop-store-identity {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .shop-store-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-store-metrics div {
+        border-right: 0;
+        border-bottom: 0.0625em solid rgba(255, 255, 255, 0.18);
+    }
+
+    .shop-store-metrics div:last-child {
+        border-bottom: 0;
+    }
+
+    .shop-store-product-tabs,
+    .shop-store-toolbar {
+        width: 100%;
+    }
+
+    .shop-store-product-tabs {
+        overflow: hidden;
+    }
+
+    .shop-store-product-tabs button,
+    .shop-store-toolbar button {
+        flex: 1 1 auto;
+        justify-content: center;
+        min-width: 0;
+    }
+
+    .shop-store-product-row {
+        position: relative;
+        min-height: 0;
+        padding: .9em;
+        grid-template-columns: 7.1em minmax(0, 1fr);
+        gap: .8em;
+        border: 0;
+        border-radius: .95em;
+        background: #ffffff;
+        box-shadow: 0 .45em 1.2em rgba(40, 31, 19, .08);
+    }
+
+    .shop-store-product-number {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .shop-store-product-image {
+        width: 7.1em;
+        height: 7.1em;
+        padding: 0;
+        border: 0;
+        border-radius: .75em;
+        background: #f6f1e8;
+        overflow: hidden;
+    }
+
+    .shop-store-product-image img,
+    .shop-store-product-image span {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .shop-store-product-body {
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        justify-content: flex-start;
+    }
+
+    .shop-store-product-body p {
+        margin-bottom: .35em;
+        font-size: .58em;
+    }
+
+    .shop-store-product-body h3 {
+        margin: 0;
+        font-size: .98em;
+        line-height: 1.15;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .shop-store-product-body span {
+        display: none;
+    }
+
+    .shop-store-product-action {
+        grid-column: 1 / -1;
+        padding: .75em 0 0;
+        border-top: 1px solid #eee7dc;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: .45em;
+        min-width: 0;
+    }
+
+    .shop-store-product-action strong {
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: left;
+        font-size: 1.48em;
+        letter-spacing: -.04em;
+    }
+
+    .shop-store-action-row {
+        grid-template-columns: 4.5em 2.4em 2.4em;
+        gap: .32em;
+        min-width: 0;
+    }
+
+    .shop-store-buy-now {
+        min-height: 2.4em;
+        border-radius: .65em;
+        font-size: .68em;
+        padding: 0 .42em;
+    }
+
+    .shop-store-icon-button {
+        width: 2.4em;
+        min-height: 2.4em;
+    }
+}
+
+/* store-mobile-responsive-final-v2.clean.css
+   Store detail mobile overrides only.
+   Import after shop-store.css and the old store-mobile-responsive-final.css.
+*/
+
+@media (max-width: 40em) {
+    .shop-store-page {
+        padding: 1.05em 0 6.4em;
+        background: var(--shop-color-background);
+    }
+
+    .shop-store-hero,
+    .shop-store-products {
+        width: calc(100% - 1.1em);
+    }
+
+    .shop-store-hero {
+        min-height: 0;
+        margin-top: .55em;
+        padding: 1em;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: .9em;
+        align-items: stretch;
+        overflow: hidden;
+    }
+
+    .shop-store-hero::before {
+        right: -3.4em;
+        top: -4.2em;
+        width: 12em;
+        height: 12em;
+    }
+
+    .shop-store-hero::after {
+        left: 38%;
+        bottom: -5.4em;
+        width: 11em;
+        height: 11em;
+    }
+
+    .shop-store-identity {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 5.3em minmax(0, 1fr);
+        align-items: center;
+        gap: .85em;
+    }
+
+    .shop-store-identity img,
+    .shop-store-identity > span {
+        width: 5.3em;
+        height: 5.3em;
+        font-size: 1.45em;
+        object-fit: contain;
+    }
+
+    .shop-store-identity-content {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-left: 6em;
+    }
+
+    /* Hide the middle store name/tag on mobile. Keep only logo + follow button. */
+    .shop-store-page .shop-store-hero-pill,
+    .shop-store-page .shop-store-identity h1 {
+        display: none;
+    }
+
+    .shop-store-follow-button {
+        min-width: 6.8em;
+        min-height: 3em;
+        margin: 0;
+        padding: 0 .95em;
+        justify-content: center;
+        border-color: rgba(255, 255, 255, .16);
+        border-radius: 0;
+        background: rgba(255, 255, 255, .08);
+        color: #ffffff;
+        font-size: .82em;
+        white-space: nowrap;
+    }
+
+    .shop-store-follow-button.active {
+        border-color: rgba(229, 57, 53, .2);
+        background: #fff7ea;
+        color: #e53935;
+    }
+
+    .shop-store-follow-button i {
+        flex: 0 0 auto;
+    }
+
+    .shop-store-metrics {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border: .0625em solid rgba(255, 255, 255, .16);
+        background: rgba(255, 255, 255, .02);
+    }
+
+    .shop-store-metrics div {
+        min-width: 0;
+        min-height: 4.85em;
+        padding: .75em .25em;
+        border-right: .0625em solid rgba(255, 255, 255, .16);
+        border-bottom: 0;
+    }
+
+    .shop-store-metrics div:last-child {
+        border-right: 0;
+    }
+
+    .shop-store-metrics strong {
+        font-size: 1.85em;
+        line-height: 1;
+    }
+
+    .shop-store-metrics span {
+        max-width: 100%;
+        margin-top: .35em;
+        overflow: hidden;
+        color: rgba(255, 255, 255, .92);
+        font-size: .66em;
+        line-height: 1.15;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .shop-store-products {
+        margin-top: 2.15em;
+    }
+
+    .shop-store-section-head {
+        margin-bottom: .8em;
+    }
+
+    .shop-store-section-head h2 {
+        font-size: 1.45em;
+        line-height: .95;
+        letter-spacing: -.055em;
+    }
+
+    .shop-store-panel {
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    .shop-store-panel-nav {
+        padding: 0;
+        gap: .75em;
+        background: transparent;
+    }
+
+    .shop-store-product-tabs {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        background: #141411;
+        box-shadow: none;
+    }
+
+    .shop-store-product-tabs button {
+        min-width: 0;
+        min-height: 3.1em;
+        padding: 0 .35em;
+        font-size: .55em;
+        text-align: center;
+    }
+
+    /* Force the four sort buttons into one row. */
+    .shop-store-toolbar {
+        width: 100%;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: .35em;
+        align-items: stretch;
+        justify-content: stretch;
+    }
+
+    .shop-store-toolbar button {
+        width: 100%;
+        min-width: 0;
+        min-height: 2.75em;
+        padding: 0 .35em;
+        border-radius: .45em;
+        gap: .50em;
+        overflow: hidden;
+        font-size: clamp(.72rem, 2.25vw, .82rem);
+        line-height: 1.05;
+        text-align: center;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .shop-store-toolbar button span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .shop-store-toolbar button i {
+        flex: 0 0 auto;
+        font-size: .82em;
+    }
+}
+
+@media (max-width: 23.5em) {
+    .shop-store-hero {
+        padding: .85em;
+    }
+
+    .shop-store-identity {
+        grid-template-columns: 4.7em minmax(0, 1fr);
+        gap: .65em;
+    }
+
+    .shop-store-identity img,
+    .shop-store-identity > span {
+        width: 4.7em;
+        height: 4.7em;
+    }
+
+    .shop-store-follow-button {
+        min-width: 6.2em;
+        padding: 0 .65em;
+        font-size: .76em;
+    }
+
+    .shop-store-metrics strong {
+        font-size: 1.55em;
+    }
+
+    .shop-store-metrics span {
+        font-size: .58em;
+    }
+
+    .shop-store-toolbar {
+        gap: .25em;
+    }
+
+    .shop-store-toolbar button {
+        min-height: 2.65em;
+        font-size: .62em;
+    }
+}

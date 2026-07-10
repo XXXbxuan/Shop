@@ -1,0 +1,555 @@
+/* Product detail responsive CSS only.
+   Desktop/base styles stay in shop-product-detail.css. */
+
+.shop-product-mobile-back {
+    display: none;
+}
+
+@media (max-width: 1050px) {
+    .shop-product-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-product-gallery {
+        position: static;
+    }
+
+    .shop-product-gallery-card {
+        height: 32em;
+    }
+
+    .shop-product-specs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .shop-product-merchant-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 40em) {
+    .shop-layout:has(.shop-product-page) > .shop-header,
+    .shop-layout:has(.shop-product-page) > .shop-navigation,
+    .shop-layout:has(.shop-product-page) > .shop-subheader,
+    .shop-layout:has(.shop-product-page) > .shop-footer,
+    .shop-layout:has(.shop-product-page) .shop-mobile-side-drawer {
+        display: none;
+    }
+
+    .shop-product-page {
+        min-height: 100vh;
+        padding: 4.75em 0 10.8em;
+        background: #f5f6f8;
+        font-family: var(--shop-font-family);
+    }
+
+    .shop-product-page::before {
+        content: attr(data-mobile-title);
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 80;
+        height: 4.75em;
+        display: grid;
+        place-items: center;
+        border-bottom: 1px solid rgba(18, 24, 38, .08);
+        background: #ffffff;
+        color: #020617;
+        font-size: .95em;
+        font-weight: 900;
+        letter-spacing: 0;
+    }
+
+    .shop-product-page::after {
+        content: "";
+        display: none;
+    }
+
+    .shop-product-mobile-back {
+        position: fixed;
+        z-index: 81;
+        top: 1.35em;
+        left: .85em;
+        width: 2.6em;
+        height: 2.6em;
+        border: 0;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        color: #27364a;
+        font-size: .9em;
+    }
+    .shop-product-page {
+        padding-bottom: 10.8em;
+    }
+
+    .shop-product-hero,
+    .shop-product-tabs-card {
+        width: 100%;
+        margin: 0;
+    }
+
+    .shop-product-hero {
+        display: block;
+        background: #ffffff;
+    }
+
+    .shop-product-gallery {
+        position: static;
+        background: #f6f7f9;
+    }
+
+    .shop-product-gallery-card {
+        height: 13.85em;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: #f6f7f9;
+    }
+
+    .shop-product-main-image img {
+        object-fit: contain;
+        padding: 1.5em;
+    }
+
+    .shop-product-like {
+        top: -3.85em;
+        right: 1em;
+        width: 2.5em;
+        height: 2.5em;
+        border: 0;
+        background: #f1f5f9;
+        box-shadow: none;
+    }
+
+    .shop-product-summary {
+        padding: 1em 1em 0;
+        background: #ffffff;
+    }
+
+    .shop-product-pill,
+    .shop-product-rating,
+    .shop-product-chip-row,
+    .shop-product-total,
+    .shop-product-thumbs {
+        display: none;
+    }
+
+    .shop-product-summary h1 {
+        font-family: var(--shop-font-family);
+        font-size: 1.08em;
+        line-height: 1.28;
+        letter-spacing: 0;
+        font-weight: 900;
+    }
+
+    .shop-product-price-row {
+        margin-top: .65em;
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        align-items: end;
+        gap: .35em;
+    }
+
+    .shop-product-price-row span {
+        color: #98a2b3;
+        font-size: .72em;
+        letter-spacing: 0;
+        text-transform: none;
+    }
+
+    .shop-product-price-row strong {
+        color: #ff6b1a;
+        font-size: 1.25em;
+    }
+
+    .shop-product-price-row small {
+        color: #98a2b3;
+        font-size: .7em;
+    }
+
+    .shop-product-line {
+        margin: .85em -1em 0;
+        background: #eef0f4;
+    }
+
+    .shop-product-shipping {
+        margin: 0 -1em;
+        padding: .95em 1em;
+        border-left: 0;
+        border-top: 1px solid #eef0f4;
+        background: #ffffff;
+        color: #64748b;
+        font-size: .72em;
+        line-height: 1.45;
+    }
+
+    .shop-product-variation {
+        margin: .75em 0;
+    }
+
+    .shop-product-variation-head,
+    .shop-product-variation-row {
+        font-size: .82em;
+    }
+
+    .shop-product-tabs-card {
+        margin-top: .55em;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .shop-product-mobile-merchant-card {
+        margin: .7em 1em 0;
+        padding: .9em;
+        border-radius: .9em;
+        display: grid;
+        gap: .75em;
+        background: #ffffff;
+        box-shadow: 0 .35em 1.1em rgba(15, 23, 42, .08);
+    }
+
+    .shop-product-mobile-merchant-head {
+        display: grid;
+        grid-template-columns: 3.2em minmax(0, 1fr);
+        gap: .75em;
+        align-items: center;
+    }
+
+    .shop-product-mobile-merchant-head img,
+    .shop-product-mobile-merchant-head > span {
+        width: 3.2em;
+        height: 3.2em;
+        border-radius: .75em;
+        display: grid;
+        place-items: center;
+        background: #fff3e4;
+        color: #ff8c14;
+        object-fit: contain;
+        font-weight: 950;
+    }
+
+    .shop-product-mobile-merchant-head p {
+        margin: 0 0 .25em;
+        color: #ff8c14;
+        font-size: .62em;
+        font-weight: 950;
+        letter-spacing: .12em;
+    }
+
+    .shop-product-mobile-merchant-head h2 {
+        margin: 0;
+        color: #020617;
+        font-size: .95em;
+        line-height: 1.15;
+        font-weight: 950;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .shop-product-mobile-merchant-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .65em;
+    }
+
+    .shop-product-mobile-merchant-actions button {
+        min-height: 2.65em;
+        border: 1px solid #e3e8ef;
+        border-radius: .7em;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .45em;
+        background: #ffffff;
+        color: #334155;
+        font-size: .78em;
+        font-weight: 900;
+    }
+
+    .shop-product-mobile-merchant-actions button.active,
+    .shop-product-mobile-merchant-actions button:last-child {
+        border-color: #ff8c14;
+        background: #ff8c14;
+        color: #ffffff;
+    }
+
+    .shop-product-tabs {
+        display: none;
+    }
+
+    .shop-product-description h2 {
+        font-family: var(--shop-font-family);
+        font-size: .95em;
+        letter-spacing: 0;
+    }
+
+    .shop-product-description p,
+    .shop-product-specs span,
+    .shop-product-specs strong {
+        font-size: .82em;
+    }
+
+    .shop-product-merchant-card {
+        grid-template-columns: 3.4em 1fr auto;
+        gap: .65em;
+        padding: 1em;
+        border: 0;
+        background: #ffffff;
+    }
+
+    .shop-product-merchant-head img,
+    .shop-product-merchant-head > span {
+        width: 3.1em;
+        height: 3.1em;
+        font-size: .95em;
+    }
+
+    .shop-product-merchant-head p {
+        display: none;
+    }
+
+    .shop-product-merchant-head h2 {
+        font-size: .9em;
+        letter-spacing: 0;
+    }
+
+    .shop-product-merchant-stats {
+        grid-template-columns: repeat(3, 1fr);
+        border: 0;
+        background: transparent;
+    }
+
+    .shop-product-merchant-stats div {
+        min-height: auto;
+        padding: 0;
+        border: 0;
+    }
+
+    .shop-product-merchant-stats strong {
+        font-size: .86em;
+    }
+
+    .shop-product-merchant-stats span {
+        font-size: .66em;
+    }
+
+    .shop-product-merchant-visit {
+        min-width: 5.8em;
+        height: 2.9em;
+        border-color: #e6ebf1;
+        background: #ffffff;
+        color: #475569;
+        font-size: .72em;
+    }
+
+    .shop-product-qty-row {
+        position: fixed;
+        left: .90em;
+        bottom: calc(3.95em + env(safe-area-inset-bottom));
+        z-index: 340;
+        width: clamp(7.8rem, 32vw, 8.8rem);
+        min-height: 3.65em;
+        margin-bottom: 1em;
+        padding: 0;
+        display: grid;
+        align-items: stretch;
+        border: 1px solid #e0ded8;
+        border-radius: .55em;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow: 0 -.35em 1.2em rgba(24, 24, 21, .08);
+        font-size: 1em;
+    }
+
+    .shop-product-qty-row > span,
+    .shop-product-qty-row small {
+        display: none;
+    }
+
+    .shop-product-qty-control {
+        width: 100%;
+        height: 100%;
+        grid-template-columns: 1fr 1.15fr 1fr;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .shop-product-qty-control input {
+        min-width: 0;
+        padding: 0;
+        border-inline: 1px solid #e9e5de;
+        font-size: .9em;
+    }
+
+    .shop-product-actions {
+        position: fixed;
+        left: .55em;
+        right: .55em;
+        bottom: calc(4.85em + env(safe-area-inset-bottom));
+        z-index: 339;
+        height: 3.65em;
+        display: flex;
+        align-items: stretch;
+        justify-content: flex-end;
+        gap: .42rem;
+        padding-left: calc(clamp(7.8rem, 32vw, 8.8rem) + .45rem);
+        background: transparent;
+        pointer-events: none;
+    }
+
+    .shop-product-cart,
+    .shop-product-buy {
+        height: 100%;
+        min-width: 0;
+        border-radius: .55em;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .35em;
+        pointer-events: auto;
+        box-shadow: 0 -.35em 1.2em rgba(24, 24, 21, .08);
+    }
+
+    .shop-product-cart {
+        position: relative;
+        flex: 0 0 3.9rem;
+        width: 3.9rem;
+        min-width: 3.9rem;
+        padding: 0;
+        border: 1px solid #ff8c14;
+        background: #ffffff;
+        color: transparent;
+        overflow: hidden;
+        font-size: .88rem;
+        text-indent: 0;
+    }
+
+    .shop-product-cart i {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        color: #ff8c14;
+        font-size: 1.25rem;
+        text-indent: 0;
+    }
+
+    .shop-product-buy {
+        flex: 0 0 clamp(10.4rem, 41vw, 11.8rem);
+        padding: 0 .85rem;
+        border: 1px solid #ff8c14;
+        background: #ff8c14;
+        color: #ffffff;
+        font-size: .88em;
+        font-weight: 950;
+        white-space: nowrap;
+    }
+
+    .shop-product-description {
+        padding: 1.9em;
+    }
+
+    .shop-product-reviews,
+    .shop-product-merchant {
+        padding: 1em;
+    }
+
+    .shop-product-specs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.35em 1.1em;
+        align-items: start;
+    }
+
+    .shop-product-specs > div {
+        min-width: 0;
+    }
+
+    .shop-product-specs span,
+    .shop-product-specs strong {
+        overflow-wrap: anywhere;
+    }
+
+    .shop-product-image-zoom-mark {
+        right: .75em;
+        bottom: .75em;
+        width: 2.35em;
+        height: 2.35em;
+    }
+
+    .shop-product-image-popout {
+        padding: .75em;
+    }
+
+    .shop-product-image-popout-card {
+        width: 100%;
+        max-height: 84dvh;
+    }
+
+    .shop-product-image-popout-card img {
+        max-height: 84dvh;
+        border-radius: .7em;
+    }
+
+    .shop-product-image-popout-close {
+        top: .75em;
+        right: .75em;
+        width: 2.45em;
+        height: 2.45em;
+    }
+}
+
+@media (max-width: 23.5em) {
+    .shop-product-qty-row {
+        width: clamp(7.35rem, 34vw, 8.1rem);
+    }
+
+    .shop-product-actions {
+        gap: .32rem;
+        padding-left: calc(clamp(7.35rem, 34vw, 8.1rem) + .35rem);
+    }
+
+    .shop-product-cart {
+        flex-basis: 3.55rem;
+        width: 3.55rem;
+        min-width: 3.55rem;
+    }
+
+    .shop-product-buy {
+        flex-basis: clamp(9.8rem, 40vw, 10.8rem);
+        padding: 0 .65rem;
+        font-size: .82em;
+    }
+}
+
+/* Product detail floating cart button fix.
+   The product detail page already has fixed Add to cart / Buy now actions.
+   Move the global floating cart button above that action bar on mobile,
+   and hide it when the cart drawer is open.
+*/
+
+@media (max-width: 40em) {
+    .shop-layout:has(.shop-product-page) .shop-cart-floating-button {
+        right: .55em;
+        bottom: calc(8.95em + env(safe-area-inset-bottom));
+        width: 2.85em;
+        height: 2.85em;
+        z-index: 338;
+    }
+
+    .shop-layout:has(.shop-product-page) > .shop-scroll-top {
+        right: .55em;
+        bottom: calc(12.35em + env(safe-area-inset-bottom));
+        width: 2.85em;
+        height: 2.85em;
+        z-index: 338;
+    }
+
+    .shop-layout:has(.shop-product-page) .shop-cart-widget:has(.shop-cart-drawer.open) .shop-cart-floating-button {
+        opacity: 0;
+        pointer-events: none;
+    }
+}

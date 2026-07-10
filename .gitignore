@@ -3,3 +3,8 @@ shop/dist/
 shop/__MACOSX/
 shop/Shop/
 **/.DS_Store
+.codex-backups/
+.codex-tmp/
+**/.codex-backups/
+shop.zip
+/package-lock.json
